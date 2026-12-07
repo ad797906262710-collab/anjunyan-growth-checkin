@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3bb689"/>
+      <stop offset="55%" stop-color="#1f7a62"/>
+      <stop offset="100%" stop-color="#145646"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="38%" r="52%">
+      <stop offset="0%" stop-color="#fff8d6" stop-opacity=".42"/>
+      <stop offset="100%" stop-color="#fff8d6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff0a6"/>
+      <stop offset="48%" stop-color="#f9c24c"/>
+      <stop offset="100%" stop-color="#d9871c"/>
+    </linearGradient>
+    <linearGradient id="goldHi" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity=".75"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="earOuter" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f3e6cc"/>
+    </linearGradient>
+    <linearGradient id="earInner" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8c5b4"/>
+      <stop offset="100%" stop-color="#e59784"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <rect x="18" y="18" width="476" height="476" rx="100" fill="none" stroke="rgba(255,255,255,.26)" stroke-width="6"/>
+  <circle cx="256" cy="240" r="210" fill="url(#glow)"/>
+  <ellipse cx="188" cy="112" rx="140" ry="62" fill="rgba(255,255,255,.14)" transform="rotate(-14 188 112)"/>
+  <!-- Subtle rabbit ears peeking above badge -->
+  <g transform="translate(0,10)">
+    <ellipse cx="196" cy="142" rx="28" ry="68" transform="rotate(-11 196 142)" fill="url(#earOuter)" stroke="rgba(20,86,70,.24)" stroke-width="6"/>
+    <ellipse cx="196" cy="146" rx="13" ry="44" transform="rotate(-11 196 146)" fill="url(#earInner)"/>
+    <ellipse cx="316" cy="142" rx="28" ry="68" transform="rotate(11 316 142)" fill="url(#earOuter)" stroke="rgba(20,86,70,.24)" stroke-width="6"/>
+    <ellipse cx="316" cy="146" rx="13" ry="44" transform="rotate(11 316 146)" fill="url(#earInner)"/>
+  </g>
+  <!-- Center cream medallion -->
+  <circle cx="256" cy="282" r="144" fill="#fffaf0" stroke="url(#gold)" stroke-width="14"/>
+  <circle cx="256" cy="282" r="122" fill="none" stroke="rgba(31,122,98,.16)" stroke-width="4" stroke-dasharray="10 10"/>
+  <!-- Golden Hero Star -->
+  <path d="M256 172l26 54 60 8.5-43.5 42 10.3 59.5-52.8-28-52.8 28 10.3-59.5-43.5-42 60-8.5z" fill="url(#gold)" stroke="#c77a14" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M256 184l19 40 44 6-32 31 6 36-37-19z" fill="url(#goldHi)" opacity=".65"/>
+  <!-- Sparkles -->
+  <g fill="#fff0a6">
+    <path d="M108 182l7 14 14 7-14 7-7 14-7-14-14-7 14-7z"/>
+    <path d="M408 192l6 12 12 6-12 6-6 12-6-12-12-6 12-6z"/>
+    <circle cx="386" cy="390" r="9" opacity=".8"/>
+    <circle cx="122" cy="378" r="7" opacity=".7"/>
+  </g>
+</svg>
