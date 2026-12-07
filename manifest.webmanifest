@@ -1,0 +1,19 @@
+{
+  "name": "安隽言 · 四主题成长打卡",
+  "short_name": "安隽言成长打卡",
+  "description": "原创四主题儿童成长打卡与积分心愿管理应用，本地安全保存记录与真人录音。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#eaf6e6",
+  "theme_color": "#a9dfbf",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
