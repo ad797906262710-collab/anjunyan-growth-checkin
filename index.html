@@ -60,6 +60,9 @@
   --icoWarm:#ec8b6a;
   --grainOpacity:.034;
   --grainBlend:multiply;
+  --bonusBg:linear-gradient(155deg,rgba(255,250,234,.9),rgba(236,248,238,.86));
+  --bonusBorder:rgba(218,148,26,.44);
+  --stampInk:#c27814;
 }
 
 body[data-theme="scifi"]{
@@ -109,6 +112,9 @@ body[data-theme="scifi"]{
   --icoWarm:#9f8cff;
   --grainOpacity:.042;
   --grainBlend:overlay;
+  --bonusBg:linear-gradient(155deg,rgba(24,52,94,.86),rgba(34,42,88,.84));
+  --bonusBorder:rgba(255,214,110,.45);
+  --stampInk:#ffd66e;
 }
 
 body[data-theme="adventure"]{
@@ -158,6 +164,9 @@ body[data-theme="adventure"]{
   --icoWarm:#d8803c;
   --grainOpacity:.04;
   --grainBlend:multiply;
+  --bonusBg:linear-gradient(155deg,rgba(255,248,224,.94),rgba(235,234,196,.88));
+  --bonusBorder:rgba(176,122,36,.48);
+  --stampInk:#9c5d14;
 }
 
 body[data-theme="comic"]{
@@ -207,9 +216,13 @@ body[data-theme="comic"]{
   --icoWarm:#ff69a8;
   --grainOpacity:.03;
   --grainBlend:multiply;
+  --bonusBg:linear-gradient(155deg,#fff8d0,#ffe3f1);
+  --bonusBorder:#342347;
+  --stampInk:#a62f78;
 }
 
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{
   margin:0;
@@ -371,65 +384,129 @@ body[data-theme="comic"] .danger{
 .wrap{
   max-width:820px;
   margin:auto;
-  padding:20px 16px 26px;
+  padding:18px 16px 26px;
   position:relative;
   z-index:1;
 }
 
-/* Header */
+/* =========================================================
+   v3 Minimal Top Bar: Passport Brand + Rank Pill | Sound + Parent Zone
+   ========================================================= */
 .top{
   display:flex;
   justify-content:space-between;
   align-items:center;
-  gap:10px;
+  gap:8px;
+}
+.top-left{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:7px;
+  min-width:0;
+}
+.top-actions{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  flex-shrink:0;
 }
 .brand{
   display:inline-flex;
   align-items:center;
-  gap:7px;
+  gap:6px;
   font-size:12px;
   font-weight:750;
   letter-spacing:.2px;
   color:var(--accent);
   background:var(--card);
   border:1px solid var(--line);
-  padding:6px 12px 6px 9px;
+  padding:6px 11px 6px 8px;
   border-radius:999px;
   box-shadow:var(--highlight),0 4px 12px rgba(0,0,0,.04);
   backdrop-filter:blur(10px);
+  white-space:nowrap;
 }
-body[data-theme="comic"] .brand{
-  border:2px solid var(--line);
-  box-shadow:2px 3px 0 var(--line);
+.rank-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-size:11.5px;
+  font-weight:800;
+  color:var(--goldInk);
+  background:linear-gradient(135deg,rgba(255,244,198,.96),rgba(255,216,120,.88));
+  border:1px solid rgba(208,142,26,.4);
+  padding:6px 10px 6px 8px;
+  border-radius:999px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 4px 12px -4px rgba(196,130,22,.32);
+  white-space:nowrap;
 }
-#settingsBtn{
+body[data-theme="scifi"] .rank-pill{
+  background:linear-gradient(135deg,rgba(255,214,110,.26),rgba(90,226,255,.22));
+  color:#ffebb0;
+  border-color:rgba(255,214,110,.48);
+  box-shadow:0 0 16px rgba(255,214,110,.16);
+}
+.icon-pill{
   background:var(--card);
   border:1px solid var(--line);
   border-radius:999px;
-  padding:7px 13px;
-  font-size:12px;
-  font-weight:700;
+  padding:6px 10px;
+  min-width:34px;
+  height:32px;
+  font-size:11.5px;
+  font-weight:750;
+  color:var(--ink);
   box-shadow:var(--highlight),0 4px 12px rgba(0,0,0,.05);
   backdrop-filter:blur(10px);
+  white-space:nowrap;
 }
-body[data-theme="comic"] #settingsBtn{
+.icon-pill.is-muted{
+  color:var(--muted);
+  background:var(--soft);
+  opacity:.88;
+}
+.parent-pill{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:6px 12px;
+  height:32px;
+  font-size:12px;
+  font-weight:750;
+  color:var(--ink);
+  box-shadow:var(--highlight),0 4px 12px rgba(0,0,0,.05);
+  backdrop-filter:blur(10px);
+  white-space:nowrap;
+}
+body[data-theme="comic"] .brand,
+body[data-theme="comic"] .rank-pill,
+body[data-theme="comic"] .icon-pill,
+body[data-theme="comic"] .parent-pill{
   border:2px solid var(--line);
   box-shadow:2px 3px 0 var(--line);
 }
+body[data-theme="comic"] .rank-pill{
+  background:var(--gold);
+  color:var(--goldInk);
+}
 @media(hover:hover){
-  #settingsBtn:hover{transform:translateY(-1px);border-color:var(--lineStrong)}
+  .rank-pill:hover,.icon-pill:hover,.parent-pill:hover{
+    transform:translateY(-1px);
+    border-color:var(--lineStrong);
+  }
 }
 
-.title-block{margin:16px 0 4px}
+.title-block{margin:12px 0 6px}
 h1{
-  font-size:28px;
-  line-height:1.25;
+  font-size:25px;
+  line-height:1.22;
   letter-spacing:-.3px;
-  margin:0 0 6px;
+  margin:0 0 3px;
   font-weight:850;
 }
 h2{
-  font-size:19px;
+  font-size:18px;
   margin:0;
   font-weight:800;
   letter-spacing:-.2px;
@@ -445,15 +522,15 @@ h3{
   align-items:center;
   gap:7px;
 }
-.sub,.note{font-size:12.5px;line-height:1.75;color:var(--muted)}
+.sub,.note{font-size:12.5px;line-height:1.68;color:var(--muted)}
 .sub{margin:0}
 
 /* Theme Switcher */
 .theme-switch{
   display:grid;
   grid-template-columns:repeat(4,1fr);
-  gap:9px;
-  margin:16px 0 14px;
+  gap:8px;
+  margin:10px 0 12px;
 }
 .theme-btn{
   position:relative;
@@ -461,20 +538,20 @@ h3{
   flex-direction:column;
   align-items:center;
   justify-content:center;
-  gap:5px;
-  padding:10px 6px 9px;
+  gap:4px;
+  padding:8px 6px 7px;
   background:var(--card);
   border:1.5px solid var(--line);
-  border-radius:16px;
-  font-size:12px;
+  border-radius:15px;
+  font-size:11.5px;
   font-weight:650;
   color:var(--muted);
   box-shadow:var(--highlight),0 6px 16px -8px rgba(0,0,0,.1);
   backdrop-filter:blur(10px);
 }
 .theme-btn .theme-ico{
-  width:30px;
-  height:30px;
+  width:27px;
+  height:27px;
   display:inline-flex;
   align-items:center;
   justify-content:center;
@@ -489,8 +566,8 @@ h3{
 }
 .theme-btn.active::after{
   content:"";
-  width:18px;
-  height:3.5px;
+  width:16px;
+  height:3px;
   border-radius:99px;
   background:var(--accent);
   margin-top:1px;
@@ -519,67 +596,12 @@ body[data-theme="comic"] .theme-btn.active::after{background:var(--line)}
   }
 }
 
-/* Sound Banner */
-.sound-banner{
-  padding:11px 13px;
-  border-radius:16px;
-  background:var(--card);
-  border:1px solid var(--line);
-  box-shadow:var(--highlight),0 8px 20px -12px rgba(0,0,0,.12);
-  backdrop-filter:blur(12px);
-  display:flex;
-  align-items:center;
-  gap:12px;
-  justify-content:space-between;
-}
-.sound-meta{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  min-width:0;
-}
-.sound-dot{
-  width:36px;
-  height:36px;
-  border-radius:12px;
-  background:var(--soft);
-  border:1px solid var(--line);
-  display:grid;
-  place-items:center;
-  flex-shrink:0;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.6);
-}
-.sound-banner strong{
-  display:block;
-  font-size:13px;
-  font-weight:750;
-  line-height:1.35;
-}
-.sound-banner small{
-  display:block;
-  font-size:11px;
-  line-height:1.55;
-  color:var(--muted);
-  margin-top:2px;
-}
-.sound-banner button{
-  flex-shrink:0;
-  font-size:12px;
-  padding:9px 13px;
-  border-radius:999px;
-}
-body[data-theme="comic"] .sound-banner{
-  border:2px solid var(--line);
-  box-shadow:3px 4px 0 var(--line);
-}
-
 /* Hero Panorama Diorama Stage */
 .hero{
   position:relative;
   overflow:hidden;
-  margin-top:15px;
   border-radius:26px;
-  padding:20px;
+  padding:18px 18px 15px;
   background:
     radial-gradient(circle at 18% 18%,rgba(255,255,255,.55) 0%,transparent 48%),
     linear-gradient(132deg,var(--hero) 0%,var(--hero2) 58%,var(--hero3) 100%);
@@ -642,16 +664,16 @@ body[data-theme="comic"] .hero{
   position:relative;
   z-index:2;
   display:flex;
-  gap:16px;
+  gap:14px;
   align-items:center;
 }
 .mascot{
   position:relative;
-  width:124px;
-  height:124px;
+  width:112px;
+  height:112px;
   flex-shrink:0;
-  border-radius:26px;
-  padding:5px;
+  border-radius:24px;
+  padding:4px;
   background:var(--stageBg);
   border:1.5px solid var(--stageBorder);
   box-shadow:0 12px 24px -10px rgba(20,45,35,.22),inset 0 2px 6px rgba(255,255,255,.68);
@@ -702,13 +724,13 @@ body[data-theme="scifi"] .mascot.is-crown{
   box-shadow:0 0 32px rgba(255,214,110,.45),inset 0 0 18px rgba(255,226,130,.28);
 }
 body[data-theme="adventure"] .mascot{
-  border-radius:24px;
+  border-radius:22px;
   box-shadow:0 10px 22px -10px rgba(92,68,26,.28),inset 0 0 0 2px rgba(255,252,238,.7);
 }
 body[data-theme="comic"] .mascot{
   border:2px solid var(--line);
   box-shadow:3px 4px 0 var(--line);
-  border-radius:20px;
+  border-radius:18px;
 }
 .mascot svg{width:100%;height:100%;display:block;overflow:visible}
 
@@ -718,10 +740,10 @@ body[data-theme="comic"] .mascot{
   min-width:0;
   background:var(--card);
   border:1.5px solid var(--line);
-  padding:14px 16px;
-  border-radius:20px 20px 20px 6px;
-  font-size:13.5px;
-  line-height:1.75;
+  padding:12px 14px;
+  border-radius:18px 18px 18px 6px;
+  font-size:13px;
+  line-height:1.68;
   box-shadow:var(--highlight),0 10px 24px -12px rgba(0,0,0,.14);
   backdrop-filter:blur(12px);
 }
@@ -729,7 +751,7 @@ body[data-theme="comic"] .mascot{
   content:"";
   position:absolute;
   left:-7px;
-  bottom:20px;
+  bottom:18px;
   width:13px;
   height:13px;
   background:var(--cardSolid);
@@ -757,11 +779,11 @@ body[data-theme="comic"] .speech::before{
   color:var(--accent);
   background:var(--soft);
   border:1px solid var(--line);
-  padding:3px 10px;
+  padding:2.5px 9px;
   border-radius:999px;
-  font-size:11px;
+  font-size:10.5px;
   font-weight:800;
-  margin-bottom:7px;
+  margin-bottom:5px;
   letter-spacing:.2px;
 }
 body[data-theme="comic"] .speaker{
@@ -776,16 +798,16 @@ body[data-theme="comic"] .speaker{
   position:relative;
   z-index:2;
   display:grid;
-  grid-template-columns:1.3fr 1fr 1fr;
-  gap:10px;
-  margin-top:16px;
+  grid-template-columns:1.25fr 1fr 1fr;
+  gap:9px;
+  margin-top:13px;
 }
 .stat{
   background:var(--card);
   border:1px solid var(--line);
-  border-radius:16px;
+  border-radius:15px;
   text-align:center;
-  padding:12px 8px;
+  padding:10px 6px;
   box-shadow:var(--highlight),0 8px 18px -10px rgba(0,0,0,.14);
   backdrop-filter:blur(12px);
 }
@@ -815,15 +837,15 @@ body[data-theme="comic"] .stat-main{
 }
 .stat strong{
   display:block;
-  font-size:27px;
-  line-height:1.15;
+  font-size:25px;
+  line-height:1.12;
   font-weight:850;
   font-variant-numeric:tabular-nums;
   color:var(--accent);
   overflow-wrap:anywhere;
 }
 .stat-main strong{
-  font-size:31px;
+  font-size:29px;
   color:#b6640c;
 }
 body[data-theme="scifi"] .stat-main strong{color:var(--gold)}
@@ -836,58 +858,281 @@ body[data-theme="comic"] .stat-main strong{color:var(--goldInk)}
   font-size:11px;
   font-weight:650;
   color:var(--muted);
-  margin-top:4px;
+  margin-top:3px;
 }
 .stat-main span{color:var(--goldInk);font-weight:750}
 body[data-theme="scifi"] .stat-main span{color:#ffe6a3}
 
-/* Quick Actions Bar */
-.bar{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:9px;
-  margin:14px 0 10px;
-}
-.bar button{
+/* =========================================================
+   v3 Hero Embedded Sprint Wish Anchor Bar
+   ========================================================= */
+.sprint-wish{
+  position:relative;
+  z-index:2;
+  width:100%;
+  margin-top:11px;
+  padding:10px 12px;
+  border-radius:16px;
   background:var(--card);
-  border:1px solid var(--line);
-  border-radius:14px;
-  font-size:12.5px;
-  font-weight:700;
-  padding:11px 8px;
-  box-shadow:var(--highlight),0 6px 16px -10px rgba(0,0,0,.12);
-  backdrop-filter:blur(10px);
+  border:1.5px solid var(--line);
+  box-shadow:var(--highlight),0 8px 20px -10px rgba(0,0,0,.15);
+  backdrop-filter:blur(12px);
+  display:flex;
+  align-items:center;
+  gap:11px;
+  text-align:left;
+  color:var(--ink);
+  overflow:hidden;
 }
-body[data-theme="comic"] .bar button{
+.sprint-wish.ready{
+  border-color:var(--gold);
+  background:linear-gradient(135deg,rgba(255,252,240,.96),rgba(255,241,196,.94));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 10px 24px -10px rgba(204,136,24,.4);
+}
+body[data-theme="scifi"] .sprint-wish.ready{
+  background:linear-gradient(135deg,rgba(24,56,98,.94),rgba(40,68,108,.9));
+  border-color:var(--gold);
+  box-shadow:0 0 22px rgba(255,214,110,.22);
+}
+body[data-theme="comic"] .sprint-wish{
   border:2px solid var(--line);
   box-shadow:2px 3px 0 var(--line);
 }
-@media(hover:hover){
-  .bar button:hover{transform:translateY(-2px);border-color:var(--lineStrong);box-shadow:var(--shadowHover)}
-  body[data-theme="comic"] .bar button:hover{transform:translate(-1px,-2px);box-shadow:4px 5px 0 var(--line)}
+body[data-theme="comic"] .sprint-wish.ready{
+  background:linear-gradient(135deg,#fffef5,#ffefad);
+  box-shadow:3px 4px 0 var(--line);
 }
-.rule-note{
-  margin:0;
-  padding:8px 12px;
-  border-radius:12px;
-  background:var(--soft2);
-  border:1px dashed var(--line);
-  font-size:11.5px;
-  line-height:1.65;
+@media(hover:hover){
+  .sprint-wish:hover{
+    transform:translateY(-1px);
+    border-color:var(--lineStrong);
+  }
+}
+.sprint-icon{
+  width:40px;
+  height:40px;
+  border-radius:13px;
+  background:linear-gradient(145deg,rgba(255,255,255,.84),var(--soft2));
+  border:1px solid var(--line);
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+}
+.sprint-wish.ready .sprint-icon{
+  background:radial-gradient(circle at 45% 40%,#fffbe6,rgba(255,218,120,.6));
+  border-color:rgba(218,148,26,.55);
+}
+body[data-theme="scifi"] .sprint-icon{
+  background:linear-gradient(145deg,rgba(44,86,138,.68),rgba(16,35,66,.88));
+}
+body[data-theme="comic"] .sprint-icon{border:1.5px solid var(--line)}
+.sprint-icon > span{width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center}
+.sprint-body{flex:1;min-width:0}
+.sprint-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:5px;
+}
+.sprint-title{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-size:12.5px;
+  font-weight:800;
+  min-width:0;
+  flex:1;
+}
+.sprint-name{
+  min-width:0;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.sprint-tag{
+  font-size:9.5px;
+  font-weight:800;
+  padding:1.5px 6px;
+  border-radius:999px;
+  background:var(--soft);
+  color:var(--accent);
+  border:1px solid var(--line);
+  flex-shrink:0;
+}
+.sprint-wish.ready .sprint-tag{
+  background:linear-gradient(135deg,var(--gold2),var(--gold));
+  color:var(--goldInk);
+  border-color:transparent;
+}
+.sprint-score{
+  display:inline-flex;
+  align-items:center;
+  gap:3px;
+  font-size:12px;
+  font-weight:850;
+  font-variant-numeric:tabular-nums;
+  color:var(--accent);
+  flex-shrink:0;
+}
+.sprint-wish.ready .sprint-score{color:#b6640c}
+body[data-theme="scifi"] .sprint-wish.ready .sprint-score{color:var(--gold)}
+body[data-theme="comic"] .sprint-wish.ready .sprint-score{color:var(--goldInk)}
+.sprint-track{
+  height:7px;
+  border-radius:999px;
+  background:var(--soft);
+  overflow:hidden;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.1);
+}
+body[data-theme="comic"] .sprint-track{border:1px solid var(--line);box-shadow:none}
+.sprint-fill{
+  position:relative;
+  height:100%;
+  border-radius:999px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2),var(--gold));
+  transition:width .42s cubic-bezier(.22,.85,.32,1);
+  overflow:hidden;
+}
+.sprint-fill::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.55) 50%,transparent 75%);
+  transform:translateX(-100%);
+  animation:shimmerBar 2.8s ease-in-out infinite;
+}
+.sprint-wish.ready .sprint-fill{
+  background:linear-gradient(90deg,#f59e0b,var(--gold),var(--gold2));
+}
+.sprint-sub{
+  display:flex;
+  align-items:center;
+  gap:4px;
+  margin-top:4px;
+  font-size:11px;
+  font-weight:650;
   color:var(--muted);
 }
+.sprint-wish.ready .sprint-sub{
+  color:var(--accent);
+  font-weight:750;
+}
+.sprint-arrow{
+  color:var(--muted);
+  flex-shrink:0;
+}
+
+/* =========================================================
+   v3 Three-Deck Segmented Navigation Bar
+   ========================================================= */
+.deck-nav{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:6px;
+  padding:5px;
+  margin:14px 0 14px;
+  border-radius:18px;
+  background:var(--card);
+  border:1.5px solid var(--line);
+  box-shadow:var(--highlight),var(--shadow);
+  backdrop-filter:blur(12px);
+}
+body[data-theme="comic"] .deck-nav{
+  border:2px solid var(--line);
+  box-shadow:var(--shadow);
+}
+.deck-tab{
+  position:relative;
+  border:1px solid transparent;
+  background:transparent;
+  color:var(--muted);
+  border-radius:13px;
+  padding:9px 6px;
+  font-size:12.5px;
+  font-weight:750;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  min-width:0;
+  white-space:nowrap;
+}
+.deck-tab.active{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:var(--primaryInk);
+  box-shadow:0 6px 16px -6px rgba(24,104,82,.45);
+}
+.deck-tab.active .ico svg path[stroke="var(--accent)"],
+.deck-tab.active .ico svg rect[stroke="var(--accent)"],
+.deck-tab.active .ico svg circle[stroke="var(--accent)"]{stroke:currentColor}
+.deck-tab.active .ico svg path[fill="var(--accent)"],
+.deck-tab.active .ico svg rect[fill="var(--accent)"]{fill:currentColor}
+body[data-theme="scifi"] .deck-tab.active{
+  box-shadow:0 6px 18px -6px rgba(90,226,255,.45);
+}
+body[data-theme="comic"] .deck-tab.active{
+  background:var(--gold);
+  color:var(--goldInk);
+  border:2px solid var(--line);
+  box-shadow:2px 2px 0 var(--line);
+}
+.deck-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:2px;
+  font-size:10px;
+  font-weight:850;
+  font-variant-numeric:tabular-nums;
+  padding:1.5px 6px;
+  border-radius:999px;
+  background:var(--soft);
+  color:var(--accent);
+  border:1px solid var(--line);
+  line-height:1.2;
+}
+.deck-tab.active .deck-badge{
+  background:rgba(255,255,255,.22);
+  color:var(--primaryInk);
+  border-color:rgba(255,255,255,.28);
+}
+body[data-theme="comic"] .deck-tab.active .deck-badge{
+  background:#fffef7;
+  color:var(--goldInk);
+  border-color:var(--line);
+}
+.deck-badge.alert{
+  background:linear-gradient(135deg,#ff9a3d,#f25f3a);
+  color:#ffffff;
+  border-color:transparent;
+  box-shadow:0 3px 8px -2px rgba(232,88,42,.5);
+}
+.deck-badge.crown-badge{
+  background:linear-gradient(135deg,var(--gold2),var(--gold));
+  color:var(--goldInk);
+  border-color:rgba(166,112,20,.25);
+}
+.deck-panel{display:none}
+.deck-panel.active{display:block;animation:panelFade .22s ease}
 
 /* Section Headers */
 .head{
   display:flex;
   justify-content:space-between;
   align-items:center;
-  gap:10px;
-  margin:24px 0 12px;
+  gap:8px;
+  margin:6px 0 11px;
+  flex-wrap:wrap;
+}
+.head-tools{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  margin-left:auto;
 }
 .head-pill{
   font-size:11.5px;
-  font-weight:650;
+  font-weight:700;
   color:var(--muted);
   background:var(--soft);
   border:1px solid var(--line);
@@ -895,12 +1140,34 @@ body[data-theme="comic"] .bar button{
   border-radius:999px;
   white-space:nowrap;
 }
+.today-chip{
+  padding:7px 10px;
+  border-radius:11px;
+  font-size:11.5px;
+  font-weight:750;
+  background:var(--card);
+  border:1px solid var(--line);
+  color:var(--muted);
+  white-space:nowrap;
+}
+.today-chip.is-away{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:var(--primaryInk);
+  border-color:transparent;
+  box-shadow:0 4px 12px -4px rgba(24,104,82,.45);
+}
+body[data-theme="comic"] .today-chip{border:1.5px solid var(--line)}
+body[data-theme="comic"] .today-chip.is-away{
+  background:var(--gold);
+  color:var(--goldInk);
+  border:2px solid var(--line);
+}
 input[type=date]{
-  max-width:158px;
-  font-size:12.5px;
+  max-width:146px;
+  font-size:12px;
   font-weight:650;
-  padding:8px 11px;
-  border-radius:12px;
+  padding:7px 10px;
+  border-radius:11px;
   box-shadow:0 4px 12px -6px rgba(0,0,0,.1);
 }
 body[data-theme="scifi"] input,
@@ -908,8 +1175,8 @@ body[data-theme="scifi"] select{color-scheme:dark}
 
 /* 7-Day Growth Stamp Strip */
 .week-card{
-  padding:12px 14px 13px;
-  margin-bottom:11px;
+  padding:11px 13px 12px;
+  margin-bottom:10px;
   background:var(--card);
   border:1px solid var(--line);
   border-radius:18px;
@@ -925,7 +1192,7 @@ body[data-theme="comic"] .week-card{
   justify-content:space-between;
   align-items:center;
   gap:8px;
-  margin-bottom:10px;
+  margin-bottom:9px;
 }
 .week-title{
   display:inline-flex;
@@ -962,15 +1229,15 @@ body[data-theme="comic"] .week-streak{border:1.5px solid var(--line)}
 .week-grid{
   display:grid;
   grid-template-columns:repeat(7,minmax(0,1fr));
-  gap:7px;
+  gap:6px;
 }
 .stamp-day{
   min-width:0;
   display:flex;
   flex-direction:column;
   align-items:center;
-  gap:5px;
-  padding:7px 2px 6px;
+  gap:4px;
+  padding:6px 2px 5px;
   border-radius:14px;
   background:var(--soft2);
   border:1.5px solid transparent;
@@ -989,24 +1256,17 @@ body[data-theme="scifi"] .stamp-day.active{
   background:rgba(26,56,96,.92);
   box-shadow:0 0 14px rgba(90,226,255,.22);
 }
-body[data-theme="comic"] .stamp-day{
-  border:1.5px solid rgba(52,35,71,.24);
-}
+body[data-theme="comic"] .stamp-day{border:1.5px solid rgba(52,35,71,.24)}
 body[data-theme="comic"] .stamp-day.active{
   border:2px solid var(--line);
   background:var(--gold2);
   color:var(--goldInk);
   box-shadow:2px 2px 0 var(--line);
 }
-.stamp-wd{
-  font-size:10.5px;
-  line-height:1.1;
-  font-weight:750;
-  white-space:nowrap;
-}
+.stamp-wd{font-size:10.5px;line-height:1.1;font-weight:750;white-space:nowrap}
 .stamp-seal{
-  width:38px;
-  height:38px;
+  width:36px;
+  height:36px;
   border-radius:50%;
   display:grid;
   place-items:center;
@@ -1040,12 +1300,7 @@ body[data-theme="comic"] .stamp-day.full .stamp-seal{
   border-color:var(--line);
   box-shadow:2px 2px 0 var(--line);
 }
-.stamp-date{
-  font-size:10px;
-  font-variant-numeric:tabular-nums;
-  opacity:.85;
-  line-height:1.1;
-}
+.stamp-date{font-size:10px;font-variant-numeric:tabular-nums;opacity:.85;line-height:1.1}
 .stamp-count-dot{
   position:absolute;
   right:-3px;
@@ -1063,14 +1318,11 @@ body[data-theme="comic"] .stamp-day.full .stamp-seal{
   color:var(--primaryInk);
   border:1.5px solid var(--cardSolid);
 }
-.stamp-day.full .stamp-count-dot{
-  background:#b85f0b;
-  color:#fffdf5;
-}
+.stamp-day.full .stamp-count-dot{background:#b85f0b;color:#fffdf5}
 
-/* Progress Card */
+/* Daily Progress Card */
 .progress{
-  padding:14px 16px;
+  padding:13px 15px;
   background:var(--card);
   border:1px solid var(--line);
   border-radius:18px;
@@ -1086,20 +1338,22 @@ body[data-theme="comic"] .progress{
   justify-content:space-between;
   align-items:center;
   gap:8px;
+  flex-wrap:wrap;
   font-size:13px;
   font-weight:750;
-  margin-bottom:10px;
+  margin-bottom:9px;
 }
 .progress-right{
   display:inline-flex;
   align-items:center;
-  gap:8px;
+  gap:6px;
+  flex-wrap:wrap;
 }
 .progress-pct{
   display:inline-flex;
   align-items:center;
   gap:4px;
-  padding:2px 9px;
+  padding:2.5px 9px;
   border-radius:999px;
   font-size:11px;
   font-weight:800;
@@ -1111,7 +1365,25 @@ body[data-theme="comic"] .progress{
 .progress-pct.all-done{
   background:linear-gradient(135deg,var(--gold2),var(--gold));
   color:var(--goldInk);
-  border-color:transparent;
+  border-color:rgba(176,116,22,.28);
+}
+.progress-pct.double-glory{
+  background:linear-gradient(135deg,#fff0a6,#f5b443,#f08c2e);
+  color:#4c2604;
+  border-color:rgba(186,102,16,.38);
+  box-shadow:0 4px 12px -4px rgba(218,136,24,.55);
+}
+.bonus-mini-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:3px;
+  padding:2px 8px;
+  border-radius:999px;
+  font-size:10.5px;
+  font-weight:800;
+  background:var(--warnBg);
+  color:var(--warnInk);
+  border:1px solid var(--warnLine);
 }
 .track{
   height:11px;
@@ -1147,11 +1419,11 @@ body[data-theme="comic"] .track{
   font-size:13px;
   font-weight:800;
   color:var(--ink);
-  margin:18px 2px 10px;
+  margin:16px 2px 9px;
 }
 .group-sub{
   font-size:11px;
-  font-weight:600;
+  font-weight:650;
   color:var(--muted);
 }
 .group-count{
@@ -1170,10 +1442,54 @@ body[data-theme="comic"] .track{
   background:linear-gradient(90deg,var(--line),transparent);
 }
 
+/* Elective Course Bonus Starlight Cabin */
+.bonus-cabin{
+  margin-top:18px;
+  padding:14px 13px 14px;
+  border-radius:22px;
+  background:var(--bonusBg);
+  border:1.5px dashed var(--bonusBorder);
+  box-shadow:var(--highlight),0 10px 26px -14px rgba(186,120,20,.26);
+  position:relative;
+}
+body[data-theme="comic"] .bonus-cabin{
+  border:2px dashed var(--line);
+  box-shadow:3px 4px 0 var(--line);
+}
+.bonus-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:11px;
+}
+.bonus-title{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  font-size:13.5px;
+  font-weight:850;
+  color:var(--ink);
+}
+.bonus-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  font-size:10.5px;
+  font-weight:800;
+  padding:3px 9px;
+  border-radius:999px;
+  background:linear-gradient(135deg,var(--gold2),var(--gold));
+  color:var(--goldInk);
+  border:1px solid rgba(176,116,22,.3);
+}
+body[data-theme="comic"] .bonus-pill{border:1.5px solid var(--line)}
+
 .task-grid{
   display:grid;
   grid-template-columns:1fr 1fr;
-  gap:11px;
+  gap:10px;
 }
 .task{
   position:relative;
@@ -1181,8 +1497,8 @@ body[data-theme="comic"] .track{
   align-items:center;
   justify-content:flex-start;
   gap:10px;
-  min-height:84px;
-  padding:13px 12px;
+  min-height:80px;
+  padding:12px 12px;
   text-align:left;
   background:var(--card);
   border:1.5px solid var(--line);
@@ -1190,15 +1506,30 @@ body[data-theme="comic"] .track{
   box-shadow:var(--highlight),var(--shadow);
   backdrop-filter:blur(12px);
 }
+.task.is-bonus{
+  border-style:dashed;
+  border-color:var(--bonusBorder);
+}
 .task.done{
   background:var(--done);
+  border-style:solid;
   border-color:var(--doneLine);
+}
+.task.is-bonus.done{
+  background:linear-gradient(145deg,rgba(255,248,220,.96),rgba(255,232,164,.82));
+  border-color:var(--gold);
+}
+body[data-theme="scifi"] .task.is-bonus.done{
+  background:linear-gradient(145deg,rgba(32,68,108,.92),rgba(48,74,114,.86));
+  border-color:var(--gold);
 }
 body[data-theme="comic"] .task{
   border:2px solid var(--line);
   box-shadow:var(--shadow);
 }
-body[data-theme="comic"] .task.done{background:var(--done)}
+body[data-theme="comic"] .task.is-bonus{border-style:dashed}
+body[data-theme="comic"] .task.done{background:var(--done);border-style:solid}
+body[data-theme="comic"] .task.is-bonus.done{background:#ffefad;border-style:solid}
 @media(hover:hover){
   .task:hover{
     transform:translateY(-2px);
@@ -1212,8 +1543,8 @@ body[data-theme="comic"] .task.done{background:var(--done)}
 }
 
 .task-icon{
-  width:44px;
-  height:44px;
+  width:42px;
+  height:42px;
   border-radius:14px;
   display:grid;
   place-items:center;
@@ -1229,16 +1560,12 @@ body[data-theme="scifi"] .task-icon{
   background:rgba(255,255,255,.82);
   border-color:var(--doneLine);
 }
-body[data-theme="scifi"] .task.done .task-icon{
-  background:rgba(90,226,255,.18);
-}
-body[data-theme="comic"] .task-icon{
-  border:1.5px solid var(--line);
-  background:var(--soft2);
-}
+.task.is-bonus.done .task-icon{border-color:var(--gold)}
+body[data-theme="scifi"] .task.done .task-icon{background:rgba(90,226,255,.18)}
+body[data-theme="comic"] .task-icon{border:1.5px solid var(--line);background:var(--soft2)}
 .task-icon > span{
-  width:28px;
-  height:28px;
+  width:27px;
+  height:27px;
   display:inline-flex;
   align-items:center;
   justify-content:center;
@@ -1254,20 +1581,17 @@ body[data-theme="comic"] .task-icon > span{animation:comicPop 3.5s ease-in-out i
   font-size:13.5px;
   font-weight:750;
   display:block;
-  line-height:1.45;
+  line-height:1.4;
   color:var(--ink);
 }
 .task-sub{
   font-size:11px;
   color:var(--muted);
   display:block;
-  margin-top:3px;
+  margin-top:2px;
   font-weight:500;
 }
-.task.done .task-sub{
-  color:var(--accent);
-  font-weight:650;
-}
+.task.done .task-sub{color:var(--accent);font-weight:650}
 
 .points{
   display:inline-flex;
@@ -1278,7 +1602,7 @@ body[data-theme="comic"] .task-icon > span{animation:comicPop 3.5s ease-in-out i
   font-weight:800;
   font-variant-numeric:tabular-nums;
   white-space:nowrap;
-  padding:5px 10px;
+  padding:5px 9px;
   border-radius:999px;
   background:var(--soft);
   color:var(--accent);
@@ -1291,6 +1615,10 @@ body[data-theme="comic"] .task-icon > span{animation:comicPop 3.5s ease-in-out i
   border-color:transparent;
   box-shadow:0 4px 12px -4px rgba(20,120,86,.45);
 }
+.task.is-bonus.done .points{
+  background:linear-gradient(135deg,var(--gold2),var(--gold));
+  color:var(--goldInk);
+}
 body[data-theme="comic"] .points{
   background:var(--gold);
   color:var(--goldInk);
@@ -1301,6 +1629,223 @@ body[data-theme="comic"] .task.done .points{
   color:var(--doneBadgeInk);
   border:1.5px solid var(--line);
 }
+
+/* =========================================================
+   v3 Deck 2: Pending Parent Voucher Wallet & Fulfilled Album
+   ========================================================= */
+.wallet-section{margin-bottom:20px}
+.wallet-empty{
+  padding:15px 16px;
+  border-radius:18px;
+  background:var(--card);
+  border:1.5px dashed var(--lineStrong);
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:12.5px;
+  line-height:1.6;
+  color:var(--muted);
+}
+body[data-theme="comic"] .wallet-empty{border:2px dashed var(--line)}
+.wallet-list{
+  display:grid;
+  gap:11px;
+}
+.wallet-ticket{
+  position:relative;
+  display:grid;
+  grid-template-columns:86px 14px 1fr;
+  align-items:stretch;
+  border-radius:20px;
+  overflow:hidden;
+  background:linear-gradient(135deg,var(--cardSolid) 0%,rgba(255,244,205,.96) 100%);
+  border:1.5px solid var(--gold);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 12px 26px -12px rgba(204,136,24,.4);
+}
+body[data-theme="scifi"] .wallet-ticket{
+  background:linear-gradient(135deg,rgba(22,52,92,.95),rgba(36,64,108,.9));
+  border-color:var(--gold);
+  box-shadow:0 0 24px rgba(255,214,110,.2);
+}
+body[data-theme="comic"] .wallet-ticket{
+  background:linear-gradient(135deg,#fffef6,#ffefad);
+  border:2px solid var(--line);
+  box-shadow:3px 4px 0 var(--line);
+}
+.wallet-stub{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  padding:12px 8px;
+  background:rgba(255,224,132,.24);
+}
+body[data-theme="scifi"] .wallet-stub{background:rgba(255,214,110,.12)}
+.wallet-stub-ico{
+  width:46px;
+  height:46px;
+  border-radius:15px;
+  background:rgba(255,255,255,.86);
+  border:1px solid rgba(218,148,26,.45);
+  display:grid;
+  place-items:center;
+}
+body[data-theme="scifi"] .wallet-stub-ico{background:rgba(16,38,70,.85)}
+.wallet-stub-ico > span{width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center}
+.wallet-stub-cost{
+  font-size:11px;
+  font-weight:800;
+  font-variant-numeric:tabular-nums;
+  color:var(--goldInk);
+}
+body[data-theme="scifi"] .wallet-stub-cost{color:var(--gold)}
+
+.wallet-perf{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.wallet-perf::before,
+.wallet-perf::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  width:16px;
+  height:16px;
+  border-radius:50%;
+  background:var(--notchBg);
+  border:1.5px solid var(--gold);
+  transform:translateX(-50%);
+}
+.wallet-perf::before{top:-9px}
+.wallet-perf::after{bottom:-9px}
+body[data-theme="comic"] .wallet-perf::before,
+body[data-theme="comic"] .wallet-perf::after{border:2px solid var(--line)}
+.wallet-perf i{
+  display:block;
+  height:calc(100% - 22px);
+  border-left:1.5px dashed var(--gold);
+}
+body[data-theme="comic"] .wallet-perf i{border-left-color:var(--line)}
+
+.wallet-main{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:12px 14px 12px 8px;
+  flex-wrap:wrap;
+}
+.wallet-info{min-width:130px;flex:1}
+.wallet-name{
+  font-size:15px;
+  font-weight:850;
+  line-height:1.3;
+  display:block;
+}
+.wallet-meta{
+  display:block;
+  font-size:11px;
+  color:var(--muted);
+  margin-top:3px;
+}
+.wallet-status-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  margin-top:5px;
+  padding:2px 8px;
+  border-radius:999px;
+  font-size:10.5px;
+  font-weight:800;
+  background:var(--soft);
+  color:var(--accent);
+  border:1px solid var(--line);
+}
+.fulfill-btn{
+  padding:9px 13px;
+  border-radius:12px;
+  font-size:12px;
+  font-weight:800;
+  flex-shrink:0;
+}
+
+/* Fulfilled Dream Album */
+.fulfilled-album{
+  margin-top:12px;
+  border-radius:18px;
+  background:var(--card);
+  border:1px solid var(--line);
+  box-shadow:var(--highlight);
+  overflow:hidden;
+}
+body[data-theme="comic"] .fulfilled-album{border:2px solid var(--line)}
+.fulfilled-album summary{
+  list-style:none;
+  cursor:pointer;
+  padding:11px 14px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  font-size:12.5px;
+  font-weight:800;
+  color:var(--ink);
+  user-select:none;
+}
+.fulfilled-album summary::-webkit-details-marker{display:none}
+.fulfilled-album[open] .album-chev{transform:rotate(180deg)}
+.album-chev{transition:transform .2s ease;color:var(--muted)}
+.fulfilled-list{
+  display:grid;
+  gap:9px;
+  padding:0 12px 12px;
+}
+.fulfilled-ticket{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:11px 12px;
+  border-radius:15px;
+  background:var(--soft2);
+  border:1px solid var(--line);
+  overflow:hidden;
+}
+.fulfilled-ico{
+  width:38px;
+  height:38px;
+  border-radius:12px;
+  background:var(--cardSolid);
+  border:1px solid var(--line);
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+}
+.fulfilled-ico > span{width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center}
+.fulfilled-info{flex:1;min-width:0;padding-right:84px}
+.fulfilled-info strong{display:block;font-size:13.5px;font-weight:800}
+.fulfilled-info small{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+.dream-stamp{
+  position:absolute;
+  right:10px;
+  top:50%;
+  transform:translateY(-50%) rotate(-10deg);
+  padding:4px 9px;
+  border-radius:9px;
+  border:2px solid var(--stampInk);
+  color:var(--stampInk);
+  background:rgba(255,248,224,.72);
+  font-size:10.5px;
+  font-weight:900;
+  letter-spacing:.4px;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.5);
+  pointer-events:none;
+  white-space:nowrap;
+}
+body[data-theme="scifi"] .dream-stamp{background:rgba(16,38,70,.72)}
 
 /* Physical Perforated Foil Wish Vouchers */
 .rewards{
@@ -1320,6 +1865,9 @@ body[data-theme="comic"] .task.done .points{
   box-shadow:var(--highlight),var(--shadow);
   backdrop-filter:blur(12px);
   transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.reward.is-pinned{
+  border-color:var(--accent);
 }
 .reward.ready{
   background:linear-gradient(160deg,var(--cardSolid) 0%,rgba(255,243,205,.96) 100%);
@@ -1352,12 +1900,41 @@ body[data-theme="comic"] .reward.ready{
 body[data-theme="scifi"] .reward.ready::after{
   background:linear-gradient(115deg,transparent 38%,rgba(255,236,162,.28) 50%,transparent 62%);
 }
-.voucher-ribbon{
-  position:absolute;
-  top:8px;
-  right:8px;
+.reward-badges-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:4px;
+  padding:8px 8px 0;
+  position:relative;
   z-index:2;
-  padding:2px 7px;
+}
+.pin-wish-btn{
+  padding:3px 7px;
+  border-radius:999px;
+  font-size:10px;
+  font-weight:750;
+  background:var(--soft);
+  color:var(--muted);
+  border:1px solid var(--line);
+  gap:3px;
+  width:auto !important;
+}
+.pin-wish-btn.pinned{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:var(--primaryInk);
+  border-color:transparent;
+}
+.pin-wish-btn.pinned .ico svg circle[stroke="var(--accent)"]{stroke:currentColor}
+.pin-wish-btn.pinned .ico svg circle[fill="var(--accent)"]{fill:currentColor}
+.pin-wish-btn.pinned .ico svg circle[fill="var(--icoFill)"]{fill:rgba(255,255,255,.18)}
+body[data-theme="comic"] .pin-wish-btn{border:1.5px solid var(--line)}
+body[data-theme="comic"] .pin-wish-btn.pinned{
+  background:var(--accent);
+  color:#ffffff;
+}
+.voucher-ribbon{
+  padding:2.5px 7px;
   border-radius:999px;
   font-size:9.5px;
   font-weight:850;
@@ -1366,6 +1943,7 @@ body[data-theme="scifi"] .reward.ready::after{
   color:var(--goldInk);
   border:1px solid rgba(176,116,22,.32);
   box-shadow:0 3px 8px -3px rgba(186,120,20,.45);
+  white-space:nowrap;
 }
 body[data-theme="comic"] .voucher-ribbon{border:1.5px solid var(--line)}
 
@@ -1373,7 +1951,7 @@ body[data-theme="comic"] .voucher-ribbon{border:1.5px solid var(--line)}
   display:flex;
   flex-direction:column;
   align-items:center;
-  padding:15px 11px 10px;
+  padding:8px 11px 10px;
   flex:1;
 }
 .voucher-tear{
@@ -1400,13 +1978,9 @@ body[data-theme="comic"] .voucher-ribbon{border:1.5px solid var(--line)}
 .voucher-tear::before{left:-9px}
 .voucher-tear::after{right:-9px}
 .reward.ready .voucher-tear::before,
-.reward.ready .voucher-tear::after{
-  border-color:var(--gold);
-}
+.reward.ready .voucher-tear::after{border-color:var(--gold)}
 body[data-theme="comic"] .voucher-tear::before,
-body[data-theme="comic"] .voucher-tear::after{
-  border:2px solid var(--line);
-}
+body[data-theme="comic"] .voucher-tear::after{border:2px solid var(--line)}
 .voucher-line{
   width:calc(100% - 22px);
   border-top:1.5px dashed var(--lineStrong);
@@ -1423,14 +1997,14 @@ body[data-theme="scifi"] .reward-stub{background:rgba(8,22,46,.22)}
 .reward.ready .reward-stub{background:rgba(255,224,132,.18)}
 
 .reward-stage{
-  width:62px;
-  height:62px;
-  border-radius:20px;
+  width:58px;
+  height:58px;
+  border-radius:19px;
   background:linear-gradient(145deg,rgba(255,255,255,.8),var(--soft2));
   border:1px solid var(--line);
   display:grid;
   place-items:center;
-  margin-bottom:9px;
+  margin-bottom:8px;
   box-shadow:inset 0 2px 5px rgba(255,255,255,.75);
   position:relative;
 }
@@ -1448,8 +2022,8 @@ body[data-theme="scifi"] .reward.ready .reward-stage{
 }
 body[data-theme="comic"] .reward-stage{border:1.5px solid var(--line)}
 .reward-icon{
-  width:38px;
-  height:38px;
+  width:36px;
+  height:36px;
   display:inline-flex;
   align-items:center;
   justify-content:center;
@@ -1466,19 +2040,8 @@ body[data-theme="scifi"] .reward.ready .reward-icon{animation:pulse 2s ease-in-o
 body[data-theme="adventure"] .reward.ready .reward-icon{animation:sway 3s ease-in-out infinite}
 body[data-theme="comic"] .reward.ready .reward-icon{animation:comicPop 2.6s ease-in-out infinite}
 
-.reward-name{
-  font-size:13.5px;
-  font-weight:800;
-  overflow-wrap:anywhere;
-  line-height:1.35;
-}
-.cost{
-  font-size:11.5px;
-  font-weight:650;
-  font-variant-numeric:tabular-nums;
-  color:var(--muted);
-  margin:3px 0 8px;
-}
+.reward-name{font-size:13.5px;font-weight:800;overflow-wrap:anywhere;line-height:1.35}
+.cost{font-size:11.5px;font-weight:650;font-variant-numeric:tabular-nums;color:var(--muted);margin:2px 0 7px}
 .reward-meter-wrap{width:100%;margin:auto 0 0}
 .reward-meter-meta{
   display:flex;
@@ -1490,12 +2053,7 @@ body[data-theme="comic"] .reward.ready .reward-icon{animation:comicPop 2.6s ease
   margin-bottom:4px;
 }
 .reward.ready .reward-meter-meta{color:var(--accent)}
-.reward-meter{
-  height:6px;
-  border-radius:999px;
-  background:var(--soft);
-  overflow:hidden;
-}
+.reward-meter{height:6px;border-radius:999px;background:var(--soft);overflow:hidden}
 body[data-theme="comic"] .reward-meter{border:1px solid var(--line)}
 .reward-meter-fill{
   height:100%;
@@ -1503,10 +2061,8 @@ body[data-theme="comic"] .reward-meter{border:1px solid var(--line)}
   background:linear-gradient(90deg,var(--accent),var(--accent2));
   transition:width .35s ease;
 }
-.reward.ready .reward-meter-fill{
-  background:linear-gradient(90deg,var(--gold),var(--gold2));
-}
-.reward button{
+.reward.ready .reward-meter-fill{background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.reward-stub button{
   font-size:11.5px;
   font-weight:750;
   padding:8px 6px;
@@ -1515,21 +2071,200 @@ body[data-theme="comic"] .reward-meter{border:1px solid var(--line)}
   background:var(--soft);
   color:var(--muted);
 }
-.reward.ready button{
+.reward.ready .reward-stub button{
   background:linear-gradient(135deg,var(--gold2),var(--gold));
   color:var(--goldInk);
   border-color:rgba(176,116,22,.3);
   box-shadow:0 6px 14px -6px rgba(204,136,24,.55);
 }
-.reward.ready button .ico svg path[fill="var(--gold)"]{fill:#fff8dc;stroke:var(--goldInk)}
-.reward.ready button .ico svg circle[fill="var(--gold2)"]{fill:#fff8dc}
-body[data-theme="comic"] .reward.ready button{
+.reward.ready .reward-stub button .ico svg path[fill="var(--gold)"]{fill:#fff8dc;stroke:var(--goldInk)}
+.reward.ready .reward-stub button .ico svg circle[fill="var(--gold2)"]{fill:#fff8dc}
+body[data-theme="comic"] .reward.ready .reward-stub button{
   background:var(--gold);
   border:2px solid var(--line);
   box-shadow:2px 3px 0 var(--line);
 }
 
-/* Recent Records */
+/* =========================================================
+   v3 Deck 3: Growth Rank Ladder & Archive Logs
+   ========================================================= */
+.rank-card{
+  padding:16px;
+  border-radius:22px;
+  background:var(--card);
+  border:1.5px solid var(--line);
+  box-shadow:var(--highlight),var(--shadow);
+  backdrop-filter:blur(12px);
+  margin-bottom:14px;
+}
+body[data-theme="comic"] .rank-card{
+  border:2px solid var(--line);
+  box-shadow:var(--shadow);
+}
+.rank-hero{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:14px;
+  border-radius:18px;
+  background:linear-gradient(135deg,rgba(255,250,232,.95),rgba(232,247,236,.92));
+  border:1.5px solid rgba(226,162,48,.46);
+  margin-bottom:14px;
+}
+body[data-theme="scifi"] .rank-hero{
+  background:linear-gradient(135deg,rgba(24,55,96,.92),rgba(28,42,88,.88));
+  border-color:rgba(255,214,110,.45);
+}
+body[data-theme="adventure"] .rank-hero{
+  background:linear-gradient(135deg,#fff9e6,#e7edd0);
+}
+body[data-theme="comic"] .rank-hero{
+  background:linear-gradient(135deg,#fff8c8,#ffd9eb);
+  border:2px solid var(--line);
+  box-shadow:2px 3px 0 var(--line);
+}
+.rank-emblem{
+  width:62px;
+  height:62px;
+  border-radius:20px;
+  background:radial-gradient(circle at 40% 32%,#fffce6,#ffd76c 65%,#e49a24 100%);
+  border:2px solid rgba(186,120,20,.45);
+  box-shadow:0 8px 18px -6px rgba(196,130,22,.48),inset 0 2px 4px rgba(255,255,255,.8);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  color:var(--goldInk);
+}
+body[data-theme="comic"] .rank-emblem{border:2px solid var(--line)}
+.rank-emblem b{font-size:13px;font-weight:900;line-height:1.1;margin-top:2px}
+.rank-hero-info{flex:1;min-width:0}
+.rank-hero-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:4px;
+}
+.rank-hero-title{font-size:17px;font-weight:900}
+.rank-keep-pill{
+  font-size:10px;
+  font-weight:800;
+  padding:2.5px 8px;
+  border-radius:999px;
+  background:var(--soft);
+  color:var(--accent);
+  border:1px solid var(--line);
+}
+.rank-progress-text{
+  font-size:12px;
+  font-weight:650;
+  color:var(--muted);
+  margin:4px 0 7px;
+}
+.rank-ladder{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+}
+.rank-step{
+  padding:10px 9px;
+  border-radius:14px;
+  background:var(--soft2);
+  border:1.5px solid var(--line);
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  opacity:.72;
+}
+.rank-step.unlocked{
+  opacity:1;
+  background:var(--cardSolid);
+  border-color:var(--doneLine);
+}
+.rank-step.current{
+  opacity:1;
+  background:linear-gradient(145deg,rgba(255,250,232,.98),rgba(255,232,162,.72));
+  border-color:var(--gold);
+  box-shadow:0 8px 18px -10px rgba(204,136,24,.45);
+}
+body[data-theme="scifi"] .rank-step.current{
+  background:linear-gradient(145deg,rgba(32,68,112,.95),rgba(44,68,108,.9));
+}
+body[data-theme="comic"] .rank-step{border:1.5px solid var(--line)}
+body[data-theme="comic"] .rank-step.current{
+  background:var(--gold2);
+  border:2px solid var(--line);
+  box-shadow:2px 2px 0 var(--line);
+}
+.rank-step-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:10.5px;
+  font-weight:850;
+  color:var(--accent);
+}
+.rank-step.current .rank-step-head{color:#b6640c}
+body[data-theme="scifi"] .rank-step.current .rank-step-head{color:var(--gold)}
+body[data-theme="comic"] .rank-step.current .rank-step-head{color:var(--goldInk)}
+.rank-step-name{font-size:12.5px;font-weight:800;line-height:1.3}
+.rank-step-need{font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+.archive-kpis{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:9px;
+  margin-bottom:16px;
+}
+.kpi-card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:12px 8px;
+  text-align:center;
+  box-shadow:var(--highlight),var(--shadow);
+}
+body[data-theme="comic"] .kpi-card{border:2px solid var(--line);box-shadow:2px 3px 0 var(--line)}
+.kpi-card strong{
+  display:block;
+  font-size:23px;
+  font-weight:850;
+  font-variant-numeric:tabular-nums;
+  color:var(--accent);
+  line-height:1.15;
+}
+.kpi-card span{display:block;font-size:11px;font-weight:650;color:var(--muted);margin-top:4px}
+
+.log-filters{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+  margin:0 0 10px;
+}
+.log-filter-btn{
+  padding:6px 11px;
+  border-radius:999px;
+  font-size:11.5px;
+  font-weight:750;
+  background:var(--card);
+  border:1px solid var(--line);
+  color:var(--muted);
+}
+.log-filter-btn.active{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:var(--primaryInk);
+  border-color:transparent;
+}
+body[data-theme="comic"] .log-filter-btn{border:1.5px solid var(--line)}
+body[data-theme="comic"] .log-filter-btn.active{
+  background:var(--gold);
+  color:var(--goldInk);
+}
+
+/* Records List */
 .records{
   background:var(--card);
   border:1px solid var(--line);
@@ -1546,13 +2281,13 @@ body[data-theme="comic"] .records{
   display:flex;
   gap:11px;
   align-items:center;
-  padding:12px 0;
+  padding:11px 0;
   border-bottom:1px solid var(--line);
 }
 .record:last-child{border:0}
 .record-badge{
-  width:36px;
-  height:36px;
+  width:35px;
+  height:35px;
   border-radius:12px;
   background:var(--soft2);
   border:1px solid var(--line);
@@ -1577,10 +2312,10 @@ body[data-theme="comic"] .records{
   font-size:11px;
   font-weight:500;
   color:var(--muted);
-  margin-top:3px;
+  margin-top:2px;
 }
 .record-num{
-  font-size:14.5px;
+  font-size:14px;
   font-weight:800;
   font-variant-numeric:tabular-nums;
   padding:4px 9px;
@@ -1590,12 +2325,18 @@ body[data-theme="comic"] .records{
 .plus{color:var(--accent)}
 .minus{color:#c96244}
 body[data-theme="scifi"] .minus{color:#ff9d8c}
+.expand-logs-btn{
+  margin-top:10px;
+  background:var(--card);
+  border:1px solid var(--line);
+  font-size:12px;
+}
 
 .empty{
   font-size:13px;
   text-align:center;
   color:var(--muted);
-  padding:26px 14px;
+  padding:24px 14px;
   display:flex;
   align-items:center;
   justify-content:center;
@@ -1606,7 +2347,7 @@ body[data-theme="scifi"] .minus{color:#ff9d8c}
   font-size:11px;
   line-height:1.85;
   color:var(--muted);
-  margin:28px 0 6px;
+  margin:24px 0 6px;
 }
 
 /* Modal Dialog & Custom Themed Prompt Dialog */
@@ -1657,15 +2398,50 @@ dialog[open]{animation:modalIn .24s cubic-bezier(.2,.9,.3,1.1)}
   overflow:auto;
   max-height:calc(88dvh - 66px);
 }
-.prompt-body{
-  padding:20px 20px 20px;
-}
-.prompt-hero{
+
+/* Parent Zone Quick Strip */
+.parent-quick-strip{
   display:flex;
   align-items:center;
-  gap:12px;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  padding:11px 13px;
+  border-radius:16px;
+  background:var(--soft2);
+  border:1px solid var(--line);
   margin-bottom:12px;
 }
+.parent-quick-meta{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:12.5px;
+  font-weight:750;
+}
+.parent-quick-meta b{
+  font-size:15px;
+  color:var(--accent);
+  font-variant-numeric:tabular-nums;
+}
+.parent-quick-btns{
+  display:flex;
+  align-items:center;
+  gap:7px;
+}
+.parent-rules-box{
+  margin-bottom:13px;
+  padding:10px 13px;
+  border-radius:14px;
+  background:var(--soft2);
+  border:1px dashed var(--lineStrong);
+  font-size:11.5px;
+  line-height:1.7;
+  color:var(--muted);
+}
+
+.prompt-body{padding:20px}
+.prompt-hero{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .prompt-icon-ring{
   width:46px;
   height:46px;
@@ -1684,19 +2460,8 @@ dialog[open]{animation:modalIn .24s cubic-bezier(.2,.9,.3,1.1)}
   background:var(--dangerBg);
   border-color:var(--dangerLine);
 }
-.prompt-title{
-  margin:0;
-  font-size:17px;
-  font-weight:850;
-  line-height:1.3;
-}
-.prompt-msg{
-  margin:0 0 12px;
-  font-size:13.5px;
-  line-height:1.7;
-  color:var(--ink);
-  white-space:pre-line;
-}
+.prompt-title{margin:0;font-size:17px;font-weight:850;line-height:1.3}
+.prompt-msg{margin:0 0 12px;font-size:13.5px;line-height:1.7;color:var(--ink);white-space:pre-line}
 .prompt-detail{
   padding:10px 12px;
   border-radius:13px;
@@ -1723,12 +2488,7 @@ body[data-theme="comic"] .prompt-voucher-preview{
   border:2px solid var(--line);
   box-shadow:3px 4px 0 var(--line);
 }
-.prompt-voucher-top{
-  display:flex;
-  align-items:center;
-  gap:13px;
-  padding:14px 15px 12px;
-}
+.prompt-voucher-top{display:flex;align-items:center;gap:13px;padding:14px 15px 12px}
 .prompt-voucher-icon{
   width:54px;
   height:54px;
@@ -1739,27 +2499,9 @@ body[data-theme="comic"] .prompt-voucher-preview{
   place-items:center;
   flex-shrink:0;
 }
-.prompt-voucher-info strong{
-  display:block;
-  font-size:16px;
-  font-weight:850;
-  margin-bottom:3px;
-}
-.prompt-voucher-info span{
-  display:inline-flex;
-  align-items:center;
-  gap:4px;
-  font-size:12px;
-  font-weight:750;
-  color:var(--accent);
-}
-.prompt-voucher-tear{
-  position:relative;
-  height:12px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-}
+.prompt-voucher-info strong{display:block;font-size:16px;font-weight:850;margin-bottom:3px}
+.prompt-voucher-info span{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:750;color:var(--accent)}
+.prompt-voucher-tear{position:relative;height:12px;display:flex;align-items:center;justify-content:center}
 .prompt-voucher-tear::before,
 .prompt-voucher-tear::after{
   content:"";
@@ -1774,11 +2516,7 @@ body[data-theme="comic"] .prompt-voucher-preview{
 }
 .prompt-voucher-tear::before{left:-8px}
 .prompt-voucher-tear::after{right:-8px}
-.prompt-voucher-tear i{
-  display:block;
-  width:calc(100% - 20px);
-  border-top:1.5px dashed var(--gold);
-}
+.prompt-voucher-tear i{display:block;width:calc(100% - 20px);border-top:1.5px dashed var(--gold)}
 .prompt-voucher-stats{
   display:grid;
   grid-template-columns:1fr 1fr;
@@ -1787,18 +2525,10 @@ body[data-theme="comic"] .prompt-voucher-preview{
   background:rgba(255,224,132,.15);
   font-size:12px;
 }
-.prompt-voucher-stats div{
-  display:flex;
-  flex-direction:column;
-  gap:2px;
-}
+.prompt-voucher-stats div{display:flex;flex-direction:column;gap:2px}
 .prompt-voucher-stats small{font-size:10.5px;color:var(--muted)}
 .prompt-voucher-stats b{font-size:15px;font-variant-numeric:tabular-nums;color:var(--ink)}
-.prompt-actions{
-  display:flex;
-  gap:10px;
-  margin-top:14px;
-}
+.prompt-actions{display:flex;gap:10px;margin-top:14px}
 .prompt-actions button{flex:1;padding:11px 12px;font-size:13px}
 
 .tabs{
@@ -1809,7 +2539,7 @@ body[data-theme="comic"] .prompt-voucher-preview{
   background:var(--soft);
   border:1px solid var(--line);
   border-radius:15px;
-  margin-bottom:16px;
+  margin-bottom:14px;
 }
 .tabs button{
   border:0;
@@ -1834,10 +2564,31 @@ body[data-theme="comic"] .tabs .active{
 
 .edit-row{
   display:grid;
-  grid-template-columns:1fr 82px 38px;
+  grid-template-columns:1fr 78px 38px;
   gap:8px;
   align-items:center;
-  margin:9px 0;
+  margin:8px 0;
+}
+.edit-row-meta{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  min-width:0;
+}
+.edit-group-tag{
+  font-size:10px;
+  font-weight:800;
+  padding:2px 6px;
+  border-radius:999px;
+  background:var(--soft);
+  color:var(--accent);
+  border:1px solid var(--line);
+  flex-shrink:0;
+}
+.edit-group-tag.course{
+  background:var(--warnBg);
+  color:var(--warnInk);
+  border-color:var(--warnLine);
 }
 .edit-row input{width:100%;font-size:12.5px;padding:9px 10px}
 .edit-row button{padding:9px 4px;border-radius:11px}
@@ -1975,6 +2726,11 @@ body[data-theme="comic"] .tabs .active{
   0%,62%{transform:translateX(-115%)}
   88%,100%{transform:translateX(120%)}
 }
+@keyframes shimmerBar{
+  0%,45%{transform:translateX(-120%)}
+  100%{transform:translateX(140%)}
+}
+@keyframes panelFade{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
 @keyframes dioramaDrift{0%{transform:translateX(-4px)}100%{transform:translateX(6px)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes scan{0%{background-position:0 -160%}100%{background-position:0 160%}}
@@ -1985,21 +2741,45 @@ body[data-theme="comic"] .tabs .active{
 
 /* Responsive Adjustments */
 @media(max-width:560px){
-  .wrap{padding:16px 12px 24px}
-  h1{font-size:24px}
-  .hero{padding:16px 14px;border-radius:22px}
-  .hero-row{gap:12px}
-  .mascot{width:104px;height:104px;border-radius:22px}
-  .speech{padding:12px 13px;font-size:13px}
-  .stats{gap:8px;margin-top:14px}
-  .stat{padding:10px 4px;border-radius:14px}
-  .stat strong{font-size:23px}
-  .stat-main strong{font-size:27px}
+  .wrap{padding:12px 12px 24px}
+  .brand-ext{display:none}
+  .sound-text{display:none}
+  .top{gap:6px}
+  .top-left{gap:5px}
+  .top-actions{gap:5px}
+  .brand{font-size:11.5px;padding:5px 9px 5px 7px}
+  .rank-pill{font-size:11px;padding:5px 8px 5px 7px}
+  .icon-pill{padding:5px 8px;height:30px}
+  .parent-pill{font-size:11.5px;padding:5px 10px;height:30px}
+  .title-block{margin:9px 0 5px}
+  h1{font-size:21px}
+  .sub{font-size:12px}
+  .theme-switch{gap:7px;margin:8px 0 10px}
+  .theme-btn{padding:7px 4px 6px;border-radius:14px;font-size:11px;gap:3px}
+  .theme-btn .theme-ico{width:24px;height:24px}
+  .hero{padding:13px 13px 12px;border-radius:22px}
+  .hero-row{gap:11px}
+  .mascot{width:94px;height:94px;border-radius:20px}
+  .speech{padding:10px 12px;font-size:12.5px;line-height:1.58}
+  .stats{gap:7px;margin-top:10px}
+  .stat{padding:8px 4px;border-radius:13px}
+  .stat strong{font-size:21px}
+  .stat-main strong{font-size:25px}
   .stat span{font-size:10px}
-  .week-card{padding:11px 10px 11px}
+  .sprint-wish{padding:9px 10px;gap:9px;margin-top:9px;border-radius:14px}
+  .sprint-icon{width:36px;height:36px;border-radius:11px}
+  .sprint-icon > span{width:22px;height:22px}
+  .sprint-title{font-size:12px}
+  .sprint-score{font-size:11.5px}
+  .sprint-sub{font-size:10.5px}
+  .deck-nav{margin:11px 0 11px;padding:4px;gap:4px;border-radius:16px}
+  .deck-tab{padding:8px 4px;font-size:11.5px;gap:4px;border-radius:12px}
+  .deck-tab .ico{width:15px;height:15px}
+  .deck-badge{font-size:9.5px;padding:1px 5px}
+  .week-card{padding:10px 10px 10px}
   .week-grid{gap:4px}
-  .stamp-day{padding:6px 1px 5px;border-radius:12px;gap:4px}
-  .stamp-seal{width:33px;height:33px}
+  .stamp-day{padding:5px 1px 4px;border-radius:11px;gap:3px}
+  .stamp-seal{width:32px;height:32px}
   .stamp-wd{font-size:10px}
   .stamp-date{font-size:9.5px}
   .task-grid{gap:9px}
@@ -2008,40 +2788,49 @@ body[data-theme="comic"] .tabs .active{
     grid-template-columns:auto 1fr;
     grid-template-areas:"icon pts" "main main";
     align-items:center;
-    row-gap:8px;
+    row-gap:7px;
     column-gap:8px;
-    padding:12px 11px;
-    min-height:94px;
+    padding:11px 10px;
+    min-height:90px;
   }
-  .task-icon{grid-area:icon;width:38px;height:38px;border-radius:12px}
-  .task-icon > span{width:24px;height:24px}
-  .points{grid-area:pts;justify-self:end;font-size:11.5px;padding:4px 8px}
+  .task-icon{grid-area:icon;width:36px;height:36px;border-radius:11px}
+  .task-icon > span{width:23px;height:23px}
+  .points{grid-area:pts;justify-self:end;font-size:11px;padding:4px 8px}
   .task-main{grid-area:main}
   .task-name{font-size:13px;line-height:1.35}
   .task-sub{font-size:10.5px;margin-top:2px}
-  .rewards{gap:9px}
-  .reward-top{padding:12px 7px 8px}
-  .reward-stub{padding:3px 7px 9px}
+  .rewards{grid-template-columns:repeat(2,1fr);gap:10px}
+  .reward-top{padding:8px 8px 8px}
+  .reward-stub{padding:4px 8px 10px}
   .reward-stage{width:52px;height:52px;border-radius:16px}
   .reward-icon{width:32px;height:32px}
-  .reward-name{font-size:12px}
-  .cost{font-size:10.5px}
-  .reward button{font-size:10.5px;padding:7px 4px}
-  .voucher-ribbon{top:5px;right:5px;font-size:8.5px;padding:1.5px 5px}
+  .reward-name{font-size:13px}
+  .cost{font-size:11px}
+  .wallet-ticket{grid-template-columns:72px 12px 1fr}
+  .wallet-stub{padding:10px 6px}
+  .wallet-stub-ico{width:40px;height:40px}
+  .wallet-stub-ico > span{width:26px;height:26px}
+  .wallet-main{padding:10px 11px 10px 6px}
+  .wallet-name{font-size:14px}
+  .fulfill-btn{width:100%}
+  .rank-ladder{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:370px){
-  .wrap{padding:14px 10px 22px}
-  .mascot{width:88px;height:88px}
-  .hero{padding:13px 11px}
-  .speech{padding:10px 11px;font-size:12px}
-  .week-card{padding:10px 8px}
+  .wrap{padding:10px 10px 22px}
+  .brand{font-size:11px;padding:4.5px 8px 4.5px 6px}
+  .rank-pill{font-size:10.5px;padding:4.5px 7px 4.5px 6px}
+  .parent-pill{font-size:11px;padding:4.5px 8px}
+  .mascot{width:82px;height:82px}
+  .hero{padding:12px 10px 11px}
+  .speech{padding:9px 10px;font-size:12px}
+  .deck-tab{font-size:11px;padding:7px 2px;gap:3px}
+  .deck-tab .ico{display:none}
+  .week-card{padding:9px 8px}
   .week-grid{gap:3px}
-  .stamp-seal{width:29px;height:29px}
+  .stamp-seal{width:28px;height:28px}
   .stamp-wd{font-size:9.5px}
   .stamp-date{font-size:9px}
   .task-grid{grid-template-columns:1fr}
-  .rewards{grid-template-columns:repeat(2,1fr)}
-  .bar button{font-size:11.5px;padding:10px 5px}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -2052,8 +2841,14 @@ body[data-theme="comic"] .tabs .active{
 <div class="grain-layer" aria-hidden="true"></div>
 <main class="wrap">
   <header class="top">
-    <span id="brand" class="brand"></span>
-    <button id="settingsBtn" class="small"></button>
+    <div class="top-left">
+      <span id="brand" class="brand"></span>
+      <button id="rankPill" class="rank-pill" type="button" aria-label="查看成长段位档案"></button>
+    </div>
+    <div class="top-actions">
+      <button id="quickSoundBtn" class="icon-pill" type="button" title="点击静音/开音，长按进入声音设置" aria-label="一键切换声音开关"></button>
+      <button id="settingsBtn" class="parent-pill" type="button"></button>
+    </div>
   </header>
 
   <div class="title-block">
@@ -2062,17 +2857,6 @@ body[data-theme="comic"] .tabs .active{
   </div>
 
   <nav id="themes" class="theme-switch" aria-label="切换主题"></nav>
-
-  <section class="sound-banner">
-    <div class="sound-meta">
-      <span id="soundDot" class="sound-dot" aria-hidden="true"></span>
-      <div>
-        <strong id="soundSummary"></strong>
-        <small id="soundHint">先调高媒体音量，点击右侧可测试声音。</small>
-      </div>
-    </div>
-    <button id="soundBtn" class="orange"></button>
-  </section>
 
   <section class="hero">
     <div id="scene" class="scene" aria-hidden="true"></div>
@@ -2085,46 +2869,73 @@ body[data-theme="comic"] .tabs .active{
     </div>
     <div class="stats">
       <div class="stat stat-main"><strong id="balance">0</strong><span id="balanceLabel"></span></div>
-      <div class="stat"><strong id="earned">0</strong><span>累计有效打卡积分</span></div>
-      <div class="stat"><strong id="dayPoints">0</strong><span>所选日打卡积分</span></div>
+      <div class="stat"><strong id="earned">0</strong><span>累计获得星光</span></div>
+      <div class="stat"><strong id="dayPoints">0</strong><span>所选日积分</span></div>
     </div>
+    <button id="sprintWishBar" class="sprint-wish" type="button" aria-label="前往心愿与票夹查看冲刺目标"></button>
   </section>
 
-  <div class="bar">
-    <button id="deductBtn"></button>
-    <button id="todayBtn"></button>
-    <button id="historyBtn"></button>
-  </div>
-  <p class="rule-note">积分长期累计，不会每周清零。每项每天一次；课程有上课再打卡。切换主题不影响积分。</p>
+  <nav id="deckNav" class="deck-nav" role="tablist" aria-label="功能分舱导航"></nav>
 
-  <div class="head">
-    <h2 id="taskTitle"></h2>
-    <input id="day" type="date" aria-label="选择打卡日期">
-  </div>
-  <div id="weekStrip" class="week-card" aria-label="近 7 日成长印章"></div>
-  <div class="progress">
-    <div class="progress-label">
-      <span id="dayLabel"></span>
-      <span class="progress-right">
-        <span id="progressLabel"></span>
-        <span id="progressPct" class="progress-pct">0%</span>
-      </span>
+  <!-- Deck 1: 今日打卡 -->
+  <section id="deckCheckin" class="deck-panel active" role="tabpanel" aria-label="今日打卡">
+    <div class="head">
+      <h2 id="taskTitle"></h2>
+      <div class="head-tools">
+        <input id="day" type="date" aria-label="选择打卡日期">
+        <button id="todayBtn" class="today-chip" type="button"></button>
+      </div>
     </div>
-    <div class="track"><div id="fill" class="fill"></div></div>
-  </div>
-  <div id="tasks"></div>
+    <div id="weekStrip" class="week-card" aria-label="近 7 日成长印章"></div>
+    <div class="progress">
+      <div class="progress-label">
+        <span id="dayLabel"></span>
+        <span class="progress-right">
+          <span id="progressLabel"></span>
+          <span id="progressBonusPill" class="bonus-mini-pill" hidden></span>
+          <span id="progressPct" class="progress-pct">0%</span>
+        </span>
+      </div>
+      <div class="track"><div id="fill" class="fill"></div></div>
+    </div>
+    <div id="tasks"></div>
+  </section>
 
-  <div class="head">
-    <h2 id="rewardTitle"></h2>
-    <span class="head-pill">积分达标 · 心愿点亮</span>
-  </div>
-  <div id="rewards" class="rewards"></div>
+  <!-- Deck 2: 心愿与票夹 -->
+  <section id="deckWishes" class="deck-panel" role="tabpanel" aria-label="心愿与票夹">
+    <div class="wallet-section">
+      <div class="head">
+        <h2 id="walletTitle"></h2>
+        <span id="walletCountPill" class="head-pill">0 张待兑现</span>
+      </div>
+      <div id="voucherWallet"></div>
+    </div>
+    <div class="head">
+      <h2 id="rewardTitle"></h2>
+      <span class="head-pill">点靶心可置顶首屏冲刺</span>
+    </div>
+    <div id="rewards" class="rewards"></div>
+  </section>
 
-  <div class="head"><h2 id="recentTitle"></h2></div>
-  <div id="recent" class="records"></div>
+  <!-- Deck 3: 成长档案 -->
+  <section id="deckArchive" class="deck-panel" role="tabpanel" aria-label="成长档案">
+    <div class="head">
+      <h2 id="rankTitle"></h2>
+      <span class="head-pill">按累计星光晋级 · 永不掉段</span>
+    </div>
+    <div id="rankCard" class="rank-card"></div>
+    <div id="archiveKpis" class="archive-kpis"></div>
+    <div class="head">
+      <h2 id="recentTitle"></h2>
+      <span id="logsCountPill" class="head-pill">0 条记录</span>
+    </div>
+    <div id="logFilters" class="log-filters" role="group" aria-label="筛选成长足迹"></div>
+    <div id="archiveLogs"></div>
+  </section>
+
   <p class="footer">
     原创主题插画与动画 · 不使用电影人物或角色仿声<br>
-    数据仅在当前浏览器保存，请定期导出备份。
+    数据仅在当前浏览器保存，可在家长专区定期导出备份。
   </p>
 </main>
 
@@ -2147,16 +2958,19 @@ body[data-theme="comic"] .tabs .active{
 'use strict';
 const $=id=>document.getElementById(id);
 const KEY='anjunyan-animal-city-v1';
+const PREFS_KEY='anjunyan-passport-prefs-v3';
 const GROUPS=['学习与练习','课程打卡','每日好习惯'];
 const GROUP_ICON_KEYS={'学习与练习':'ui:group-study','课程打卡':'ui:group-course','每日好习惯':'ui:group-habit'};
+const RANK_THRESHOLDS=[0,20,60,120,220,360];
 
 const THEMES={
   animal:{
-    name:'动物城',icon:'🐰',brand:'小小动物城 · 成长护照',
+    name:'动物城',icon:'🐰',brandShort:'小小动物城',brandExt:' · 成长护照',brand:'小小动物城 · 成长护照',
     sub:'慢慢来，每一份努力都值得被看见。',
     speaker:'活力兔 · 温柔加油员',
     welcome:'安隽言，欢迎来到小小动物城！今天也一起收集成长的小星星吧。',
-    taskTitle:'每日打卡',rewardTitle:'心愿奖励站',
+    taskTitle:'今日成长打卡',rewardTitle:'心愿礼券商店',
+    ranks:['萌芽小兔','晨光巡林员','森林守护星','绿野冒险家','翡翠大队长','动物城荣誉镇长'],
     rate:.92,pitch:1.03,voiceStyle:'温柔亲切',themeColor:'#a9dfbf',
     chime:{wave:'sine',overtone:'triangle',ratio:2,overGain:.22,cutoff:2300,notes:[523.25,659.25,783.99,1046.5],step:.095,decay:.44},
     tapNotes:[659.25,880],
@@ -2166,14 +2980,15 @@ const THEMES={
       '深呼吸，伸个小懒腰，我们一起完成下一件小事吧！',
       '悄悄告诉你，你专注认真的时候，小动物城的太阳都更暖啦！'
     ],
-    crownChat:'哇！今天 12 项小目标全都满星达成啦！戴上金色荣耀小皇冠，为闪闪发光的安隽言欢呼！'
+    crownChat:'哇！今天日常小目标全都满星达成啦！戴上金色荣耀小皇冠，为闪闪发光的安隽言欢呼！'
   },
   scifi:{
-    name:'科幻',icon:'🚀',brand:'星光空间站 · 成长任务',
+    name:'科幻',icon:'🚀',brandShort:'星光空间站',brandExt:' · 成长任务',brand:'星光空间站 · 成长任务',
     sub:'把每一份努力，变成飞向星辰的能量。',
     speaker:'星光机器人 · 航行伙伴',
     welcome:'安隽言，星光空间站已就绪！完成一个小任务，为今天的飞船补充能量吧。',
-    taskTitle:'今日星际任务',rewardTitle:'星际补给站',
+    taskTitle:'今日星际任务',rewardTitle:'星际心愿补给',
+    ranks:['见习宇航员','星际领航员','银河探索官','星璇开拓者','星舰指挥官','璀璨星海舰长'],
     rate:.96,pitch:.88,voiceStyle:'清晰沉稳',themeColor:'#10213e',
     chime:{wave:'sine',overtone:'sine',ratio:2,overGain:.28,cutoff:3600,notes:[587.33,880,1174.66,1318.51],step:.085,decay:.58},
     tapNotes:[880,1318.51],
@@ -2183,14 +2998,15 @@ const THEMES={
       '飞船推进器充能完毕，随时准备陪你开启下一个小任务！',
       '星图记录显示：今天的安隽言正稳稳航行在闪耀航线上。'
     ],
-    crownChat:'全舰通告！今日所有星际任务 100% 达成！星航指挥官金冠已点亮，致敬最棒的小船长安隽言！'
+    crownChat:'全舰通告！今日日常星际任务 100% 达成！星航指挥官金冠已点亮，致敬最棒的小船长安隽言！'
   },
   adventure:{
-    name:'冒险',icon:'🧭',brand:'森林探险队 · 成长地图',
+    name:'冒险',icon:'🧭',brandShort:'森林探险队',brandExt:' · 成长地图',brand:'森林探险队 · 成长地图',
     sub:'勇敢尝试一小步，也是在发现新的风景。',
     speaker:'橡果探险狐 · 同行伙伴',
     welcome:'安隽言，背好小背包，我们出发吧！每完成一件小事，地图上就多一个脚印。',
     taskTitle:'今日探索清单',rewardTitle:'探险宝藏营地',
+    ranks:['林间小脚印','橡果寻宝员','秘境拓荒者','皇家罗盘手','苍翠守望者','传奇探险队长'],
     rate:.98,pitch:1.04,voiceStyle:'热情鼓励',themeColor:'#d8dfb7',
     chime:{wave:'triangle',overtone:'sine',ratio:2,overGain:.24,cutoff:2500,notes:[392,493.88,587.33,783.99],step:.105,decay:.52},
     tapNotes:[587.33,783.99],
@@ -2200,14 +3016,15 @@ const THEMES={
       '森林里的风都在为你加油，喝口水继续发现新风景吧。',
       '营地的小灯笼已经点亮，等着记录安隽言的新脚印啦！'
     ],
-    crownChat:'太厉害啦！今天的探险地图全部插满荣耀小旗！金色探险皇冠属于勇敢坚持的安隽言！'
+    crownChat:'太厉害啦！今天的日常探险地图全部插满荣耀小旗！金色探险皇冠属于勇敢坚持的安隽言！'
   },
   comic:{
-    name:'漫画',icon:'💥',brand:'成长漫画社 · 今日主角',
+    name:'漫画',icon:'💥',brandShort:'成长漫画社',brandExt:' · 今日主角',brand:'成长漫画社 · 今日主角',
     sub:'今天的主角是你，每一格进步都很精彩！',
     speaker:'泡泡漫画熊猫 · 应援伙伴',
     welcome:'安隽言，今天的成长漫画开场啦！画下一个小目标，让努力变成精彩的一格吧。',
     taskTitle:'今日主角任务',rewardTitle:'漫画心愿商店',
+    ranks:['新星小主角','连载人气王','热血超新星','闪耀高光客','黄金封面王','殿堂漫画大师'],
     rate:1.04,pitch:1.15,voiceStyle:'活泼轻快',themeColor:'#ffc7de',
     chime:{wave:'sine',overtone:'triangle',ratio:2,overGain:.26,cutoff:3200,notes:[659.25,783.99,987.77,1318.51],step:.075,decay:.4},
     tapNotes:[783.99,1046.5],
@@ -2217,7 +3034,7 @@ const THEMES={
       '翻开漫画新一页，看看下一个高光分镜要画什么呢？',
       '勇气气泡 +100！慢慢来，最精彩的故事都由一步步画出来！'
     ],
-    crownChat:'全页高光大结局！今天全部主角任务通关成功！戴上金色主角皇冠，全场为你响起掌声！'
+    crownChat:'全页高光大结局！今天日常主角任务全部通关！戴上金色主角皇冠，全场为你响起掌声！'
   }
 };
 
@@ -2409,6 +3226,31 @@ function normalize(s){
  return s;
 }
 
+/* v3 辅助 UI 偏好存储（独立于核心 KEY，100% 保证历史存档零损兼容） */
+function loadPrefs(){
+ try{
+  const raw=localStorage.getItem(PREFS_KEY);
+  if(!raw)return {pinnedRewardId:null,fulfilledRedeems:{}};
+  const p=JSON.parse(raw);
+  const fulfilled={};
+  if(p&&typeof p.fulfilledRedeems==='object'&&p.fulfilledRedeems){
+   for(const [k,v] of Object.entries(p.fulfilledRedeems)){
+    if(typeof k==='string'&&typeof v==='string'&&!isNaN(Date.parse(v)))fulfilled[k]=v;
+   }
+  }
+  return {
+   pinnedRewardId:typeof p?.pinnedRewardId==='string'?p.pinnedRewardId:null,
+   fulfilledRedeems:fulfilled
+  };
+ }catch(e){
+  return {pinnedRewardId:null,fulfilledRedeems:{}};
+ }
+}
+let uiPrefs=loadPrefs();
+function savePrefs(){
+ try{localStorage.setItem(PREFS_KEY,JSON.stringify(uiPrefs));}catch(e){}
+}
+
 /* =========================================================
    1. 主题随动双层立体 SVG 矢量图标库 (零外链依赖)
    ========================================================= */
@@ -2566,7 +3408,7 @@ const SVG_ICONS={
   <circle cx="13.2" cy="13.2" r="1.05" fill="var(--icoStroke)"/><circle cx="18.8" cy="13.2" r="1.05" fill="var(--icoStroke)"/>
   <path d="M13 21.2l3 1.4 3-1.4v3l-3-1.3-3 1.3z" fill="var(--accent)"/>`,
 
- /* 界面功能、标题、分组、流水图标 */
+ /* 界面功能、标题、分组、流水、v3 新增图标 */
  'ui:brand-animal':`<circle cx="16" cy="16" r="12" fill="var(--icoFill)"/>
   <path d="M9 22.5C9.5 13 15.5 8 24 7c-.8 9.2-5.8 14.8-15 15.5z" fill="var(--accent)"/>
   <path d="M9.5 22c3.5-4.5 7.5-8.5 13-13" stroke="var(--gold2)" stroke-width="1.8" stroke-linecap="round"/>`,
@@ -2578,6 +3420,34 @@ const SVG_ICONS={
   <circle cx="16" cy="15.5" r="2.2" fill="var(--gold)"/>`,
  'ui:brand-comic':`<path d="M5 7h22v15H14l-5.5 4.2V22H5z" fill="var(--gold)" stroke="var(--icoStroke)" stroke-width="1.8" stroke-linejoin="round"/>
   <path d="M16 10.6v5M16 18.4v.2" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/>`,
+
+ 'ui:shield':`<path d="M16 4l10 3.8v7.6c0 6.4-4.2 10.8-10 12.8-5.8-2-10-6.4-10-12.8V7.8z" fill="var(--icoFill)" stroke="var(--accent)" stroke-width="1.9" stroke-linejoin="round"/>
+  <path d="M16 9.5l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z" fill="var(--gold)" stroke="#b36d10" stroke-width=".9" stroke-linejoin="round"/>`,
+
+ 'ui:target':`<circle cx="16" cy="16" r="11" fill="var(--icoFill)" stroke="var(--accent)" stroke-width="1.9"/>
+  <circle cx="16" cy="16" r="6.5" fill="none" stroke="var(--gold)" stroke-width="2"/>
+  <circle cx="16" cy="16" r="2.7" fill="var(--accent)"/>`,
+
+ 'ui:trophy':`<path d="M10 6h12v7.2a6 6 0 0 1-12 0z" fill="var(--gold)" stroke="#b36d10" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M10 8.5H6.2a2.5 2.5 0 0 0 0 5H10M22 8.5h3.8a2.5 2.5 0 0 1 0 5H22" fill="none" stroke="var(--accent)" stroke-width="1.9" stroke-linecap="round"/>
+  <path d="M16 19.2V24M11 26h10" stroke="#b36d10" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M16 8.8l1 2.1 2.3.3-1.7 1.6.4 2.3-2-1-2 1 .4-2.3-1.7-1.6 2.3-.3z" fill="#fff"/>`,
+
+ 'ui:medal':`<path d="M11 18.5L8.5 28l4.8-2.2L16 28.5l2.7-2.7 4.8 2.2L21 18.5" fill="var(--accent)"/>
+  <circle cx="16" cy="12.8" r="8" fill="var(--gold)" stroke="#b36d10" stroke-width="1.4"/>
+  <path d="M16 8.4l1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4z" fill="#fff"/>`,
+
+ 'ui:stamp':`<circle cx="16" cy="16" r="11" fill="var(--gold2)" stroke="#b36d10" stroke-width="1.8" stroke-dasharray="3.2 2"/>
+  <circle cx="16" cy="16" r="7.5" fill="var(--cardSolid)" stroke="var(--accent)" stroke-width="1.5"/>
+  <path d="M12.2 16.2l2.6 2.7 5.2-5.4" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`,
+
+ 'ui:rocket-bonus':`<path d="M10.5 21.5c1.5-4.4 5-9.8 12.2-13.5 1.5-.7 2.6.4 1.9 1.9-3.7 7.2-9.1 10.7-13.5 12.2z" fill="var(--gold)" stroke="#b36d10" stroke-width="1.4" stroke-linejoin="round"/>
+  <circle cx="18.2" cy="13.8" r="2.3" fill="#fff" stroke="#b36d10" stroke-width="1.1"/>
+  <path d="M7.5 24.5c1-2.2 2.4-3.2 4.2-3.5-.3 1.8-1.3 3.2-3.5 4.2z" fill="var(--icoWarm)"/>
+  <path d="M9.5 7l.9 2 2 .9-2 .9-.9 2-.9-2-2-.9 2-.9z" fill="var(--accent)"/>`,
+
+ 'ui:chevron-right':`<path d="M12.5 8.5L20 16l-7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`,
+ 'ui:chevron-down':`<path d="M8.5 12.5L16 20l7.5-7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`,
 
  'ui:settings':`<circle cx="16" cy="16" r="5" fill="var(--icoFill)" stroke="var(--accent)" stroke-width="2.1"/>
   <path d="M16 4.5v3M16 24.5v3M4.5 16h3M24.5 16h3M7.9 7.9l2.1 2.1M22 22l2.1 2.1M24.1 7.9L22 10M10 22l-2.1 2.1" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
@@ -2793,7 +3663,6 @@ function dioramaSVG(theme){
    </g>
    <path d="M0 228L110 144L210 202L345 118L470 206L610 132L735 198L800 168L800 320L0 320Z" fill="url(#dv-mt1)"/>
    <path d="M0 264L145 192L265 244L415 178L555 242L680 184L800 236L800 320L0 320Z" fill="url(#dv-mt2)"/>
-   <!-- Distant camp tent glow -->
    <circle cx="678" cy="218" r="30" fill="url(#dv-lamp)"/>
    <path d="M662 232L678 202L694 232Z" fill="#d88f3b" opacity=".78"/>
    <path d="M674 232L678 216L682 232Z" fill="#fff4c4" opacity=".9"/>
@@ -2826,9 +3695,9 @@ function dioramaSVG(theme){
 }
 
 /* =========================================================
-   3. 原创立体光影 SVG 吉祥物 + 情绪进化 + 全勤荣耀皇冠
+   3. 原创立体光影 SVG 吉祥物 + 情绪进化 + 日常满勤荣耀皇冠
    ========================================================= */
-function mascotSVG(theme,mood='idle'){
+function mascotSVG(theme,mood='idle',hasBonus=false){
  const isCrown=mood==='crown',isHappy=mood==='happy'||isCrown;
  const glossyEyes=(col='#2a3e35',y=73)=>{
   if(isCrown){
@@ -3088,15 +3957,16 @@ function mascotSVG(theme,mood='idle'){
    </g>`;
  }
 
+ const tipLabel=isCrown?(hasBonus?'满星+课程':'今日满星'):'点我互动';
  return `<svg viewBox="0 0 160 162" role="img" aria-label="${esc(THEMES[theme].speaker)}动态插画">
   <defs>${defs}</defs>
   <ellipse cx="80" cy="151" rx="39" ry="6.5" fill="${shadowFill}"/>
   ${shapes}
- </svg><span class="mascot-tip">${isCrown?'满星荣耀':'点我互动'}</span>`;
+ </svg><span class="mascot-tip">${tipLabel}</span>`;
 }
 
 /* =========================================================
-   4. 状态读取与定制主题弹窗引擎 (零原生 alert / confirm / prompt)
+   4. 状态读取与核心业务计算（日常满勤解耦、成长段位、冲刺心愿、票夹）
    ========================================================= */
 let state=normalize(fresh()),blocked=false,loadWarning='';
 try{
@@ -3108,9 +3978,10 @@ try{
  }
 }catch(e){
  blocked=true;
- loadWarning='原有数据无法读取，已暂停覆盖。请在数据页导入备份，或确认清零后开始。';
+ loadWarning='原有数据无法读取，已暂停覆盖。请在家长专区数据页导入备份，或确认清零后开始。';
 }
-let selected=today(),toastTimer,saveWarned=false,lastMascotKey='',mascotChatIdx=0;
+let selected=today(),activeDeck='checkin',archiveFilter='all',archiveExpanded=false,fulfilledAlbumOpen=false;
+let toastTimer,saveWarned=false,lastMascotKey='',mascotChatIdx=0;
 
 function toast(text){
  $('toast').textContent=text;$('toast').classList.add('show');
@@ -3120,6 +3991,7 @@ function editable(){
  if(blocked){toast(loadWarning);return false;}return true;
 }
 
+/* 定制主题弹窗引擎 (零原生 alert / confirm / prompt) */
 let promptResolve=null;
 function closePrompt(val){
  const d=$('promptModal');
@@ -3127,12 +3999,8 @@ function closePrompt(val){
  if(d.open)d.close();
  if(fn)fn(val);
 }
-$('promptModal').addEventListener('cancel',e=>{
- e.preventDefault();closePrompt(false);
-});
-$('promptModal').addEventListener('click',e=>{
- if(e.target===$('promptModal'))closePrompt(false);
-});
+$('promptModal').addEventListener('cancel',e=>{e.preventDefault();closePrompt(false);});
+$('promptModal').addEventListener('click',e=>{if(e.target===$('promptModal'))closePrompt(false);});
 
 function uiAlert({title='温馨提示',message='',icon='ui:warn',tone='default',okText='我知道了'}){
  return new Promise(resolve=>{
@@ -3188,7 +4056,7 @@ function uiRedeemConfirm(reward,currentBalance){
      <div class="prompt-voucher-icon"><span class="ico ico-xl">${renderIcon(reward.id,reward.icon)}</span></div>
      <div class="prompt-voucher-info">
       <strong>${esc(reward.name)}</strong>
-      <span>${ico('ui:sparkle','xs')} 专属成长心愿兑换券</span>
+      <span>${ico('ui:sparkle','xs')} 兑换后自动存入「待爸妈兑现票夹」</span>
      </div>
     </div>
     <div class="prompt-voucher-tear"><i></i></div>
@@ -3197,7 +4065,7 @@ function uiRedeemConfirm(reward,currentBalance){
      <div><small>兑换后剩余积分</small><b>${remain} 分</b></div>
     </div>
    </div>
-   <div class="prompt-detail">温馨提示：确认兑换后将立即扣除对应积分，记得和安隽言约好兑现这份小小心愿的时间哦。</div>
+   <div class="prompt-detail">温馨提示：确认兑换后不会影响成长段位！礼券会自动放进「待爸妈兑现票夹」，周末带孩子圆梦后可一起盖上「已开心圆梦」邮戳。</div>
    <div class="prompt-actions">
     <button id="pmCancel">暂不兑换</button>
     <button id="pmOk" class="orange">${ico('ui:sparkle','xs')} 确认兑换心愿</button>
@@ -3217,8 +4085,8 @@ function uiResetPrompt(){
     <span class="prompt-icon-ring tone-danger">${ico('ui:warn','lg')}</span>
     <h3 id="promptTitle" class="prompt-title">高危操作：清零积分与记录</h3>
    </div>
-   <p class="prompt-msg">将清除全部积分与所有日期的打卡、扣分、兑换记录。</p>
-   <div class="prompt-detail">任务项、心愿奖励、主题设置与真人录音会完整保留。建议先在数据页导出备份。</div>
+   <p class="prompt-msg">将清除全部积分与所有日期的打卡、扣分、兑换记录及礼券核销记录。</p>
+   <div class="prompt-detail">任务项、心愿奖励、主题设置与真人录音会完整保留。建议先在数据备份页导出备份。</div>
    <div class="field" style="margin:10px 0 4px">
     <label for="pmResetInput">请输入“清零”二字以解锁确认按钮</label>
     <input id="pmResetInput" placeholder="在此输入：清零" autocomplete="off">
@@ -3245,7 +4113,7 @@ function save(){
    saveWarned=true;
    uiAlert({
     title:'数据保存提醒',
-    message:'浏览器没有成功保存数据。当前修改可能只在本次打开有效，请立即在“家长设置 → 数据”导出备份。',
+    message:'浏览器没有成功保存数据。当前修改可能只在本次打开有效，请立即在“家长专区 → 数据备份”导出备份。',
     icon:'ui:warn',tone:'danger'
    });
   }
@@ -3256,6 +4124,9 @@ function balance(){return state.logs.reduce((n,l)=>n+l.delta,0)}
 function activeEarns(){
  const undone=new Set(state.logs.filter(l=>l.type==='undo').map(l=>l.target));
  return state.logs.filter(l=>l.type==='earn'&&!undone.has(l.id));
+}
+function totalEarnedPoints(earns=activeEarns()){
+ return earns.reduce((n,l)=>n+l.delta,0);
 }
 function addLog(type,delta,label,extra={}){
  state.logs.push({id:uid(),type,delta,label,time:new Date().toISOString(),day:today(),...extra});
@@ -3273,38 +4144,116 @@ function nextLine(){
  const i=c.queue.shift();c.last=i;return i;
 }
 
-function computeMood(earns=activeEarns()){
- const doneIds=new Set(earns.filter(l=>l.day===selected).map(l=>l.taskId));
- const count=state.tasks.filter(t=>doneIds.has(t.id)).length;
- if(state.tasks.length>0&&count===state.tasks.length)return 'crown';
- if(count>0)return 'happy';
- return 'idle';
+/* 痛点① 核心解耦：日常目标作为今日满勤分母，选修课独立 Bonus 加分（若日常被删光自动回退课程） */
+function getDailySplit(tasks=state.tasks){
+ const daily=tasks.filter(t=>t.group!==GROUPS[1]);
+ const course=tasks.filter(t=>t.group===GROUPS[1]);
+ if(daily.length>0)return {core:daily,bonus:course,fallback:false};
+ return {core:course,bonus:[],fallback:true};
+}
+function getDayProgress(dayStr,earns=activeEarns()){
+ const split=getDailySplit();
+ const dayEarns=earns.filter(l=>l.day===dayStr);
+ const doneMap=new Map(dayEarns.map(l=>[l.taskId,l]));
+ const coreDone=split.core.filter(t=>doneMap.has(t.id)).length;
+ const coreTotal=split.core.length;
+ const bonusDone=split.bonus.filter(t=>doneMap.has(t.id)).length;
+ const bonusTotal=split.bonus.length;
+ const bonusPoints=split.bonus.reduce((sum,t)=>sum+(doneMap.get(t.id)?.delta||0),0);
+ const isFull=coreTotal>0&&coreDone===coreTotal;
+ const pct=coreTotal?Math.round(coreDone/coreTotal*100):0;
+ return {
+  split,doneMap,coreDone,coreTotal,bonusDone,bonusTotal,bonusPoints,
+  isFull,hasBonus:bonusDone>0,pct,totalDone:dayEarns.length
+ };
 }
 
-function updateMascot(mood,force=false){
- const key=state.theme+'|'+mood;
+/* 痛点⑤ 四主题专属成长段位系统（累计星光决定，永不掉段） */
+function getRankInfo(earnedPts,theme=state.theme){
+ const names=THEMES[theme].ranks;
+ let idx=0;
+ for(let i=RANK_THRESHOLDS.length-1;i>=0;i--){
+  if(earnedPts>=RANK_THRESHOLDS[i]){idx=i;break;}
+ }
+ const isMax=idx===RANK_THRESHOLDS.length-1;
+ const min=RANK_THRESHOLDS[idx];
+ const nextMin=isMax?min:RANK_THRESHOLDS[idx+1];
+ const progressPct=isMax?100:Math.max(0,Math.min(100,Math.round((earnedPts-min)/(nextMin-min)*100)));
+ const remainToNext=isMax?0:Math.max(0,nextMin-earnedPts);
+ return {
+  level:idx+1,index:idx,title:names[idx],min,nextMin,isMax,
+  progressPct,remainToNext,nextTitle:isMax?null:names[idx+1],
+  tiers:RANK_THRESHOLDS.map((th,i)=>({level:i+1,min:th,title:names[i],unlocked:earnedPts>=th,current:i===idx}))
+ };
+}
+
+/* 痛点③ 冲刺心愿智能锚点 */
+function getSprintWish(total){
+ if(!state.rewards.length)return null;
+ const pinned=uiPrefs.pinnedRewardId?state.rewards.find(r=>r.id===uiPrefs.pinnedRewardId):null;
+ if(pinned)return {reward:pinned,isPinned:true};
+ const upcoming=state.rewards.filter(r=>r.cost>total).sort((a,b)=>(a.cost-total)-(b.cost-total));
+ if(upcoming.length)return {reward:upcoming[0],isPinned:false};
+ return {reward:state.rewards[0],isPinned:false};
+}
+
+/* 痛点④ 票夹数据拆分（待兑现 vs 已圆梦） */
+function getVoucherBuckets(){
+ const redeems=state.logs.filter(l=>l.type==='redeem').slice().reverse();
+ const pending=[],fulfilled=[];
+ for(const log of redeems){
+  const wishName=(log.label||'成长心愿').replace(/^兑换奖励[：:]\s*/,'').trim()||'成长心愿';
+  const matchedReward=(log.rewardId&&state.rewards.find(r=>r.id===log.rewardId))||state.rewards.find(r=>r.name===wishName);
+  const iconKey=matchedReward?matchedReward.id:(log.rewardId&&SVG_ICONS[log.rewardId]?log.rewardId:'ui:ticket');
+  const fallbackIcon=matchedReward?matchedReward.icon:'';
+  const fulfilledAt=uiPrefs.fulfilledRedeems[log.id]||null;
+  const item={log,wishName,cost:Math.abs(log.delta),iconKey,fallbackIcon,fulfilledAt};
+  if(fulfilledAt)fulfilled.push(item);
+  else pending.push(item);
+ }
+ return {pending,fulfilled};
+}
+
+function computeMood(earns=activeEarns()){
+ const dp=getDayProgress(selected,earns);
+ if(dp.isFull)return {mood:'crown',hasBonus:dp.hasBonus};
+ if(dp.coreDone>0||dp.bonusDone>0)return {mood:'happy',hasBonus:dp.hasBonus};
+ return {mood:'idle',hasBonus:dp.hasBonus};
+}
+
+function updateMascot(moodState,force=false){
+ const {mood,hasBonus}=moodState;
+ const key=`${state.theme}|${mood}|${hasBonus?1:0}`;
  if(!force&&key===lastMascotKey)return;
  lastMascotKey=key;
  const el=$('mascot');
  el.classList.toggle('is-crown',mood==='crown');
- el.innerHTML=mascotSVG(state.theme,mood);
+ el.innerHTML=mascotSVG(state.theme,mood,hasBonus);
+}
+
+function switchDeck(deck,scrollToTarget=false){
+ if(!['checkin','wishes','archive'].includes(deck))return;
+ activeDeck=deck;
+ render();
+ if(scrollToTarget){
+  const el=$('deckNav');
+  if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+ }
 }
 
 function applyTheme(){
  const t=THEMES[state.theme];
  document.body.dataset.theme=state.theme;
  $('themeMeta').content=t.themeColor;
- $('brand').innerHTML=`${ico('ui:brand-'+state.theme,'sm')}<span>${esc(t.brand)}</span>`;
- $('settingsBtn').innerHTML=`${ico('ui:settings','xs')}<span>家长设置</span>`;
+ $('brand').innerHTML=`${ico('ui:brand-'+state.theme,'sm')}<span>${esc(t.brandShort)}<span class="brand-ext">${esc(t.brandExt)}</span></span>`;
+ $('settingsBtn').innerHTML=`${ico('ui:shield','xs')}<span>家长专区</span>`;
  $('subtitle').textContent=t.sub;
  $('taskTitle').innerHTML=`${ico('ui:task-'+state.theme,'md')}<span>${esc(t.taskTitle)}</span>`;
+ $('walletTitle').innerHTML=`${ico('ui:ticket','md')}<span>待爸妈兑现票夹</span>`;
  $('rewardTitle').innerHTML=`${ico('ui:reward-'+state.theme,'md')}<span>${esc(t.rewardTitle)}</span>`;
- $('recentTitle').innerHTML=`${ico('ui:history','md')}<span>最近成长足迹</span>`;
+ $('rankTitle').innerHTML=`${ico('ui:trophy','md')}<span>${esc(t.name)}专属成长段位</span>`;
+ $('recentTitle').innerHTML=`${ico('ui:history','md')}<span>成长足迹流水账</span>`;
  $('balanceLabel').innerHTML=`<span>可用积分</span>${ico('ui:star','xs')}`;
- $('deductBtn').innerHTML=`${ico('ui:deduct','sm')}<span>自主扣分</span>`;
- $('todayBtn').innerHTML=`${ico('ui:today','sm')}<span>回到今天</span>`;
- $('historyBtn').innerHTML=`${ico('ui:history','sm')}<span>积分记录</span>`;
- $('soundBtn').innerHTML=`${ico('ui:sound-on','xs')}<span>开启／测试声音</span>`;
  $('closeModal').innerHTML=ico('ui:close','xs');
  $('speaker').textContent=t.speaker;
  $('encouragement').textContent=t.welcome;
@@ -3322,15 +4271,15 @@ $('themes').onclick=e=>{
  stopVoice();state.theme=b.dataset.themeChoice;
  applyTheme();render();save();
  if(state.sound)playChime(false);
- toast('已切换到'+THEMES[state.theme].name+'主题，积分和记录保持不变');
+ toast('已切换到'+THEMES[state.theme].name+'主题，积分和成长段位自动同步');
 };
 
 function interactMascot(){
- const el=$('mascot'),t=THEMES[state.theme],mood=computeMood();
+ const el=$('mascot'),t=THEMES[state.theme],ms=computeMood();
  el.classList.remove('mascot-jump');
  void el.offsetWidth;
  el.classList.add('mascot-jump');
- if(mood==='crown'){
+ if(ms.mood==='crown'){
   $('encouragement').textContent=t.crownChat;
  }else{
   const msg=t.chats[mascotChatIdx%t.chats.length];
@@ -3339,13 +4288,44 @@ function interactMascot(){
  }
  const box=$('speechBox');
  if(box){box.classList.remove('pop-pulse');void box.offsetWidth;box.classList.add('pop-pulse');}
- burstParticles(el,mood==='crown'?14:8);
+ burstParticles(el,ms.mood==='crown'?14:8);
  if(state.sound)playTapNote();
 }
 $('mascot').onclick=interactMascot;
 $('mascot').onkeydown=e=>{
  if(e.key==='Enter'||e.key===' '){e.preventDefault();interactMascot();}
 };
+
+/* 顶栏一键声音开关（短按静音/开音，长按或右键进详细语音设置） */
+let soundHoldTimer=null,soundLongPressed=false;
+$('quickSoundBtn').addEventListener('pointerdown',()=>{
+ soundLongPressed=false;
+ clearTimeout(soundHoldTimer);
+ soundHoldTimer=setTimeout(()=>{
+  soundLongPressed=true;
+  showSettings('sound');
+ },560);
+});
+['pointerup','pointerleave','pointercancel'].forEach(ev=>{
+ $('quickSoundBtn').addEventListener(ev,()=>clearTimeout(soundHoldTimer));
+});
+$('quickSoundBtn').addEventListener('contextmenu',e=>{
+ e.preventDefault();
+ clearTimeout(soundHoldTimer);
+ showSettings('sound');
+});
+$('quickSoundBtn').onclick=()=>{
+ if(soundLongPressed){soundLongPressed=false;return;}
+ if(!editable())return;
+ state.sound=!state.sound;
+ if(!state.sound)stopVoice();
+ else playTapNote();
+ save();render();
+ toast(state.sound?'打卡声音已开启（长按可调音色与真人录音）':'打卡声音已静音');
+};
+
+$('rankPill').onclick=()=>switchDeck('archive',true);
+$('sprintWishBar').onclick=()=>switchDeck('wishes',true);
 
 /* =========================================================
    5. 温润乐器级 WebAudio 多泛音和弦引擎 + 真人录音兼容
@@ -3504,7 +4484,7 @@ function speakLine(i,theme=state.theme){
    'synthesis-failed':'系统语音合成失败，请换一个中文音色。'
   };
   setStatus('朗读失败：'+(errors[e.error]||e.error||'未知原因'));
-  toast('朗读未成功，请查看声音设置里的状态。');
+  toast('朗读未成功，请查看家长专区声音设置里的状态。');
  };
  try{
   window.speechSynthesis.speak(u);
@@ -3551,13 +4531,13 @@ function playRecorded(i,theme=state.theme){
   },7000);
  }catch(e){failed(e)}
 }
-function encourage(i,allDoneNow=false){
+function encourage(i,celebrateCrown=false,customText=''){
  const theme=state.theme;
- $('encouragement').textContent=allDoneNow?THEMES[theme].crownChat:LINES[theme][i];
+ $('encouragement').textContent=customText||(celebrateCrown?THEMES[theme].crownChat:LINES[theme][i]);
  const box=$('speechBox');
  if(box){box.classList.remove('pop-pulse');void box.offsetWidth;box.classList.add('pop-pulse');}
  if(!state.sound)return;
- playChime(false,allDoneNow);
+ playChime(false,celebrateCrown);
  if(clipURLs.has(clipKey(theme,i)))playRecorded(i,theme);
  else speakLine(i,theme);
 }
@@ -3616,41 +4596,93 @@ async function loadClips(){
 loadClips();
 
 /* =========================================================
-   6. 主页面渲染：近 7 日成长印章格 + 任务板 + 实体齿孔心愿礼券
+   6. v3 三舱页面渲染（Hero冲刺锚点 / 今日打卡 / 心愿与票夹 / 成长档案）
    ========================================================= */
 function timeText(time){
  return new Date(time).toLocaleString('zh-CN',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
 }
-function recordsHTML(limit){
- const list=state.logs.slice().reverse().slice(0,limit);
- if(!list.length)return `<div class="empty"><span>第一颗成长星星，等你点亮</span>${ico('ui:star','sm')}</div>`;
- return list.map(l=>`<div class="record">
-  <span class="record-badge type-${esc(l.type)}" aria-hidden="true">${ico('ui:log-'+l.type,'sm')}</span>
-  <div class="record-info">${esc(l.label)}
-   <small>${esc(timeText(l.time))}${['earn','undo'].includes(l.type)?' · 打卡日 '+esc(l.day):''}</small>
+
+function renderSprintWish(total){
+ const bar=$('sprintWishBar');
+ const sw=getSprintWish(total);
+ if(!sw){
+  bar.classList.remove('ready');
+  bar.innerHTML=`
+   <span class="sprint-icon"><span>${renderIcon('ui:target')}</span></span>
+   <div class="sprint-body">
+    <div class="sprint-top"><span class="sprint-title">还没有设定心愿目标</span></div>
+    <div class="sprint-sub">可在家长专区添加安隽言想实现的小心愿</div>
+   </div>
+   <span class="sprint-arrow">${ico('ui:chevron-right','sm')}</span>`;
+  return;
+ }
+ const r=sw.reward;
+ const ready=total>=r.cost;
+ const shown=Math.min(total,r.cost);
+ const pct=Math.min(100,Math.round(total/r.cost*100));
+ const remain=Math.max(0,r.cost-total);
+ bar.classList.toggle('ready',ready);
+ bar.innerHTML=`
+  <span class="sprint-icon"><span>${renderIcon(r.id,r.icon)}</span></span>
+  <div class="sprint-body">
+   <div class="sprint-top">
+    <span class="sprint-title">${ico('ui:target','xs')}<span class="sprint-name">正在冲刺：${esc(r.name)}</span><span class="sprint-tag">${sw.isPinned?'置顶':'最近'}</span></span>
+    <span class="sprint-score"><span>${shown}/${r.cost}</span>${ico('ui:star','xs')}</span>
+   </div>
+   <div class="sprint-track"><div class="sprint-fill" style="width:${pct}%"></div></div>
+   <div class="sprint-sub">${ready
+    ? `${ico('ui:sparkle','xs')}<span>已攒够积分，快去心愿屋兑换！</span>`
+    : `<span>再得 ${remain} 分点亮这份心愿 · 点此切换或兑换</span>`}</div>
   </div>
-  <span class="record-num ${l.delta>0?'plus':'minus'}">${l.delta>0?'+':''}${l.delta}</span>
- </div>`).join('');
+  <span class="sprint-arrow">${ico('ui:chevron-right','sm')}</span>`;
+}
+
+function renderDeckNav(dp,readyWishesCount,pendingVouchersCount,rank){
+ const wishAlert=readyWishesCount+pendingVouchersCount;
+ const checkinBadge=dp.isFull
+  ? `<span class="deck-badge crown-badge">${ico('ui:crown','xs')}<span>满星</span></span>`
+  : `<span class="deck-badge">${dp.coreDone}/${dp.coreTotal}</span>`;
+ const wishBadge=wishAlert>0
+  ? `<span class="deck-badge alert">${wishAlert}</span>`
+  : '';
+ const rankBadge=`<span class="deck-badge">LV.${rank.level}</span>`;
+
+ const tabs=[
+  {id:'checkin',label:'今日打卡',icon:'ui:task-'+state.theme,badge:checkinBadge},
+  {id:'wishes',label:'心愿与票夹',icon:'ui:ticket',badge:wishBadge},
+  {id:'archive',label:'成长档案',icon:'ui:trophy',badge:rankBadge}
+ ];
+ $('deckNav').innerHTML=tabs.map(t=>`
+  <button class="deck-tab ${activeDeck===t.id?'active':''}" data-deck="${t.id}" role="tab" aria-selected="${activeDeck===t.id}">
+   ${ico(t.icon,'xs')}<span>${t.label}</span>${t.badge}
+  </button>`).join('');
+
+ $('deckCheckin').classList.toggle('active',activeDeck==='checkin');
+ $('deckWishes').classList.toggle('active',activeDeck==='wishes');
+ $('deckArchive').classList.toggle('active',activeDeck==='archive');
 }
 
 function renderWeekStrip(earns){
  const now=today();
- const taskIds=new Set(state.tasks.map(t=>t.id));
- const totalTasks=state.tasks.length;
- const dayCounts=new Map();
+ const split=getDailySplit();
+ const coreIds=new Set(split.core.map(t=>t.id));
+ const coreTotal=split.core.length;
+
+ const dayCore=new Map(),dayAll=new Map();
  for(const l of earns){
-  if(!dayCounts.has(l.day))dayCounts.set(l.day,new Set());
-  if(taskIds.has(l.taskId))dayCounts.get(l.day).add(l.taskId);
-  else dayCounts.get(l.day).add('legacy:'+l.id);
+  if(!dayCore.has(l.day))dayCore.set(l.day,new Set());
+  if(!dayAll.has(l.day))dayAll.set(l.day,new Set());
+  dayAll.get(l.day).add(l.taskId||('legacy:'+l.id));
+  if(coreIds.has(l.taskId))dayCore.get(l.day).add(l.taskId);
  }
+
  const days=Array.from({length:7},(_,i)=>shiftDay(now,i-6));
  const wdNames=['周日','周一','周二','周三','周四','周五','周六'];
  let stampedIn7=0;
- days.forEach(d=>{if((dayCounts.get(d)?.size||0)>0)stampedIn7++;});
- /* 计算连续盖章天数（从今天起算，若今天未打卡则从昨天起算） */
+ days.forEach(d=>{if((dayAll.get(d)?.size||0)>0)stampedIn7++;});
  let streak=0;
- let cur=(dayCounts.get(now)?.size||0)>0?now:shiftDay(now,-1);
- while((dayCounts.get(cur)?.size||0)>0){
+ let cur=(dayAll.get(now)?.size||0)>0?now:shiftDay(now,-1);
+ while((dayAll.get(cur)?.size||0)>0){
   streak++;
   cur=shiftDay(cur,-1);
   if(streak>3650)break;
@@ -3668,77 +4700,144 @@ function renderWeekStrip(earns){
    const dt=new Date(d+'T12:00:00');
    const wd=d===now?'今天':wdNames[dt.getDay()];
    const shortDate=`${dt.getMonth()+1}/${dt.getDate()}`;
-   const cnt=dayCounts.get(d)?.size||0;
-   const isFull=totalTasks>0&&cnt>=totalTasks;
-   const isStamped=cnt>0&&!isFull;
+   const totalCnt=dayAll.get(d)?.size||0;
+   const coreCnt=dayCore.get(d)?.size||0;
+   const isFull=coreTotal>0&&coreCnt>=coreTotal;
+   const isStamped=totalCnt>0&&!isFull;
    const cls=`stamp-day ${d===selected?'active':''} ${isFull?'full':isStamped?'stamped':''}`;
-   const sealInner=isFull
-    ? ico('ui:crown','sm')
-    : isStamped
-      ? ico('ui:star','sm')
-      : '';
-   return `<button class="${cls}" data-pick-day="${d}" aria-label="${d} ${wd}，已打卡 ${cnt} 项" aria-pressed="${d===selected}">
+   const sealInner=isFull?ico('ui:crown','sm'):isStamped?ico('ui:star','sm'):'';
+   return `<button class="${cls}" data-pick-day="${d}" aria-label="${d} ${wd}，已打卡 ${totalCnt} 项${isFull?'，日常满星':''}" aria-pressed="${d===selected}">
     <span class="stamp-wd">${wd}</span>
-    <span class="stamp-seal">${sealInner}${cnt>0?`<span class="stamp-count-dot">${cnt}</span>`:''}</span>
+    <span class="stamp-seal">${sealInner}${totalCnt>0?`<span class="stamp-count-dot">${totalCnt}</span>`:''}</span>
     <span class="stamp-date">${shortDate}</span>
    </button>`;
   }).join('')}</div>`;
 }
 
-function render(){
- const total=balance(),earns=activeEarns();
- const done=new Map(earns.filter(l=>l.day===selected).map(l=>[l.taskId,l]));
- const count=state.tasks.filter(t=>done.has(t.id)).length;
- const allDone=state.tasks.length>0&&count===state.tasks.length;
- const pct=state.tasks.length?Math.round(count/state.tasks.length*100):0;
+function taskCardHTML(t,i,doneMap,isBonus=false){
+ const finished=doneMap.get(t.id);
+ return `<button class="task ${isBonus?'is-bonus':''} ${finished?'done':''}" data-task="${esc(t.id)}" aria-pressed="${!!finished}">
+  <span class="task-icon"><span style="--delay:-${i*.35}s">${renderIcon(t.id,t.icon)}</span></span>
+  <span class="task-main">
+   <span class="task-name">${esc(t.name)}</span>
+   <span class="task-sub">${finished?'已完成 · 点按可撤销':(isBonus?'有课再点 · 额外 Bonus':'完成后点这里打卡')}</span>
+  </span>
+  <span class="points">${finished?`${ico('ui:check','xs')}<span>+${finished.delta}</span>`:`<span>+${t.points}</span>${ico('ui:star','xs')}`}</span>
+ </button>`;
+}
 
- $('balance').textContent=total;
- $('earned').textContent=earns.reduce((n,l)=>n+l.delta,0);
- $('dayPoints').textContent=earns.filter(l=>l.day===selected).reduce((n,l)=>n+l.delta,0);
- $('day').value=selected;$('day').max=today();
- $('dayLabel').textContent=selected===today()?'今天的小目标':selected;
- $('progressLabel').textContent=`完成 ${count} / ${state.tasks.length} 项`;
- $('progressPct').innerHTML=allDone?`${ico('ui:crown','xs')}<span>全部达成</span>`:`<span>${pct}%</span>`;
- $('progressPct').classList.toggle('all-done',allDone);
- $('fill').style.width=pct+'%';
+function renderTasks(dp){
+ const {split,doneMap}=dp;
+ const dailyGroups=[GROUPS[0],GROUPS[2]];
+ let html='';
 
- $('soundDot').innerHTML=ico(state.sound?'ui:sound-on':'ui:sound-off','sm');
- $('soundSummary').textContent=state.sound
-  ? THEMES[state.theme].name+'声音 · '+THEMES[state.theme].voiceStyle
-  :'打卡声音已关闭';
+ if(!split.fallback){
+  /* 第一层：今日日常成长目标（9 项满勤分母） */
+  html+=dailyGroups.map(group=>{
+   const items=split.core.filter(t=>t.group===group);
+   if(!items.length)return '';
+   const groupDone=items.filter(t=>doneMap.has(t.id)).length;
+   return `<div class="group">
+     ${ico(GROUP_ICON_KEYS[group]||'ui:sparkle','sm')}
+     <span>${esc(group)}</span>
+     <span class="group-sub">· 日常满星目标</span>
+     <span class="group-count">${groupDone}/${items.length}</span>
+     <span class="group-line" aria-hidden="true"></span>
+    </div>
+    <div class="task-grid">${items.map((t,i)=>taskCardHTML(t,i,doneMap,false)).join('')}</div>`;
+  }).join('');
 
- updateMascot(computeMood(earns));
- renderWeekStrip(earns);
-
- $('tasks').innerHTML=GROUPS.map(group=>{
-  const items=state.tasks.filter(t=>t.group===group);
-  if(!items.length)return '';
-  const groupDone=items.filter(t=>done.has(t.id)).length;
-  return `<div class="group">
-    ${ico(GROUP_ICON_KEYS[group]||'ui:sparkle','sm')}
-    <span>${esc(group)}</span>
-    ${group===GROUPS[1]?'<span class="group-sub">· 有课再打卡</span>':''}
-    <span class="group-count">${groupDone}/${items.length}</span>
+  /* 第二层：选修课额外星光舱（独立 Bonus 加分，绝不卡满勤） */
+  if(split.bonus.length){
+   const bonusDone=split.bonus.filter(t=>doneMap.has(t.id)).length;
+   html+=`<section class="bonus-cabin" aria-label="选修课额外星光舱">
+    <div class="bonus-head">
+     <span class="bonus-title">${ico('ui:rocket-bonus','sm')}<span>选修课额外星光舱</span></span>
+     <span class="bonus-pill">${ico('ui:sparkle','xs')}<span>有课额外 +分 · 不影响日常满星${bonusDone>0?' · 已加分 '+bonusDone+' 节':''}</span></span>
+    </div>
+    <div class="task-grid">${split.bonus.map((t,i)=>taskCardHTML(t,i,doneMap,true)).join('')}</div>
+   </section>`;
+  }
+ }else if(split.core.length){
+  /* 边界兜底：若家长删除了全部日常任务，仅剩课程任务，则自动以课程任务为分母 */
+  const groupDone=split.core.filter(t=>doneMap.has(t.id)).length;
+  html+=`<div class="group">
+    ${ico('ui:group-course','sm')}
+    <span>${esc(GROUPS[1])}</span>
+    <span class="group-count">${groupDone}/${split.core.length}</span>
     <span class="group-line" aria-hidden="true"></span>
    </div>
-   <div class="task-grid">${items.map((t,i)=>{
-    const finished=done.get(t.id);
-    return `<button class="task ${finished?'done':''}" data-task="${esc(t.id)}" aria-pressed="${!!finished}">
-     <span class="task-icon"><span style="--delay:-${i*.4}s">${renderIcon(t.id,t.icon)}</span></span>
-     <span class="task-main"><span class="task-name">${esc(t.name)}</span>
-      <span class="task-sub">${finished?'已完成 · 点按可撤销':'完成后点这里打卡'}</span>
-     </span>
-     <span class="points">${finished?`${ico('ui:check','xs')}<span>+${finished.delta}</span>`:`<span>+${t.points}</span>${ico('ui:star','xs')}`}</span>
-    </button>`;
-   }).join('')}</div>`;
- }).join('')||'<div class="empty">暂无任务，请在设置中添加。</div>';
+   <div class="task-grid">${split.core.map((t,i)=>taskCardHTML(t,i,doneMap,false)).join('')}</div>`;
+ }
 
+ $('tasks').innerHTML=html||'<div class="empty">暂无打卡任务，请在「家长专区」中添加。</div>';
+}
+
+function renderVoucherWallet(buckets){
+ const {pending,fulfilled}=buckets;
+ $('walletCountPill').textContent=pending.length?`${pending.length} 张待兑现`:'全部已圆梦';
+ let html='';
+ if(pending.length){
+  html+=`<div class="wallet-list">${pending.map(v=>`
+   <article class="wallet-ticket">
+    <div class="wallet-stub">
+     <span class="wallet-stub-ico"><span>${renderIcon(v.iconKey,v.fallbackIcon)}</span></span>
+     <span class="wallet-stub-cost">-${v.cost} 分</span>
+    </div>
+    <div class="wallet-perf" aria-hidden="true"><i></i></div>
+    <div class="wallet-main">
+     <div class="wallet-info">
+      <strong class="wallet-name">${esc(v.wishName)}</strong>
+      <small class="wallet-meta">兑换于 ${esc(timeText(v.log.time))}</small>
+      <span class="wallet-status-chip">${ico('ui:ticket','xs')}<span>待爸妈兑现</span></span>
+     </div>
+     <button class="orange fulfill-btn" type="button" data-fulfill="${esc(v.log.id)}">
+      ${ico('ui:stamp','xs')}<span>已兑现 · 盖圆梦章</span>
+     </button>
+    </div>
+   </article>`).join('')}</div>`;
+ }else{
+  html+=`<div class="wallet-empty">
+   ${ico('ui:ticket','md')}
+   <span>当前没有待兑现的心愿礼券。攒够积分在下方兑换后，实体礼券会自动收纳在这里，方便周末找爸妈兑现并盖圆梦章哦！</span>
+  </div>`;
+ }
+
+ if(fulfilled.length){
+  html+=`<details class="fulfilled-album" id="fulfilledAlbum" ${fulfilledAlbumOpen?'open':''}>
+   <summary>
+    <span style="display:inline-flex;align-items:center;gap:6px">${ico('ui:stamp','sm')}<span>已圆梦纪念册（珍藏 ${fulfilled.length} 份开心回忆）</span></span>
+    <span class="album-chev">${ico('ui:chevron-down','xs')}</span>
+   </summary>
+   <div class="fulfilled-list">${fulfilled.map(v=>`
+    <div class="fulfilled-ticket">
+     <span class="fulfilled-ico"><span>${renderIcon(v.iconKey,v.fallbackIcon)}</span></span>
+     <div class="fulfilled-info">
+      <strong>${esc(v.wishName)}</strong>
+      <small>兑换 ${esc(timeText(v.log.time))} · 圆梦 ${esc(timeText(v.fulfilledAt))}</small>
+     </div>
+     <span class="dream-stamp">✓ 已开心圆梦</span>
+    </div>`).join('')}</div>
+  </details>`;
+ }
+ $('voucherWallet').innerHTML=html;
+ const album=$('fulfilledAlbum');
+ if(album)album.ontoggle=()=>{fulfilledAlbumOpen=album.open;};
+}
+
+function renderRewards(total){
  $('rewards').innerHTML=state.rewards.map(r=>{
   const ready=total>=r.cost;
+  const isPinned=uiPrefs.pinnedRewardId===r.id;
   const ratio=Math.min(100,Math.round(total/r.cost*100));
   const shown=Math.min(total,r.cost);
-  return `<div class="reward ${ready?'ready':''}">
-   ${ready?'<span class="voucher-ribbon">可兑换</span>':''}
+  return `<div class="reward ${ready?'ready':''} ${isPinned?'is-pinned':''}">
+   <div class="reward-badges-row">
+    <button class="pin-wish-btn ${isPinned?'pinned':''}" type="button" data-pin-wish="${esc(r.id)}" aria-pressed="${isPinned}" title="设为首屏冲刺目标">
+     ${ico('ui:target','xs')}<span>${isPinned?'冲刺中':'设为冲刺'}</span>
+    </button>
+    ${ready?'<span class="voucher-ribbon">可兑换</span>':''}
+   </div>
    <div class="reward-top">
     <div class="reward-stage"><span class="reward-icon">${renderIcon(r.id,r.icon)}</span></div>
     <div class="reward-name">${esc(r.name)}</div>
@@ -3750,12 +4849,142 @@ function render(){
    </div>
    <div class="voucher-tear" aria-hidden="true"><span class="voucher-line"></span></div>
    <div class="reward-stub">
-    <button data-reward="${esc(r.id)}" ${ready?'':'disabled'}>${ready?`${ico('ui:sparkle','xs')}<span>兑换心愿</span>`:`还差 ${r.cost-total} 分`}</button>
+    <button type="button" data-reward="${esc(r.id)}" ${ready?'':'disabled'}>${ready?`${ico('ui:sparkle','xs')}<span>兑换心愿</span>`:`还差 ${r.cost-total} 分`}</button>
    </div>
   </div>`;
- }).join('')||'<div class="empty">暂无奖励</div>';
+ }).join('')||'<div class="empty">暂无心愿奖励，请在家长专区中添加。</div>';
+}
 
- $('recent').innerHTML=recordsHTML(6);
+function renderArchive(earns,earnedTotal,rank,buckets){
+ $('rankCard').innerHTML=`
+  <div class="rank-hero">
+   <div class="rank-emblem">
+    ${ico('ui:medal','md')}
+    <b>LV.${rank.level}</b>
+   </div>
+   <div class="rank-hero-info">
+    <div class="rank-hero-top">
+     <span class="rank-hero-title">LV.${rank.level} ${esc(rank.title)}</span>
+     <span class="rank-keep-pill">累计 ${earnedTotal} 星光 · 永不掉段</span>
+    </div>
+    <div class="rank-progress-text">${rank.isMax
+      ? '已登顶最高成长荣耀段位，每一份坚持都在闪闪发光！'
+      : `再获得 ${rank.remainToNext} 颗星光即可晋升「LV.${rank.level+1} ${esc(rank.nextTitle)}」（${earnedTotal}/${rank.nextMin}）`}</div>
+    <div class="track"><div class="fill" style="width:${rank.progressPct}%"></div></div>
+   </div>
+  </div>
+  <div class="rank-ladder">${rank.tiers.map(tier=>`
+   <div class="rank-step ${tier.unlocked?'unlocked':''} ${tier.current?'current':''}">
+    <div class="rank-step-head">
+     <span>LV.${tier.level}</span>
+     <span>${tier.current?'当前段位':(tier.unlocked?'已解锁':'未解锁')}</span>
+    </div>
+    <div class="rank-step-name">${esc(tier.title)}</div>
+    <div class="rank-step-need">${tier.min===0?'初始启程':`累计 ${tier.min} 星光`}</div>
+   </div>`).join('')}</div>`;
+
+ $('archiveKpis').innerHTML=`
+  <div class="kpi-card"><strong>${earnedTotal}</strong><span>累计获得星光</span></div>
+  <div class="kpi-card"><strong>${buckets.fulfilled.length}</strong><span>已圆梦心愿</span></div>
+  <div class="kpi-card"><strong>${earns.length}</strong><span>累计有效打卡</span></div>`;
+
+ const filters=[
+  {id:'all',label:'全部'},
+  {id:'earn',label:'打卡加分'},
+  {id:'redeem',label:'心愿兑换'},
+  {id:'other',label:'其他变动'}
+ ];
+ $('logFilters').innerHTML=filters.map(f=>`
+  <button class="log-filter-btn ${archiveFilter===f.id?'active':''}" type="button" data-log-filter="${f.id}">${f.label}</button>`).join('');
+
+ const reversed=state.logs.slice().reverse();
+ const filtered=reversed.filter(l=>{
+  if(archiveFilter==='earn')return l.type==='earn';
+  if(archiveFilter==='redeem')return l.type==='redeem';
+  if(archiveFilter==='other')return l.type==='deduct'||l.type==='undo';
+  return true;
+ });
+ $('logsCountPill').textContent=`${filtered.length} 条记录`;
+ const limit=archiveExpanded?filtered.length:15;
+ const shown=filtered.slice(0,limit);
+ const rowsHtml=shown.length
+  ? `<div class="records">${shown.map(l=>`<div class="record">
+     <span class="record-badge type-${esc(l.type)}" aria-hidden="true">${ico('ui:log-'+l.type,'sm')}</span>
+     <div class="record-info">${esc(l.label)}
+      <small>${esc(timeText(l.time))}${['earn','undo'].includes(l.type)?' · 打卡日 '+esc(l.day):''}${l.type==='redeem'?(uiPrefs.fulfilledRedeems[l.id]?' · 已盖圆梦章':' · 待爸妈兑现'):''}</small>
+     </div>
+     <span class="record-num ${l.delta>0?'plus':'minus'}">${l.delta>0?'+':''}${l.delta}</span>
+    </div>`).join('')}</div>`
+  : `<div class="records"><div class="empty"><span>还没有此类成长足迹</span>${ico('ui:star','sm')}</div></div>`;
+
+ const expandBtn=filtered.length>15
+  ? `<button id="toggleArchiveExpand" class="full expand-logs-btn" type="button">${archiveExpanded?'收起部分记录':`展开全部 ${filtered.length} 条记录`}</button>`
+  : '';
+ $('archiveLogs').innerHTML=rowsHtml+expandBtn;
+ if($('toggleArchiveExpand'))$('toggleArchiveExpand').onclick=()=>{archiveExpanded=!archiveExpanded;render();};
+}
+
+function render(){
+ const total=balance(),earns=activeEarns();
+ const earnedTotal=totalEarnedPoints(earns);
+ const dp=getDayProgress(selected,earns);
+ const rank=getRankInfo(earnedTotal,state.theme);
+ const buckets=getVoucherBuckets();
+ const readyWishesCount=state.rewards.filter(r=>total>=r.cost).length;
+
+ /* 顶栏段位徽章 + 一键声音按钮 */
+ $('rankPill').innerHTML=`${ico('ui:medal','xs')}<span>LV.${rank.level} ${esc(rank.title)}</span>`;
+ $('quickSoundBtn').classList.toggle('is-muted',!state.sound);
+ $('quickSoundBtn').innerHTML=`${ico(state.sound?'ui:sound-on':'ui:sound-off','xs')}<span class="sound-text">${state.sound?'有声':'静音'}</span>`;
+ $('quickSoundBtn').setAttribute('aria-pressed',String(state.sound));
+
+ /* Hero 数据 + 冲刺心愿锚点 */
+ $('balance').textContent=total;
+ $('earned').textContent=earnedTotal;
+ $('dayPoints').textContent=earns.filter(l=>l.day===selected).reduce((n,l)=>n+l.delta,0);
+ renderSprintWish(total);
+
+ /* 吉祥物状态 */
+ updateMascot(computeMood(earns));
+
+ /* 三舱分段导航 */
+ renderDeckNav(dp,readyWishesCount,buckets.pending.length,rank);
+
+ /* Deck 1: 今日打卡 */
+ $('day').value=selected;$('day').max=today();
+ const isToday=selected===today();
+ $('todayBtn').classList.toggle('is-away',!isToday);
+ $('todayBtn').innerHTML=`${ico('ui:today','xs')}<span>${isToday?'今天':'回今天'}</span>`;
+ $('dayLabel').textContent=isToday?'今天日常目标':`${selected} 日常目标`;
+ $('progressLabel').textContent=`完成 ${dp.coreDone} / ${dp.coreTotal} 项`;
+ const bonusPill=$('progressBonusPill');
+ if(dp.hasBonus&&!dp.isFull){
+  bonusPill.hidden=false;
+  bonusPill.innerHTML=`${ico('ui:sparkle','xs')}<span>+${dp.bonusPoints} 课程星光</span>`;
+ }else{
+  bonusPill.hidden=true;
+ }
+ const pctEl=$('progressPct');
+ pctEl.classList.remove('all-done','double-glory');
+ if(dp.isFull&&dp.hasBonus){
+  pctEl.classList.add('double-glory');
+  pctEl.innerHTML=`${ico('ui:crown','xs')}<span>满星 + 课程加分</span>`;
+ }else if(dp.isFull){
+  pctEl.classList.add('all-done');
+  pctEl.innerHTML=`${ico('ui:crown','xs')}<span>100% 满星荣耀</span>`;
+ }else{
+  pctEl.innerHTML=`<span>${dp.pct}%</span>`;
+ }
+ $('fill').style.width=dp.pct+'%';
+ renderWeekStrip(earns);
+ renderTasks(dp);
+
+ /* Deck 2: 心愿与票夹 */
+ renderVoucherWallet(buckets);
+ renderRewards(total);
+
+ /* Deck 3: 成长档案 */
+ renderArchive(earns,earnedTotal,rank,buckets);
 }
 
 /* SVG 微光彩纸粒子动画 (无裸 Emoji) */
@@ -3784,6 +5013,12 @@ function celebrate(button,points){
  burstParticles(button,16);
 }
 
+$('deckNav').onclick=e=>{
+ const btn=e.target.closest('[data-deck]');
+ if(!btn)return;
+ switchDeck(btn.dataset.deck,false);
+};
+
 $('weekStrip').onclick=e=>{
  const btn=e.target.closest('[data-pick-day]');
  if(!btn)return;
@@ -3797,7 +5032,8 @@ $('tasks').onclick=async e=>{
  if(!b||!editable())return;
  const t=state.tasks.find(t=>t.id===b.dataset.task);
  if(!t||selected>today())return;
- const finished=activeEarns().find(l=>l.day===selected&&l.taskId===t.id);
+ const earnsBefore=activeEarns();
+ const finished=earnsBefore.find(l=>l.day===selected&&l.taskId===t.id);
  if(finished){
   if(balance()<finished.delta){toast('当前积分不足以扣回此次打卡分数，暂时不能撤销。');return;}
   const ok=await uiConfirm({
@@ -3810,17 +5046,85 @@ $('tasks').onclick=async e=>{
   addLog('undo',-finished.delta,'撤销打卡：'+finished.label,{target:finished.id,day:finished.day});
   save();render();toast('已撤销并扣回原分数');return;
  }
+
+ const beforeDP=getDayProgress(selected,earnsBefore);
+ const prevRank=getRankInfo(totalEarnedPoints(earnsBefore),state.theme);
+ const isCourseBonus=!beforeDP.split.fallback&&t.group===GROUPS[1];
+
  addLog('earn',t.points,t.name,{taskId:t.id,day:selected});
- const allDoneNow=computeMood()==='crown';
+ const earnsAfter=activeEarns();
+ const afterDP=getDayProgress(selected,earnsAfter);
+ const nextRank=getRankInfo(totalEarnedPoints(earnsAfter),state.theme);
+ const newlyFull=!beforeDP.isFull&&afterDP.isFull;
+ const rankedUp=nextRank.level>prevRank.level;
+
  const i=nextLine();
- encourage(i,allDoneNow);
+ if(isCourseBonus){
+  const bonusMsg=afterDP.isFull
+   ? `太棒啦！${t.name}额外星光 Bonus +${t.points} 分，解锁「满星 + 课程加分」双重荣耀！`
+   : `超额星光 Bonus！完成「${t.name}」额外 +${t.points} 分，不影响日常满星哦！`;
+  encourage(i,afterDP.isFull,bonusMsg);
+ }else{
+  encourage(i,newlyFull);
+ }
  celebrate(b,t.points);
- if(allDoneNow)burstParticles($('mascot'),18);
+ if(newlyFull||rankedUp)burstParticles($('mascot'),20);
  save();render();
- toast(allDoneNow?`今日全部达成！获得 +${t.points} 分，金色荣耀皇冠已解锁`:`打卡成功！获得 +${t.points} 分`);
+
+ if(rankedUp){
+  toast(`成长段位升级！晋升为「LV.${nextRank.level} ${nextRank.title}」(+${t.points} 分)`);
+ }else if(newlyFull){
+  toast(`今日日常目标 100% 满星达成！+${t.points} 分，金色荣耀皇冠已解锁`);
+ }else if(isCourseBonus){
+  toast(afterDP.isFull
+   ? `超额星光 Bonus！+${t.points} 分，已点亮「满星 + 课程加分」双重荣耀`
+   : `超额星光 Bonus！完成「${t.name}」+${t.points} 分`);
+ }else{
+  toast(`打卡成功！获得 +${t.points} 分`);
+ }
+};
+
+$('voucherWallet').onclick=async e=>{
+ const btn=e.target.closest('[data-fulfill]');
+ if(!btn)return;
+ const logId=btn.dataset.fulfill;
+ const log=state.logs.find(l=>l.id===logId&&l.type==='redeem');
+ if(!log||uiPrefs.fulfilledRedeems[logId])return;
+ const wishName=(log.label||'成长心愿').replace(/^兑换奖励[：:]\s*/,'').trim()||'成长心愿';
+ const ok=await uiConfirm({
+  title:'盖上开心圆梦章',
+  message:`确认已经带安隽言兑现「${wishName}」了吗？`,
+  detail:'盖章后这张实体礼券会盖上「✓ 已开心圆梦」纪念邮戳，并永久珍藏在下方「已圆梦纪念册」中。',
+  icon:'ui:stamp',tone:'gold',okText:'确认盖圆梦章',cancelText:'还没兑现'
+ });
+ if(!ok)return;
+ uiPrefs.fulfilledRedeems[logId]=new Date().toISOString();
+ fulfilledAlbumOpen=true;
+ savePrefs();
+ if(state.sound)playChime(false,true);
+ burstParticles(btn,22);
+ render();
+ toast(`「${wishName}」已盖上圆梦纪念邮戳，珍藏进已圆梦纪念册！`);
 };
 
 $('rewards').onclick=async e=>{
+ const pinBtn=e.target.closest('[data-pin-wish]');
+ if(pinBtn){
+  const rid=pinBtn.dataset.pinWish;
+  const r=state.rewards.find(x=>x.id===rid);
+  if(!r)return;
+  if(uiPrefs.pinnedRewardId===rid){
+   uiPrefs.pinnedRewardId=null;
+   savePrefs();render();
+   toast('已取消置顶，首屏将自动追踪最接近达成的冲刺心愿');
+  }else{
+   uiPrefs.pinnedRewardId=rid;
+   savePrefs();render();
+   if(state.sound)playTapNote();
+   toast(`已将「${r.name}」设为首屏冲刺目标！`);
+  }
+  return;
+ }
  const b=e.target.closest('[data-reward]');
  if(!b||!editable())return;
  const r=state.rewards.find(r=>r.id===b.dataset.reward);
@@ -3832,7 +5136,15 @@ $('rewards').onclick=async e=>{
  if(state.sound)playChime(false,true);
  burstParticles(b,22);
  save();render();
- toast(`心愿「${r.name}」兑换成功，记得和孩子约好兑现时间哦！`);
+ toast(`心愿「${r.name}」兑换成功！礼券已放进上方「待爸妈兑现票夹」`);
+};
+
+$('logFilters').onclick=e=>{
+ const btn=e.target.closest('[data-log-filter]');
+ if(!btn)return;
+ archiveFilter=btn.dataset.logFilter;
+ archiveExpanded=false;
+ render();
 };
 
 $('day').onchange=e=>{
@@ -3840,12 +5152,12 @@ $('day').onchange=e=>{
  if(!dayOK(v)||v>today()){e.target.value=selected;toast('请选择今天或之前的日期。');return;}
  selected=v;render();
 };
-$('todayBtn').onclick=()=>{selected=today();render()};
+$('todayBtn').onclick=()=>{selected=today();render();};
 
 /* =========================================================
-   7. 家长设置弹窗与业务操作
+   7. 🛡️ 家长专区（快捷自主扣分 + 规则小贴士 + 四标签设置）
    ========================================================= */
-function openModal(titleText,html,iconKey='ui:settings'){
+function openModal(titleText,html,iconKey='ui:shield'){
  $('modalTitle').innerHTML=`${ico(iconKey,'sm')}<span>${esc(titleText)}</span>`;
  $('modalBody').innerHTML=html;
  if(!$('modal').open)$('modal').showModal();
@@ -3857,23 +5169,26 @@ $('modal').addEventListener('click',e=>{
  if(e.target===$('modal')){stopVoice();$('modal').close();}
 });
 $('settingsBtn').onclick=()=>showSettings('tasks');
-$('soundBtn').onclick=()=>showSettings('sound');
-$('historyBtn').onclick=()=>openModal('全部积分记录',
- `<p class="note">按操作时间倒序显示，历史积分不随设置修改。</p><div class="records">${recordsHTML(state.logs.length)}</div>`,'ui:history');
 
-$('deductBtn').onclick=()=>{
+function openDeductPanel(returnTab='tasks'){
  openModal('家长自主扣分',`
-  <p class="note">不指定扣分事项，原因可不填。建议先说明规则，温和沟通。</p>
-  <p>当前可用积分：<strong>${balance()}</strong></p>
+  <p class="note">已将自主扣分收纳至家长专区，避免孩子主界面误触。建议先说明规则，温和沟通。</p>
+  <div class="panel">
+   <p style="margin:0;font-size:13.5px">当前可用积分：<strong>${balance()}</strong> 分</p>
+  </div>
   <div class="field"><label for="minusAmount">扣除分数</label>
    <input id="minusAmount" type="number" inputmode="numeric" min="1" max="999999" placeholder="例如：2">
   </div>
   <div class="field"><label for="minusReason">原因（可选）</label>
    <input id="minusReason" maxlength="100" placeholder="仅作家长记录">
   </div>
-  <button id="confirmDeduct" class="danger full">确认扣分</button>
-  <p class="note">最多扣除当前可用积分，不会扣成负分。</p>
+  <div class="actions">
+   <button id="backParentZone" type="button">返回家长专区</button>
+   <button id="confirmDeduct" class="danger" type="button">确认扣分</button>
+  </div>
+  <p class="note">最多扣除当前可用积分，不会扣成负分，且不会影响累计成长段位。</p>
  `,'ui:deduct');
+ $('backParentZone').onclick=()=>showSettings(returnTab);
  $('confirmDeduct').onclick=async()=>{
   if(!editable())return;
   const n=Number($('minusAmount').value),reason=$('minusReason').value.trim();
@@ -3889,11 +5204,23 @@ $('deductBtn').onclick=()=>{
   addLog('deduct',-n,reason?'自主扣分：'+reason:'家长自主扣分');
   save();render();$('modal').close();toast('已扣除 '+n+' 分');
  };
-};
+}
 
-function showSettings(tab){
- const tabs=`<div class="tabs">${[['tasks','加分任务'],['rewards','奖励'],['sound','主题声音'],['data','数据']].map(([k,v])=>
-  `<button data-tab="${k}" class="${k===tab?'active':''}">${v}</button>`).join('')}</div>`;
+function showSettings(tab='tasks'){
+ const quickStrip=`
+  <div class="parent-quick-strip">
+   <div class="parent-quick-meta">
+    ${ico('ui:star','sm')}<span>可用积分 <b>${balance()}</b></span>
+   </div>
+   <div class="parent-quick-btns">
+    <button id="openDeductBtn" class="small danger" type="button">${ico('ui:deduct','xs')}<span>家长自主扣分</span></button>
+   </div>
+  </div>
+  <div class="parent-rules-box">
+   <strong>规则小贴士：</strong>积分长期累计、永不清零；日常成长目标全部完成即解锁满星金皇冠；选修课有课再点享额外 Bonus 加分、不影响日常满星；兑换心愿后礼券自动存入待兑现票夹，且花分永不掉段。
+  </div>`;
+ const tabs=`<div class="tabs">${[['tasks','加分任务'],['rewards','心愿奖励'],['sound','主题声音'],['data','数据备份']].map(([k,v])=>
+  `<button data-tab="${k}" class="${k===tab?'active':''}" type="button">${v}</button>`).join('')}</div>`;
  let html='';
  if(tab==='tasks'||tab==='rewards'){
   const isTask=tab==='tasks',field=isTask?'points':'cost';
@@ -3901,11 +5228,14 @@ function showSettings(tab){
    <p class="note">修改后自动保存。只影响今后的打卡或兑换，不改变历史积分。所有主题共用这些设置。</p>
    <div class="edit-row" style="font-size:11px;color:var(--muted)"><span>名称</span><span>${isTask?'加分':'所需积分'}</span><span>删除</span></div>
    ${state[tab].map(item=>`<div class="edit-row">
-    <input data-edit="${esc(item.id)}" data-field="name" value="${esc(item.name)}" maxlength="60" aria-label="名称">
+    <div class="edit-row-meta">
+     ${isTask?`<span class="edit-group-tag ${item.group===GROUPS[1]?'course':''}">${item.group===GROUPS[1]?'选修':'日常'}</span>`:''}
+     <input data-edit="${esc(item.id)}" data-field="name" value="${esc(item.name)}" maxlength="60" aria-label="名称">
+    </div>
     <input data-edit="${esc(item.id)}" data-field="${field}" value="${item[field]}" type="number" inputmode="numeric" min="1" max="999999" aria-label="分数">
-    <button class="danger" data-remove="${esc(item.id)}" aria-label="删除">${ico('ui:close','xs')}</button>
+    <button class="danger" data-remove="${esc(item.id)}" aria-label="删除" type="button">${ico('ui:close','xs')}</button>
    </div>`).join('')}
-   <button id="addItem" class="full">${ico('ui:plus','xs')}<span>新增${isTask?'加分任务':'奖励'}</span></button>
+   <button id="addItem" class="full" type="button">${ico('ui:plus','xs')}<span>新增${isTask?'加分任务':'心愿奖励'}</span></button>
    <p class="note">删除不会删除历史积分。已完成任务如需撤销，请先撤销再删除。</p>
   `;
  }else if(tab==='sound'){
@@ -3918,20 +5248,20 @@ function showSettings(tab){
     <select id="soundTheme" class="full">${Object.entries(THEMES).map(([k,v])=>`<option value="${k}" ${k===state.theme?'selected':''}>${v.name}主题</option>`).join('')}</select>
    </div>
    <div class="actions">
-    <button id="toggleSound" class="${state.sound?'primary':''}">${ico(state.sound?'ui:sound-on':'ui:sound-off','xs')}<span>${state.sound?'打卡声音：开':'打卡声音：关'}</span></button>
-    <button id="stopSound">停止语音</button>
+    <button id="toggleSound" class="${state.sound?'primary':''}" type="button">${ico(state.sound?'ui:sound-on':'ui:sound-off','xs')}<span>${state.sound?'打卡声音：开':'打卡声音：关'}</span></button>
+    <button id="stopSound" type="button">停止语音</button>
    </div>
    <div id="soundStatus" class="status" role="status" aria-live="polite">${esc(soundStatus)}</div>
    <div class="panel">
     <h3>1. 本主题温润乐器提示音</h3>
     <p class="note">四种主题使用不同乐器音色与泛音和弦；无需网络或中文语音包。</p>
-    <button id="testChime" class="orange full">${ico('ui:bell','xs')}<span>开启音频并测试${t.name}提示音</span></button>
+    <button id="testChime" class="orange full" type="button">${ico('ui:bell','xs')}<span>开启音频并测试${t.name}提示音</span></button>
    </div>
    <div class="panel">
     <h3>2. 本主题中文 AI 朗读</h3>
     <select id="voiceSelect" class="full" aria-label="选择本主题中文声音"></select>
     <p id="voiceInfo" class="note"></p>
-    <button id="testSpeech" class="primary full">${ico('ui:mic','xs')}<span>试听${t.name}鼓励语</span></button>
+    <button id="testSpeech" class="primary full" type="button">${ico('ui:mic','xs')}<span>试听${t.name}鼓励语</span></button>
     <p class="note">主题通过语速、语调和可用音色区分。若设备只有一个中文音色，仍会使用该音色；并非电影角色仿声。</p>
    </div>
    <div class="warning">
@@ -3948,10 +5278,10 @@ function showSettings(tab){
     <p><strong>${i+1}.</strong> ${esc(line)}</p>
     <span id="clipStatus${i}" class="voice-status"></span>
     <div class="voice-actions">
-     <button class="small" data-tts="${i}">试听 AI</button>
-     <button id="clipPlay${i}" class="small primary" data-clip="${i}" disabled>试听录音</button>
+     <button class="small" data-tts="${i}" type="button">试听 AI</button>
+     <button id="clipPlay${i}" class="small primary" data-clip="${i}" disabled type="button">试听录音</button>
      <label class="upload">上传录音<input id="clipInput${i}" type="file" data-upload="${i}" accept="audio/*,.mp3,.m4a,.wav,.aac,.ogg,.webm"></label>
-     <button class="small danger" data-delete-clip="${i}">移除</button>
+     <button class="small danger" data-delete-clip="${i}" type="button">移除</button>
     </div>
    </div>`).join('')}
    <p class="note">录音只存在本机，不上传服务器。旧版动物城前10句录音在相同存储环境下会继续使用。</p>
@@ -3961,24 +5291,25 @@ function showSettings(tab){
    ${blocked?`<div class="warning">${esc(loadWarning)}</div>`:''}
    <p class="note">积分不自动清零。主题切换不会改变积分。数据保存在当前浏览器，不自动云同步。</p>
    <div class="actions">
-    <button id="exportData" class="primary">${ico('ui:export','xs')}<span>导出积分备份</span></button>
-    <button id="importData">${ico('ui:import','xs')}<span>导入积分备份</span></button>
+    <button id="exportData" class="primary" type="button">${ico('ui:export','xs')}<span>导出积分备份</span></button>
+    <button id="importData" type="button">${ico('ui:import','xs')}<span>导入积分备份</span></button>
    </div>
    <input id="backupInput" type="file" accept=".json,application/json" hidden>
    <p class="note">
-    兼容旧版积分备份。新版备份包括任务、奖励、积分记录、主题、音色选择和鼓励轮换进度。
+    100% 兼容各版本积分备份 JSON。备份包括任务、心愿奖励、积分记录、主题、音色选择和鼓励轮换进度。
     <strong>不包括真人录音</strong>，请另外保留音频原文件。
    </p>
-   ${blocked?'<button id="rawExport" class="full">导出原始存储数据供检查</button>':''}
+   ${blocked?'<button id="rawExport" class="full" type="button">导出原始存储数据供检查</button>':''}
    <div class="panel">
     <h3>手动清零</h3>
     <p class="note">清除全部积分、所有日期的打卡、扣分与兑换记录。保留任务、奖励、主题和真人录音。建议先备份。</p>
-    <button id="resetData" class="danger full">清零积分与全部打卡记录</button>
+    <button id="resetData" class="danger full" type="button">清零积分与全部打卡记录</button>
    </div>
    <p class="note">家长操作没有密码保护，建议家长陪同使用。请避免多个标签页同时打卡。</p>
   `;
  }
- openModal('家长设置',tabs+html,'ui:settings');
+ openModal('家长专区',quickStrip+tabs+html,'ui:shield');
+ $('openDeductBtn').onclick=()=>openDeductPanel(tab);
  $('modalBody').querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{
   stopVoice();showSettings(b.dataset.tab);
  });
@@ -4018,6 +5349,9 @@ function bindEdit(tab){
   });
   if(!ok)return;
   state[tab]=state[tab].filter(x=>x.id!==item.id);
+  if(tab==='rewards'&&uiPrefs.pinnedRewardId===item.id){
+   uiPrefs.pinnedRewardId=null;savePrefs();
+  }
   save();render();showSettings(tab);
  });
  $('addItem').onclick=()=>showAdd(tab);
@@ -4025,14 +5359,14 @@ function bindEdit(tab){
 
 function showAdd(tab){
  const task=tab==='tasks';
- openModal('新增'+(task?'任务':'奖励'),`
+ openModal('新增'+(task?'加分任务':'心愿奖励'),`
   <div class="field"><label for="newName">名称</label><input id="newName" maxlength="60"></div>
   <div class="field"><label for="newPoints">${task?'完成加几分':'兑换所需积分'}</label>
    <input id="newPoints" type="number" inputmode="numeric" min="1" max="999999" value="${task?2:100}">
   </div>
   <div class="field"><label for="newIcon">图标（可填一个表情符号）</label><input id="newIcon" maxlength="12" value="${task?'🌟':'🎁'}"></div>
-  ${task?`<div class="field"><label for="newGroup">分组</label><select id="newGroup">${GROUPS.map(g=>`<option>${g}</option>`).join('')}</select></div>`:''}
-  <div class="actions"><button id="backSettings">返回</button><button id="saveNew" class="primary">添加</button></div>
+  ${task?`<div class="field"><label for="newGroup">分组（学习/习惯计入日常满星，课程打卡为额外加分）</label><select id="newGroup">${GROUPS.map(g=>`<option>${g}</option>`).join('')}</select></div>`:''}
+  <div class="actions"><button id="backSettings" type="button">返回</button><button id="saveNew" class="primary" type="button">添加</button></div>
  `,'ui:plus');
  $('backSettings').onclick=()=>showSettings(tab);
  $('saveNew').onclick=()=>{
@@ -4146,12 +5480,17 @@ function bindData(){
   if(!ok)return;
   stopVoice();state.logs=[];
   for(const k of Object.keys(THEMES))state.voiceCycles[k]={queue:[],last:-1};
+  uiPrefs.fulfilledRedeems={};
+  savePrefs();
   blocked=false;loadWarning='';selected=today();
   save();render();showSettings('data');toast('积分与打卡记录已清零');
  };
 }
 
 window.addEventListener('storage',e=>{
+ if(e.key===PREFS_KEY){
+  uiPrefs=loadPrefs();render();return;
+ }
  if(e.key!==KEY)return;
  if(!e.newValue){
   blocked=true;loadWarning='其他页面移除了本地数据，请检查备份或重新打开。';toast(loadWarning);return;
