@@ -4,29 +4,36 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#a9dfbf" id="themeMeta">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffe082'/%3E%3Cstop offset='100%25' stop-color='%23f59e0b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='%23237961'/%3E%3Cpath d='M32 10l6.6 13.4 14.8 2.1-10.7 10.4 2.5 14.7L32 43.7l-13.2 6.9 2.5-14.7L10.6 25.5l14.8-2.1z' fill='url(%23g)'/%3E%3C/svg%3E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="安隽言成长打卡">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%233bb689'/%3E%3Cstop offset='100%25' stop-color='%23175f4d'/%3E%3C/linearGradient%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fff0a6'/%3E%3Cstop offset='100%25' stop-color='%23e89620'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23bg)'/%3E%3Ccircle cx='32' cy='34' r='19' fill='%23fffaf0' stroke='url(%23g)' stroke-width='2.4'/%3E%3Cpath d='M32 19l4 8.2 9 1.3-6.5 6.3 1.5 9-8-4.2-8 4.2 1.5-9-6.5-6.3 9-1.3z' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%233bb689'/%3E%3Cstop offset='100%25' stop-color='%23175f4d'/%3E%3C/linearGradient%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fff0a6'/%3E%3Cstop offset='100%25' stop-color='%23e89620'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='42' fill='url(%23bg)'/%3E%3Ccircle cx='90' cy='96' r='52' fill='%23fffaf0' stroke='url(%23g)' stroke-width='6'/%3E%3Cpath d='M90 54l10.5 21.5 23.5 3.4-17 16.5 4 23.4L90 107.8 69 118.8l4-23.4-17-16.5 23.5-3.4z' fill='url(%23g)'/%3E%3C/svg%3E">
 <title>安隽言 · 四主题成长打卡</title>
 <style>
 :root{
   --ink:#213a33;
-  --muted:#5e7568;
+  --muted:#5b7366;
   --accent:#1f7a62;
   --accent2:#2ea07e;
   --primaryInk:#ffffff;
   --bg:#eaf6e6;
   --bg2:#fff6e3;
   --bg3:#f4f9ee;
-  --card:rgba(255,253,247,.9);
+  --notchBg:#f2f8ec;
+  --card:rgba(255,253,247,.92);
   --cardSolid:#fffdf8;
   --soft:#eaf4e7;
   --soft2:#f4faf0;
-  --line:rgba(39,102,77,.14);
-  --lineStrong:rgba(31,122,98,.34);
+  --line:rgba(39,102,77,.15);
+  --lineStrong:rgba(31,122,98,.36);
   --hero:#9adab3;
   --hero2:#d9f1d6;
   --hero3:#fff2cf;
-  --gold:#f7b952;
-  --gold2:#ffd87c;
+  --gold:#f5b443;
+  --gold2:#ffe084;
   --goldInk:#59360c;
   --done:#e2f6e6;
   --doneLine:#248f70;
@@ -34,20 +41,25 @@
   --doneBadgeInk:#ffffff;
   --dangerBg:#ffede7;
   --dangerInk:#a63f2b;
-  --dangerLine:rgba(166,63,43,.22);
+  --dangerLine:rgba(166,63,43,.24);
   --warnBg:#fff3da;
   --warnInk:#7a531d;
-  --warnLine:rgba(181,125,38,.28);
+  --warnLine:rgba(181,125,38,.3);
   --shadow:0 12px 30px -10px rgba(32,76,54,.14),0 2px 6px rgba(32,76,54,.05);
   --shadowHover:0 18px 34px -10px rgba(32,76,54,.2),0 4px 10px rgba(32,76,54,.08);
   --shadowHero:0 22px 46px -16px rgba(29,82,58,.24),0 4px 14px rgba(29,82,58,.08);
-  --highlight:inset 0 1px 0 rgba(255,255,255,.92);
+  --highlight:inset 0 1px 0 rgba(255,255,255,.94);
   --radius:20px;
   --radiusSm:14px;
-  --toastBg:rgba(28,53,45,.95);
+  --toastBg:rgba(26,51,43,.96);
   --toastInk:#f7fffb;
-  --stageBg:radial-gradient(circle at 50% 42%,rgba(255,255,255,.88),rgba(230,247,232,.52));
-  --stageBorder:rgba(255,255,255,.85);
+  --stageBg:radial-gradient(circle at 50% 42%,rgba(255,255,255,.92),rgba(230,247,232,.56));
+  --stageBorder:rgba(255,255,255,.88);
+  --icoFill:rgba(31,122,98,.12);
+  --icoStroke:#1d5646;
+  --icoWarm:#ec8b6a;
+  --grainOpacity:.034;
+  --grainBlend:multiply;
 }
 
 body[data-theme="scifi"]{
@@ -59,38 +71,44 @@ body[data-theme="scifi"]{
   --bg:#091329;
   --bg2:#132446;
   --bg3:#0d1a36;
-  --card:rgba(18,35,64,.78);
+  --notchBg:#0d1c38;
+  --card:rgba(18,35,64,.82);
   --cardSolid:#142749;
-  --soft:rgba(31,58,97,.78);
-  --soft2:rgba(24,46,79,.85);
-  --line:rgba(116,216,255,.22);
-  --lineStrong:rgba(90,226,255,.55);
+  --soft:rgba(31,58,97,.82);
+  --soft2:rgba(24,46,79,.88);
+  --line:rgba(116,216,255,.24);
+  --lineStrong:rgba(90,226,255,.58);
   --hero:#0e335c;
   --hero2:#1c3266;
   --hero3:#11234a;
   --gold:#ffd66e;
-  --gold2:#ffe69b;
+  --gold2:#ffea9e;
   --goldInk:#10253b;
-  --done:rgba(20,76,94,.72);
+  --done:rgba(20,76,94,.76);
   --doneLine:#5ae2ff;
   --doneBadgeBg:#44dfbd;
   --doneBadgeInk:#062726;
-  --dangerBg:rgba(128,44,44,.42);
+  --dangerBg:rgba(128,44,44,.44);
   --dangerInk:#ffb4a8;
-  --dangerLine:rgba(255,148,132,.35);
-  --warnBg:rgba(120,86,28,.4);
+  --dangerLine:rgba(255,148,132,.36);
+  --warnBg:rgba(120,86,28,.42);
   --warnInk:#ffe09c;
-  --warnLine:rgba(255,214,110,.35);
+  --warnLine:rgba(255,214,110,.36);
   --shadow:0 12px 32px -8px rgba(3,10,28,.62),0 0 22px rgba(72,212,255,.08);
   --shadowHover:0 16px 36px -8px rgba(3,10,28,.75),0 0 28px rgba(90,226,255,.2);
   --shadowHero:0 22px 52px -12px rgba(2,8,24,.78),0 0 38px rgba(84,218,255,.16);
-  --highlight:inset 0 1px 0 rgba(164,234,255,.22);
+  --highlight:inset 0 1px 0 rgba(164,234,255,.24);
   --radius:18px;
   --radiusSm:13px;
-  --toastBg:rgba(10,29,56,.96);
+  --toastBg:rgba(10,29,56,.97);
   --toastInk:#ecf8ff;
-  --stageBg:radial-gradient(circle at 50% 45%,rgba(92,226,255,.24),rgba(11,28,56,.78));
-  --stageBorder:rgba(102,228,255,.42);
+  --stageBg:radial-gradient(circle at 50% 45%,rgba(92,226,255,.26),rgba(11,28,56,.8));
+  --stageBorder:rgba(102,228,255,.46);
+  --icoFill:rgba(90,226,255,.16);
+  --icoStroke:#c2f2ff;
+  --icoWarm:#9f8cff;
+  --grainOpacity:.042;
+  --grainBlend:overlay;
 }
 
 body[data-theme="adventure"]{
@@ -102,17 +120,18 @@ body[data-theme="adventure"]{
   --bg:#f2ebd0;
   --bg2:#e3ebd0;
   --bg3:#efe6c4;
-  --card:rgba(255,251,238,.92);
+  --notchBg:#ede6c9;
+  --card:rgba(255,251,238,.93);
   --cardSolid:#fffcf0;
   --soft:#ece5c5;
   --soft2:#f5efd6;
-  --line:rgba(133,105,54,.24);
-  --lineStrong:rgba(68,115,53,.45);
+  --line:rgba(133,105,54,.26);
+  --lineStrong:rgba(68,115,53,.48);
   --hero:#c5cf96;
   --hero2:#ecdba6;
   --hero3:#f7ecc6;
   --gold:#e4ae48;
-  --gold2:#f6d079;
+  --gold2:#f7d582;
   --goldInk:#4c310d;
   --done:#e2ecc8;
   --doneLine:#4b7d39;
@@ -120,10 +139,10 @@ body[data-theme="adventure"]{
   --doneBadgeInk:#fffef7;
   --dangerBg:#fce9df;
   --dangerInk:#9c4028;
-  --dangerLine:rgba(156,64,40,.24);
+  --dangerLine:rgba(156,64,40,.26);
   --warnBg:#fcedc9;
   --warnInk:#704c18;
-  --warnLine:rgba(168,120,38,.3);
+  --warnLine:rgba(168,120,38,.32);
   --shadow:0 10px 26px -10px rgba(92,70,29,.18),0 2px 6px rgba(92,70,29,.07);
   --shadowHover:0 16px 30px -10px rgba(92,70,29,.25),0 4px 10px rgba(92,70,29,.1);
   --shadowHero:0 20px 44px -14px rgba(84,65,28,.24),0 3px 12px rgba(84,65,28,.1);
@@ -132,8 +151,13 @@ body[data-theme="adventure"]{
   --radiusSm:13px;
   --toastBg:rgba(56,43,24,.96);
   --toastInk:#fff9ea;
-  --stageBg:radial-gradient(circle at 50% 44%,rgba(255,250,232,.92),rgba(225,212,165,.55));
-  --stageBorder:rgba(152,120,56,.42);
+  --stageBg:radial-gradient(circle at 50% 44%,rgba(255,250,232,.94),rgba(225,212,165,.58));
+  --stageBorder:rgba(152,120,56,.44);
+  --icoFill:rgba(68,115,53,.13);
+  --icoStroke:#47341a;
+  --icoWarm:#d8803c;
+  --grainOpacity:.04;
+  --grainBlend:multiply;
 }
 
 body[data-theme="comic"]{
@@ -145,6 +169,7 @@ body[data-theme="comic"]{
   --bg:#ffefa2;
   --bg2:#ffd7e8;
   --bg3:#fff6c7;
+  --notchBg:#fff0b4;
   --card:#fffef7;
   --cardSolid:#fffef7;
   --soft:#f6e7ff;
@@ -155,7 +180,7 @@ body[data-theme="comic"]{
   --hero2:#d7c8ff;
   --hero3:#ffe987;
   --gold:#ffd447;
-  --gold2:#ffe680;
+  --gold2:#ffe885;
   --goldInk:#2d1d3c;
   --done:#e9ddff;
   --doneLine:#342347;
@@ -170,13 +195,18 @@ body[data-theme="comic"]{
   --shadow:3px 4px 0 #342347;
   --shadowHover:5px 6px 0 #342347;
   --shadowHero:4px 5px 0 #342347;
-  --highlight:inset 0 2px 0 rgba(255,255,255,.85);
+  --highlight:inset 0 2px 0 rgba(255,255,255,.88);
   --radius:16px;
   --radiusSm:12px;
   --toastBg:#2c1d42;
   --toastInk:#fffce8;
   --stageBg:radial-gradient(circle at 50% 45%,#fffef4,#fff0b3);
   --stageBorder:#342347;
+  --icoFill:rgba(166,47,120,.14);
+  --icoStroke:#2d1c42;
+  --icoWarm:#ff69a8;
+  --grainOpacity:.03;
+  --grainBlend:multiply;
 }
 
 *{box-sizing:border-box}
@@ -186,7 +216,7 @@ body{
   color:var(--ink);
   font-family:system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
   min-height:100vh;
-  padding-bottom:calc(32px + env(safe-area-inset-bottom));
+  padding-bottom:calc(36px + env(safe-area-inset-bottom));
   transition:background .35s ease,color .3s ease;
   overflow-x:hidden;
   background:
@@ -220,6 +250,44 @@ body[data-theme="comic"]{
   background-size:13px 13px,100% 100%,100% 100%;
 }
 
+/* Storybook Paper / Anodized Film Micro-Grain */
+.grain-layer{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:900;
+  opacity:var(--grainOpacity);
+  mix-blend-mode:var(--grainBlend);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size:180px 180px;
+}
+
+/* Vector Icon Primitives */
+.ico{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  line-height:1;
+  vertical-align:middle;
+}
+.ico svg{width:100%;height:100%;display:block;overflow:visible}
+.ico-xs{width:15px;height:15px}
+.ico-sm{width:18px;height:18px}
+.ico-md{width:22px;height:22px}
+.ico-lg{width:28px;height:28px}
+.ico-xl{width:38px;height:38px}
+.custom-emoji-badge{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  height:100%;
+  font-size:20px;
+  line-height:1;
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.14));
+}
+
 button,input,select{font:inherit}
 button{
   cursor:pointer;
@@ -230,11 +298,15 @@ button{
   background:var(--soft);
   color:var(--ink);
   font-weight:600;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
   transition:transform .16s cubic-bezier(.2,.8,.2,1),box-shadow .2s ease,background-color .2s ease,border-color .2s ease;
 }
 button:disabled{cursor:default;opacity:.62}
 button:active:not(:disabled){transform:scale(.97)}
-button:focus-visible,input:focus-visible,select:focus-visible{
+button:focus-visible,input:focus-visible,select:focus-visible,[role="button"]:focus-visible{
   outline:3px solid var(--gold);
   outline-offset:2px;
 }
@@ -275,6 +347,10 @@ body[data-theme="comic"] .primary{
   font-weight:750;
   box-shadow:0 6px 16px -6px rgba(210,140,28,.45);
 }
+.orange .ico svg path[fill="var(--accent)"]{fill:var(--goldInk)}
+.orange .ico svg path[stroke="var(--gold)"]{stroke:var(--goldInk);opacity:.82}
+.orange .ico svg path[fill="var(--gold)"]{fill:#fff8dc;stroke:var(--goldInk)}
+.orange .ico svg circle[fill="var(--gold2)"]{fill:#fff8dc}
 body[data-theme="comic"] .orange{
   background:var(--gold);
   border:2px solid var(--line);
@@ -310,14 +386,14 @@ body[data-theme="comic"] .danger{
 .brand{
   display:inline-flex;
   align-items:center;
-  gap:6px;
+  gap:7px;
   font-size:12px;
   font-weight:750;
   letter-spacing:.2px;
   color:var(--accent);
   background:var(--card);
   border:1px solid var(--line);
-  padding:6px 12px;
+  padding:6px 12px 6px 9px;
   border-radius:999px;
   box-shadow:var(--highlight),0 4px 12px rgba(0,0,0,.04);
   backdrop-filter:blur(10px);
@@ -352,8 +428,23 @@ h1{
   margin:0 0 6px;
   font-weight:850;
 }
-h2{font-size:19px;margin:0;font-weight:800;letter-spacing:-.2px}
-h3{font-size:15px;margin:10px 0 6px;font-weight:750}
+h2{
+  font-size:19px;
+  margin:0;
+  font-weight:800;
+  letter-spacing:-.2px;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+}
+h3{
+  font-size:15px;
+  margin:10px 0 6px;
+  font-weight:750;
+  display:flex;
+  align-items:center;
+  gap:7px;
+}
 .sub,.note{font-size:12.5px;line-height:1.75;color:var(--muted)}
 .sub{margin:0}
 
@@ -370,8 +461,8 @@ h3{font-size:15px;margin:10px 0 6px;font-weight:750}
   flex-direction:column;
   align-items:center;
   justify-content:center;
-  gap:4px;
-  padding:11px 6px 10px;
+  gap:5px;
+  padding:10px 6px 9px;
   background:var(--card);
   border:1.5px solid var(--line);
   border-radius:16px;
@@ -381,10 +472,12 @@ h3{font-size:15px;margin:10px 0 6px;font-weight:750}
   box-shadow:var(--highlight),0 6px 16px -8px rgba(0,0,0,.1);
   backdrop-filter:blur(10px);
 }
-.theme-btn span{
-  display:block;
-  font-size:24px;
-  line-height:1;
+.theme-btn .theme-ico{
+  width:30px;
+  height:30px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
   transition:transform .25s ease;
 }
 .theme-btn.active{
@@ -400,11 +493,11 @@ h3{font-size:15px;margin:10px 0 6px;font-weight:750}
   height:3.5px;
   border-radius:99px;
   background:var(--accent);
-  margin-top:2px;
+  margin-top:1px;
 }
-.theme-btn.active span{animation:float 2.6s ease-in-out infinite}
+.theme-btn.active .theme-ico{animation:float 2.6s ease-in-out infinite}
 body[data-theme="scifi"] .theme-btn.active{
-  background:rgba(28,60,104,.88);
+  background:rgba(28,60,104,.9);
   box-shadow:var(--highlight),0 0 20px rgba(90,226,255,.24);
 }
 body[data-theme="comic"] .theme-btn{
@@ -446,15 +539,15 @@ body[data-theme="comic"] .theme-btn.active::after{background:var(--line)}
   min-width:0;
 }
 .sound-dot{
-  width:34px;
-  height:34px;
-  border-radius:11px;
+  width:36px;
+  height:36px;
+  border-radius:12px;
   background:var(--soft);
   border:1px solid var(--line);
   display:grid;
   place-items:center;
-  font-size:17px;
   flex-shrink:0;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6);
 }
 .sound-banner strong{
   display:block;
@@ -480,7 +573,7 @@ body[data-theme="comic"] .sound-banner{
   box-shadow:3px 4px 0 var(--line);
 }
 
-/* Hero Main Stage */
+/* Hero Panorama Diorama Stage */
 .hero{
   position:relative;
   overflow:hidden;
@@ -490,28 +583,29 @@ body[data-theme="comic"] .sound-banner{
   background:
     radial-gradient(circle at 18% 18%,rgba(255,255,255,.55) 0%,transparent 48%),
     linear-gradient(132deg,var(--hero) 0%,var(--hero2) 58%,var(--hero3) 100%);
-  border:1.5px solid rgba(255,255,255,.68);
-  box-shadow:var(--shadowHero),inset 0 1px 0 rgba(255,255,255,.78);
+  border:1.5px solid rgba(255,255,255,.72);
+  box-shadow:var(--shadowHero),inset 0 1px 0 rgba(255,255,255,.8);
 }
 body[data-theme="scifi"] .hero{
   background:
     radial-gradient(circle at 22% 28%,rgba(74,218,255,.26) 0%,transparent 46%),
     radial-gradient(circle at 84% 78%,rgba(128,108,255,.22) 0%,transparent 46%),
     linear-gradient(135deg,var(--hero) 0%,var(--hero2) 55%,var(--hero3) 100%);
-  border:1.5px solid rgba(102,226,255,.38);
-  box-shadow:var(--shadowHero),inset 0 1px 0 rgba(164,238,255,.32);
+  border:1.5px solid rgba(102,226,255,.4);
+  box-shadow:var(--shadowHero),inset 0 1px 0 rgba(164,238,255,.34);
 }
 body[data-theme="scifi"] .hero::after{
   content:"";
   position:absolute;
   inset:0;
   pointer-events:none;
-  background:linear-gradient(transparent 42%,rgba(104,230,255,.15) 50%,transparent 58%);
+  z-index:1;
+  background:linear-gradient(transparent 42%,rgba(104,230,255,.13) 50%,transparent 58%);
   background-size:100% 210%;
-  animation:scan 5.5s linear infinite;
+  animation:scan 6s linear infinite;
 }
 body[data-theme="adventure"] .hero{
-  border:2px solid rgba(145,114,54,.44);
+  border:2px solid rgba(145,114,54,.46);
   box-shadow:var(--shadowHero),inset 0 1px 0 rgba(255,250,232,.85);
 }
 body[data-theme="adventure"] .hero::before{
@@ -519,17 +613,14 @@ body[data-theme="adventure"] .hero::before{
   position:absolute;
   inset:8px;
   border-radius:19px;
-  border:1.5px dashed rgba(132,100,44,.38);
+  border:1.5px dashed rgba(132,100,44,.36);
   pointer-events:none;
   z-index:1;
 }
 body[data-theme="comic"] .hero{
   border:2.5px solid var(--line);
   box-shadow:var(--shadowHero);
-  background:
-    radial-gradient(rgba(255,255,255,.34) 1.5px,transparent 1.5px),
-    linear-gradient(130deg,var(--hero) 0%,var(--hero2) 58%,var(--hero3) 100%);
-  background-size:14px 14px,100% 100%;
+  background:linear-gradient(130deg,var(--hero) 0%,var(--hero2) 58%,var(--hero3) 100%);
 }
 
 .scene{
@@ -537,19 +628,15 @@ body[data-theme="comic"] .hero{
   inset:0;
   pointer-events:none;
   overflow:hidden;
-  opacity:.36;
   z-index:0;
 }
-.scene i{
-  position:absolute;
-  left:var(--left);
-  top:var(--top);
-  font-style:normal;
-  font-size:var(--size);
-  animation:drift var(--speed) ease-in-out infinite alternate;
-  animation-delay:var(--delay);
-  filter:drop-shadow(0 2px 4px rgba(0,0,0,.08));
+.hero-diorama{
+  width:100%;
+  height:100%;
+  display:block;
 }
+.diorama-float{animation:dioramaDrift 9s ease-in-out infinite alternate}
+.diorama-twinkle{animation:twinkle 3.2s ease-in-out infinite}
 
 .hero-row{
   position:relative;
@@ -559,20 +646,60 @@ body[data-theme="comic"] .hero{
   align-items:center;
 }
 .mascot{
-  width:122px;
-  height:122px;
+  position:relative;
+  width:124px;
+  height:124px;
   flex-shrink:0;
   border-radius:26px;
-  padding:6px;
+  padding:5px;
   background:var(--stageBg);
   border:1.5px solid var(--stageBorder);
-  box-shadow:0 12px 24px -10px rgba(20,45,35,.22),inset 0 2px 6px rgba(255,255,255,.65);
+  box-shadow:0 12px 24px -10px rgba(20,45,35,.22),inset 0 2px 6px rgba(255,255,255,.68);
   display:grid;
   place-items:center;
+  cursor:pointer;
+  user-select:none;
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .2s cubic-bezier(.22,.85,.32,1),box-shadow .25s ease,border-color .25s ease;
+}
+.mascot.is-crown{
+  border-color:var(--gold);
+  box-shadow:0 0 0 3px rgba(245,180,67,.24),0 14px 28px -8px rgba(204,136,24,.45),inset 0 2px 8px rgba(255,255,255,.8);
+}
+.mascot-tip{
+  position:absolute;
+  bottom:-7px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:9.5px;
+  font-weight:800;
+  letter-spacing:.2px;
+  white-space:nowrap;
+  padding:2px 8px;
+  border-radius:999px;
+  background:var(--cardSolid);
+  color:var(--accent);
+  border:1px solid var(--line);
+  box-shadow:0 3px 8px rgba(0,0,0,.1);
+  pointer-events:none;
+}
+.mascot.is-crown .mascot-tip{
+  background:linear-gradient(135deg,var(--gold2),var(--gold));
+  color:var(--goldInk);
+  border-color:rgba(166,112,20,.35);
+}
+body[data-theme="comic"] .mascot-tip{border:1.5px solid var(--line)}
+.mascot.mascot-jump{animation:mascotJump .62s cubic-bezier(.22,.92,.36,1)}
+@media(hover:hover){
+  .mascot:hover{transform:translateY(-2px) scale(1.02)}
 }
 body[data-theme="scifi"] .mascot{
   border-radius:50%;
-  box-shadow:0 0 28px rgba(84,224,255,.26),inset 0 0 18px rgba(90,226,255,.2);
+  box-shadow:0 0 28px rgba(84,224,255,.28),inset 0 0 18px rgba(90,226,255,.22);
+}
+body[data-theme="scifi"] .mascot.is-crown{
+  border-color:var(--gold);
+  box-shadow:0 0 32px rgba(255,214,110,.45),inset 0 0 18px rgba(255,226,130,.28);
 }
 body[data-theme="adventure"] .mascot{
   border-radius:24px;
@@ -612,9 +739,7 @@ body[data-theme="comic"] .mascot{
   border-bottom-left-radius:3px;
   clip-path:polygon(0 0,0 100%,100% 100%);
 }
-body[data-theme="scifi"] .speech::before{
-  background:#152a4e;
-}
+body[data-theme="scifi"] .speech::before{background:#152a4e}
 body[data-theme="comic"] .speech{
   border:2px solid var(--line);
   box-shadow:3px 4px 0 var(--line);
@@ -704,7 +829,10 @@ body[data-theme="comic"] .stat-main{
 body[data-theme="scifi"] .stat-main strong{color:var(--gold)}
 body[data-theme="comic"] .stat-main strong{color:var(--goldInk)}
 .stat span{
-  display:block;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
   font-size:11px;
   font-weight:650;
   color:var(--muted);
@@ -726,7 +854,7 @@ body[data-theme="scifi"] .stat-main span{color:#ffe6a3}
   border-radius:14px;
   font-size:12.5px;
   font-weight:700;
-  padding:11px 10px;
+  padding:11px 8px;
   box-shadow:var(--highlight),0 6px 16px -10px rgba(0,0,0,.12);
   backdrop-filter:blur(10px);
 }
@@ -765,6 +893,7 @@ body[data-theme="comic"] .bar button{
   border:1px solid var(--line);
   padding:4px 10px;
   border-radius:999px;
+  white-space:nowrap;
 }
 input[type=date]{
   max-width:158px;
@@ -776,6 +905,168 @@ input[type=date]{
 }
 body[data-theme="scifi"] input,
 body[data-theme="scifi"] select{color-scheme:dark}
+
+/* 7-Day Growth Stamp Strip */
+.week-card{
+  padding:12px 14px 13px;
+  margin-bottom:11px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:18px;
+  box-shadow:var(--highlight),var(--shadow);
+  backdrop-filter:blur(12px);
+}
+body[data-theme="comic"] .week-card{
+  border:2px solid var(--line);
+  box-shadow:var(--shadow);
+}
+.week-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  margin-bottom:10px;
+}
+.week-title{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:12.5px;
+  font-weight:800;
+  color:var(--ink);
+}
+.week-streak{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:3px 10px;
+  border-radius:999px;
+  font-size:11px;
+  font-weight:750;
+  color:var(--accent);
+  background:var(--soft);
+  border:1px solid var(--line);
+  white-space:nowrap;
+}
+.week-streak.hot{
+  background:linear-gradient(135deg,rgba(255,236,178,.9),rgba(255,204,112,.72));
+  color:var(--goldInk);
+  border-color:rgba(218,148,26,.4);
+}
+body[data-theme="scifi"] .week-streak.hot{
+  background:linear-gradient(135deg,rgba(255,214,110,.26),rgba(255,152,72,.22));
+  color:#ffe9a8;
+  border-color:rgba(255,214,110,.45);
+}
+body[data-theme="comic"] .week-streak{border:1.5px solid var(--line)}
+.week-grid{
+  display:grid;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  gap:7px;
+}
+.stamp-day{
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:5px;
+  padding:7px 2px 6px;
+  border-radius:14px;
+  background:var(--soft2);
+  border:1.5px solid transparent;
+  color:var(--muted);
+  font-size:11px;
+  font-weight:700;
+  transition:transform .18s ease,border-color .2s ease,background-color .2s ease,box-shadow .2s ease;
+}
+.stamp-day.active{
+  background:var(--cardSolid);
+  border-color:var(--accent);
+  color:var(--ink);
+  box-shadow:0 6px 14px -8px rgba(24,104,82,.35);
+}
+body[data-theme="scifi"] .stamp-day.active{
+  background:rgba(26,56,96,.92);
+  box-shadow:0 0 14px rgba(90,226,255,.22);
+}
+body[data-theme="comic"] .stamp-day{
+  border:1.5px solid rgba(52,35,71,.24);
+}
+body[data-theme="comic"] .stamp-day.active{
+  border:2px solid var(--line);
+  background:var(--gold2);
+  color:var(--goldInk);
+  box-shadow:2px 2px 0 var(--line);
+}
+.stamp-wd{
+  font-size:10.5px;
+  line-height:1.1;
+  font-weight:750;
+  white-space:nowrap;
+}
+.stamp-seal{
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  position:relative;
+  border:1.5px dashed var(--lineStrong);
+  background:rgba(255,255,255,.38);
+  transition:transform .25s cubic-bezier(.2,.9,.3,1.25);
+}
+body[data-theme="scifi"] .stamp-seal{background:rgba(8,22,46,.55)}
+.stamp-day.stamped .stamp-seal{
+  border-style:solid;
+  border-width:2px;
+  border-color:var(--accent);
+  background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.88),var(--done));
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.55),0 4px 10px -4px rgba(24,104,82,.35);
+  transform:rotate(-7deg);
+}
+body[data-theme="scifi"] .stamp-day.stamped .stamp-seal{
+  background:radial-gradient(circle at 35% 30%,rgba(90,226,255,.32),rgba(18,54,88,.88));
+  box-shadow:inset 0 0 0 1.5px rgba(90,226,255,.35),0 0 12px rgba(90,226,255,.28);
+}
+.stamp-day.full .stamp-seal{
+  border-style:solid;
+  border-width:2px;
+  border-color:#d88e1d;
+  background:radial-gradient(circle at 35% 28%,#fff9d8 0%,#ffd86b 58%,#f2a830 100%);
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.75),0 4px 14px -3px rgba(212,138,20,.58);
+  transform:rotate(-8deg) scale(1.04);
+}
+body[data-theme="comic"] .stamp-day.full .stamp-seal{
+  border-color:var(--line);
+  box-shadow:2px 2px 0 var(--line);
+}
+.stamp-date{
+  font-size:10px;
+  font-variant-numeric:tabular-nums;
+  opacity:.85;
+  line-height:1.1;
+}
+.stamp-count-dot{
+  position:absolute;
+  right:-3px;
+  bottom:-2px;
+  min-width:15px;
+  height:15px;
+  padding:0 3px;
+  border-radius:999px;
+  font-size:9px;
+  font-weight:850;
+  font-variant-numeric:tabular-nums;
+  display:grid;
+  place-items:center;
+  background:var(--accent);
+  color:var(--primaryInk);
+  border:1.5px solid var(--cardSolid);
+}
+.stamp-day.full .stamp-count-dot{
+  background:#b85f0b;
+  color:#fffdf5;
+}
 
 /* Progress Card */
 .progress{
@@ -807,6 +1098,7 @@ body[data-theme="comic"] .progress{
 .progress-pct{
   display:inline-flex;
   align-items:center;
+  gap:4px;
   padding:2px 9px;
   border-radius:999px;
   font-size:11px;
@@ -887,6 +1179,7 @@ body[data-theme="comic"] .track{
   position:relative;
   display:flex;
   align-items:center;
+  justify-content:flex-start;
   gap:10px;
   min-height:84px;
   padding:13px 12px;
@@ -905,9 +1198,7 @@ body[data-theme="comic"] .task{
   border:2px solid var(--line);
   box-shadow:var(--shadow);
 }
-body[data-theme="comic"] .task.done{
-  background:var(--done);
-}
+body[data-theme="comic"] .task.done{background:var(--done)}
 @media(hover:hover){
   .task:hover{
     transform:translateY(-2px);
@@ -921,37 +1212,42 @@ body[data-theme="comic"] .task.done{
 }
 
 .task-icon{
-  width:42px;
-  height:42px;
-  border-radius:13px;
+  width:44px;
+  height:44px;
+  border-radius:14px;
   display:grid;
   place-items:center;
-  background:var(--soft2);
+  background:linear-gradient(145deg,rgba(255,255,255,.78),var(--soft2));
   border:1px solid var(--line);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 3px 8px -4px rgba(0,0,0,.14);
-  font-size:23px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 4px 10px -5px rgba(0,0,0,.16);
   flex-shrink:0;
 }
+body[data-theme="scifi"] .task-icon{
+  background:linear-gradient(145deg,rgba(44,86,138,.65),rgba(16,35,66,.85));
+}
 .task.done .task-icon{
-  background:rgba(255,255,255,.72);
+  background:rgba(255,255,255,.82);
   border-color:var(--doneLine);
 }
 body[data-theme="scifi"] .task.done .task-icon{
-  background:rgba(90,226,255,.16);
+  background:rgba(90,226,255,.18);
 }
 body[data-theme="comic"] .task-icon{
   border:1.5px solid var(--line);
   background:var(--soft2);
 }
-.task-icon span{
-  display:block;
-  line-height:1;
+.task-icon > span{
+  width:28px;
+  height:28px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
   animation:float 4s ease-in-out infinite;
   animation-delay:var(--delay);
 }
-body[data-theme="scifi"] .task-icon span{animation:pulse 3s ease-in-out infinite}
-body[data-theme="adventure"] .task-icon span{animation:sway 4s ease-in-out infinite}
-body[data-theme="comic"] .task-icon span{animation:comicPop 3.5s ease-in-out infinite}
+body[data-theme="scifi"] .task-icon > span{animation:pulse 3s ease-in-out infinite}
+body[data-theme="adventure"] .task-icon > span{animation:sway 4s ease-in-out infinite}
+body[data-theme="comic"] .task-icon > span{animation:comicPop 3.5s ease-in-out infinite}
 
 .task-main{flex:1;min-width:0}
 .task-name{
@@ -977,6 +1273,7 @@ body[data-theme="comic"] .task-icon span{animation:comicPop 3.5s ease-in-out inf
   display:inline-flex;
   align-items:center;
   justify-content:center;
+  gap:3px;
   font-size:12px;
   font-weight:800;
   font-variant-numeric:tabular-nums;
@@ -1005,7 +1302,7 @@ body[data-theme="comic"] .task.done .points{
   border:1.5px solid var(--line);
 }
 
-/* Rewards Wish Showcase */
+/* Physical Perforated Foil Wish Vouchers */
 .rewards{
   display:grid;
   grid-template-columns:repeat(3,1fr);
@@ -1013,10 +1310,9 @@ body[data-theme="comic"] .task.done .points{
 }
 .reward{
   position:relative;
+  overflow:hidden;
   display:flex;
   flex-direction:column;
-  align-items:center;
-  padding:15px 11px 12px;
   border-radius:var(--radius);
   text-align:center;
   background:var(--card);
@@ -1026,55 +1322,139 @@ body[data-theme="comic"] .task.done .points{
   transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
 }
 .reward.ready{
-  background:linear-gradient(160deg,var(--cardSolid) 0%,rgba(255,244,210,.92) 100%);
+  background:linear-gradient(160deg,var(--cardSolid) 0%,rgba(255,243,205,.96) 100%);
   border-color:var(--gold);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 14px 28px -12px rgba(204,136,24,.38),0 0 0 1px rgba(247,185,82,.25);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 14px 28px -12px rgba(204,136,24,.42),0 0 0 1px rgba(247,185,82,.28);
 }
 body[data-theme="scifi"] .reward.ready{
-  background:linear-gradient(160deg,rgba(25,55,96,.92) 0%,rgba(36,68,108,.86) 100%);
+  background:linear-gradient(160deg,rgba(25,55,96,.94) 0%,rgba(36,68,108,.88) 100%);
   border-color:var(--gold);
-  box-shadow:inset 0 1px 0 rgba(255,230,155,.26),0 0 28px rgba(255,214,110,.22);
+  box-shadow:inset 0 1px 0 rgba(255,230,155,.28),0 0 28px rgba(255,214,110,.24);
 }
 body[data-theme="comic"] .reward{
   border:2px solid var(--line);
   box-shadow:var(--shadow);
 }
 body[data-theme="comic"] .reward.ready{
-  background:linear-gradient(160deg,#fffef6,#fff0b3);
+  background:linear-gradient(160deg,#fffef6,#ffefad);
   border:2px solid var(--line);
   box-shadow:4px 5px 0 var(--line);
 }
+.reward.ready::after{
+  content:"";
+  position:absolute;
+  inset:-40% -70%;
+  pointer-events:none;
+  background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.52) 48%,rgba(255,232,148,.42) 52%,transparent 62%);
+  transform:translateX(-110%);
+  animation:foilSweep 4.6s ease-in-out infinite;
+}
+body[data-theme="scifi"] .reward.ready::after{
+  background:linear-gradient(115deg,transparent 38%,rgba(255,236,162,.28) 50%,transparent 62%);
+}
+.voucher-ribbon{
+  position:absolute;
+  top:8px;
+  right:8px;
+  z-index:2;
+  padding:2px 7px;
+  border-radius:999px;
+  font-size:9.5px;
+  font-weight:850;
+  letter-spacing:.3px;
+  background:linear-gradient(135deg,var(--gold2),var(--gold));
+  color:var(--goldInk);
+  border:1px solid rgba(176,116,22,.32);
+  box-shadow:0 3px 8px -3px rgba(186,120,20,.45);
+}
+body[data-theme="comic"] .voucher-ribbon{border:1.5px solid var(--line)}
+
+.reward-top{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:15px 11px 10px;
+  flex:1;
+}
+.voucher-tear{
+  position:relative;
+  height:14px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:0;
+}
+.voucher-tear::before,
+.voucher-tear::after{
+  content:"";
+  position:absolute;
+  top:50%;
+  width:15px;
+  height:15px;
+  border-radius:50%;
+  background:var(--notchBg);
+  border:1.5px solid var(--line);
+  transform:translateY(-50%);
+  z-index:2;
+}
+.voucher-tear::before{left:-9px}
+.voucher-tear::after{right:-9px}
+.reward.ready .voucher-tear::before,
+.reward.ready .voucher-tear::after{
+  border-color:var(--gold);
+}
+body[data-theme="comic"] .voucher-tear::before,
+body[data-theme="comic"] .voucher-tear::after{
+  border:2px solid var(--line);
+}
+.voucher-line{
+  width:calc(100% - 22px);
+  border-top:1.5px dashed var(--lineStrong);
+  opacity:.7;
+}
+.reward.ready .voucher-line{border-color:var(--gold);opacity:.9}
+body[data-theme="comic"] .voucher-line{border-color:var(--line);opacity:.6}
+
+.reward-stub{
+  padding:4px 10px 11px;
+  background:rgba(255,255,255,.22);
+}
+body[data-theme="scifi"] .reward-stub{background:rgba(8,22,46,.22)}
+.reward.ready .reward-stub{background:rgba(255,224,132,.18)}
 
 .reward-stage{
   width:62px;
   height:62px;
   border-radius:20px;
-  background:var(--soft2);
+  background:linear-gradient(145deg,rgba(255,255,255,.8),var(--soft2));
   border:1px solid var(--line);
   display:grid;
   place-items:center;
-  margin-bottom:10px;
-  box-shadow:inset 0 2px 5px rgba(255,255,255,.72);
+  margin-bottom:9px;
+  box-shadow:inset 0 2px 5px rgba(255,255,255,.75);
   position:relative;
 }
+body[data-theme="scifi"] .reward-stage{
+  background:linear-gradient(145deg,rgba(44,86,138,.6),rgba(16,35,66,.85));
+}
 .reward.ready .reward-stage{
-  background:radial-gradient(circle at 50% 42%,rgba(255,248,220,.96),rgba(255,217,125,.55));
-  border-color:rgba(235,168,48,.58);
+  background:radial-gradient(circle at 50% 42%,rgba(255,248,220,.96),rgba(255,217,125,.58));
+  border-color:rgba(235,168,48,.62);
   box-shadow:0 6px 18px -6px rgba(218,148,26,.45),inset 0 1px 0 rgba(255,255,255,.95);
 }
 body[data-theme="scifi"] .reward.ready .reward-stage{
-  background:radial-gradient(circle at 50% 42%,rgba(255,222,126,.32),rgba(90,226,255,.15));
-  border-color:rgba(255,214,110,.55);
+  background:radial-gradient(circle at 50% 42%,rgba(255,222,126,.34),rgba(90,226,255,.16));
+  border-color:rgba(255,214,110,.58);
 }
-body[data-theme="comic"] .reward-stage{
-  border:1.5px solid var(--line);
-}
+body[data-theme="comic"] .reward-stage{border:1.5px solid var(--line)}
 .reward-icon{
-  display:block;
-  font-size:34px;
-  line-height:1;
-  opacity:.86;
-  filter:saturate(.78);
+  width:38px;
+  height:38px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  opacity:.9;
+  filter:saturate(.82);
   transition:transform .25s ease,filter .25s ease,opacity .25s ease;
 }
 .reward.ready .reward-icon{
@@ -1097,12 +1477,9 @@ body[data-theme="comic"] .reward.ready .reward-icon{animation:comicPop 2.6s ease
   font-weight:650;
   font-variant-numeric:tabular-nums;
   color:var(--muted);
-  margin:4px 0 8px;
+  margin:3px 0 8px;
 }
-.reward-meter-wrap{
-  width:100%;
-  margin:0 0 10px;
-}
+.reward-meter-wrap{width:100%;margin:auto 0 0}
 .reward-meter-meta{
   display:flex;
   justify-content:space-between;
@@ -1130,7 +1507,6 @@ body[data-theme="comic"] .reward-meter{border:1px solid var(--line)}
   background:linear-gradient(90deg,var(--gold),var(--gold2));
 }
 .reward button{
-  margin-top:auto;
   font-size:11.5px;
   font-weight:750;
   padding:8px 6px;
@@ -1142,9 +1518,11 @@ body[data-theme="comic"] .reward-meter{border:1px solid var(--line)}
 .reward.ready button{
   background:linear-gradient(135deg,var(--gold2),var(--gold));
   color:var(--goldInk);
-  border-color:rgba(176,116,22,.28);
+  border-color:rgba(176,116,22,.3);
   box-shadow:0 6px 14px -6px rgba(204,136,24,.55);
 }
+.reward.ready button .ico svg path[fill="var(--gold)"]{fill:#fff8dc;stroke:var(--goldInk)}
+.reward.ready button .ico svg circle[fill="var(--gold2)"]{fill:#fff8dc}
 body[data-theme="comic"] .reward.ready button{
   background:var(--gold);
   border:2px solid var(--line);
@@ -1173,16 +1551,19 @@ body[data-theme="comic"] .records{
 }
 .record:last-child{border:0}
 .record-badge{
-  width:34px;
-  height:34px;
-  border-radius:11px;
+  width:36px;
+  height:36px;
+  border-radius:12px;
   background:var(--soft2);
   border:1px solid var(--line);
   display:grid;
   place-items:center;
-  font-size:16px;
   flex-shrink:0;
 }
+.record-badge.type-earn{background:rgba(245,180,67,.16);border-color:rgba(235,169,56,.34)}
+.record-badge.type-redeem{background:rgba(31,122,98,.13);border-color:rgba(31,122,98,.28)}
+.record-badge.type-deduct{background:var(--dangerBg);border-color:var(--dangerLine)}
+.record-badge.type-undo{background:var(--warnBg);border-color:var(--warnLine)}
 .record-info{
   flex:1;
   min-width:0;
@@ -1215,6 +1596,10 @@ body[data-theme="scifi"] .minus{color:#ff9d8c}
   text-align:center;
   color:var(--muted);
   padding:26px 14px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
 }
 .footer{
   text-align:center;
@@ -1224,7 +1609,7 @@ body[data-theme="scifi"] .minus{color:#ff9d8c}
   margin:28px 0 6px;
 }
 
-/* Modal Dialog */
+/* Modal Dialog & Custom Themed Prompt Dialog */
 dialog{
   width:min(94vw,700px);
   max-height:88dvh;
@@ -1236,15 +1621,19 @@ dialog{
   box-shadow:0 28px 80px rgba(7,16,28,.38);
   overflow:hidden;
 }
+dialog.prompt-dialog{
+  width:min(92vw,420px);
+  border-radius:24px;
+}
 body[data-theme="comic"] dialog{
   border:2.5px solid var(--line);
   box-shadow:6px 8px 0 var(--line);
 }
 dialog::backdrop{
-  background:rgba(12,24,38,.56);
-  backdrop-filter:blur(6px);
+  background:rgba(12,24,38,.58);
+  backdrop-filter:blur(7px);
 }
-dialog[open]{animation:modalIn .22s cubic-bezier(.2,.85,.3,1)}
+dialog[open]{animation:modalIn .24s cubic-bezier(.2,.9,.3,1.1)}
 .modal-head{
   display:flex;
   justify-content:space-between;
@@ -1254,7 +1643,7 @@ dialog[open]{animation:modalIn .22s cubic-bezier(.2,.85,.3,1)}
   border-bottom:1px solid var(--line);
 }
 .modal-head h2{font-size:17px}
-#closeModal{
+#closeModal,.prompt-close{
   width:34px;
   height:34px;
   padding:0;
@@ -1268,6 +1657,150 @@ dialog[open]{animation:modalIn .22s cubic-bezier(.2,.85,.3,1)}
   overflow:auto;
   max-height:calc(88dvh - 66px);
 }
+.prompt-body{
+  padding:20px 20px 20px;
+}
+.prompt-hero{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:12px;
+}
+.prompt-icon-ring{
+  width:46px;
+  height:46px;
+  border-radius:15px;
+  background:var(--soft);
+  border:1.5px solid var(--line);
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+}
+.prompt-icon-ring.tone-gold{
+  background:linear-gradient(145deg,#fff8d6,#ffe084);
+  border-color:rgba(218,148,26,.45);
+}
+.prompt-icon-ring.tone-danger{
+  background:var(--dangerBg);
+  border-color:var(--dangerLine);
+}
+.prompt-title{
+  margin:0;
+  font-size:17px;
+  font-weight:850;
+  line-height:1.3;
+}
+.prompt-msg{
+  margin:0 0 12px;
+  font-size:13.5px;
+  line-height:1.7;
+  color:var(--ink);
+  white-space:pre-line;
+}
+.prompt-detail{
+  padding:10px 12px;
+  border-radius:13px;
+  background:var(--soft2);
+  border:1px solid var(--line);
+  font-size:12px;
+  line-height:1.65;
+  color:var(--muted);
+  margin-bottom:14px;
+}
+.prompt-voucher-preview{
+  position:relative;
+  overflow:hidden;
+  border-radius:18px;
+  border:1.5px solid var(--gold);
+  background:linear-gradient(155deg,var(--cardSolid) 0%,rgba(255,244,208,.9) 100%);
+  box-shadow:0 10px 24px -10px rgba(204,136,24,.36);
+  margin:4px 0 14px;
+}
+body[data-theme="scifi"] .prompt-voucher-preview{
+  background:linear-gradient(155deg,rgba(24,54,94,.95),rgba(34,66,108,.9));
+}
+body[data-theme="comic"] .prompt-voucher-preview{
+  border:2px solid var(--line);
+  box-shadow:3px 4px 0 var(--line);
+}
+.prompt-voucher-top{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  padding:14px 15px 12px;
+}
+.prompt-voucher-icon{
+  width:54px;
+  height:54px;
+  border-radius:16px;
+  background:radial-gradient(circle at 45% 38%,rgba(255,250,224,.96),rgba(255,216,120,.55));
+  border:1.5px solid rgba(235,168,48,.58);
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+}
+.prompt-voucher-info strong{
+  display:block;
+  font-size:16px;
+  font-weight:850;
+  margin-bottom:3px;
+}
+.prompt-voucher-info span{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  font-size:12px;
+  font-weight:750;
+  color:var(--accent);
+}
+.prompt-voucher-tear{
+  position:relative;
+  height:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.prompt-voucher-tear::before,
+.prompt-voucher-tear::after{
+  content:"";
+  position:absolute;
+  top:50%;
+  width:14px;
+  height:14px;
+  border-radius:50%;
+  background:var(--cardSolid);
+  border:1.5px solid var(--gold);
+  transform:translateY(-50%);
+}
+.prompt-voucher-tear::before{left:-8px}
+.prompt-voucher-tear::after{right:-8px}
+.prompt-voucher-tear i{
+  display:block;
+  width:calc(100% - 20px);
+  border-top:1.5px dashed var(--gold);
+}
+.prompt-voucher-stats{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  padding:8px 15px 13px;
+  background:rgba(255,224,132,.15);
+  font-size:12px;
+}
+.prompt-voucher-stats div{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+.prompt-voucher-stats small{font-size:10.5px;color:var(--muted)}
+.prompt-voucher-stats b{font-size:15px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.prompt-actions{
+  display:flex;
+  gap:10px;
+  margin-top:14px;
+}
+.prompt-actions button{flex:1;padding:11px 12px;font-size:13px}
+
 .tabs{
   display:grid;
   grid-template-columns:repeat(4,1fr);
@@ -1388,17 +1921,23 @@ body[data-theme="comic"] .tabs .active{
 
 .particle{
   position:fixed;
-  z-index:2000;
+  z-index:2500;
   pointer-events:none;
-  font-style:normal;
-  font-size:20px;
+  width:18px;
+  height:18px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
   animation:fly 1.05s cubic-bezier(.16,.84,.32,1) forwards;
 }
 .score-pop{
   position:fixed;
-  z-index:2001;
+  z-index:2501;
   pointer-events:none;
-  font-size:26px;
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  font-size:25px;
   font-weight:900;
   font-variant-numeric:tabular-nums;
   color:var(--accent);
@@ -1407,28 +1946,42 @@ body[data-theme="comic"] .tabs .active{
 }
 
 /* Mascot SVG Animations */
-.bob{transform-origin:80px 100px;animation:bob 3.2s ease-in-out infinite}
-.blink{transform-origin:80px 67px;animation:blink 5.8s infinite}
-.orbit{transform-origin:80px 78px;animation:spin 14s linear infinite}
+.bob{transform-origin:80px 106px;animation:bob 3.2s ease-in-out infinite}
+.blink{transform-origin:80px 73px;animation:blink 5.8s infinite}
+.orbit{transform-origin:80px 84px;animation:spin 14s linear infinite}
 .antenna{animation:pulse 1.7s ease-in-out infinite}
-.flag{transform-origin:118px 50px;animation:sway 2.6s ease-in-out infinite}
-.comic-star{transform-origin:80px 76px;animation:comicPop 3.2s ease-in-out infinite}
+.flag{transform-origin:118px 56px;animation:sway 2.6s ease-in-out infinite}
+.comic-star{transform-origin:80px 82px;animation:comicPop 3.2s ease-in-out infinite}
 .twinkle{animation:twinkle 2.4s ease-in-out infinite}
+.crown-glow{transform-origin:80px 26px;animation:crownShimmer 2.6s ease-in-out infinite}
 
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-@keyframes bob{0%,100%{transform:translateY(0) rotate(-1.6deg)}50%{transform:translateY(-5px) rotate(1.6deg)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-5px) rotate(1.5deg)}}
 @keyframes blink{0%,45%,49%,100%{transform:scaleY(1)}47%{transform:scaleY(.08)}}
 @keyframes pulse{0%,100%{opacity:.78;transform:scale(.96)}50%{opacity:1;transform:scale(1.06)}}
 @keyframes sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
 @keyframes comicPop{0%,70%,100%{transform:scale(1) rotate(0)}78%{transform:scale(1.1) rotate(-4deg)}88%{transform:scale(.97) rotate(3deg)}}
 @keyframes twinkle{0%,100%{opacity:.35;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
+@keyframes crownShimmer{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-2.5px) scale(1.04)}}
+@keyframes mascotJump{
+  0%{transform:scale(1,1) translateY(0)}
+  18%{transform:scale(1.1,.88) translateY(3px)}
+  46%{transform:scale(.93,1.1) translateY(-16px) rotate(-3deg)}
+  68%{transform:scale(1.05,.94) translateY(2px) rotate(2deg)}
+  84%{transform:scale(.98,1.02) translateY(-4px)}
+  100%{transform:scale(1,1) translateY(0)}
+}
+@keyframes foilSweep{
+  0%,62%{transform:translateX(-115%)}
+  88%,100%{transform:translateX(120%)}
+}
+@keyframes dioramaDrift{0%{transform:translateX(-4px)}100%{transform:translateX(6px)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes scan{0%{background-position:0 -160%}100%{background-position:0 160%}}
-@keyframes drift{to{transform:translate(10px,-18px) rotate(18deg);opacity:.2}}
-@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.7);opacity:0}}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.68);opacity:0}}
 @keyframes rise{0%{transform:translateY(0) scale(.85);opacity:1}30%{transform:translateY(-28px) scale(1.12);opacity:1}100%{transform:translateY(-86px) scale(1);opacity:0}}
-@keyframes speechPop{0%{transform:scale(.98)}45%{transform:scale(1.015)}100%{transform:scale(1)}}
-@keyframes modalIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes speechPop{0%{transform:scale(.98)}45%{transform:scale(1.018)}100%{transform:scale(1)}}
+@keyframes modalIn{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
 
 /* Responsive Adjustments */
 @media(max-width:560px){
@@ -1436,13 +1989,19 @@ body[data-theme="comic"] .tabs .active{
   h1{font-size:24px}
   .hero{padding:16px 14px;border-radius:22px}
   .hero-row{gap:12px}
-  .mascot{width:102px;height:102px;border-radius:22px}
+  .mascot{width:104px;height:104px;border-radius:22px}
   .speech{padding:12px 13px;font-size:13px}
   .stats{gap:8px;margin-top:14px}
   .stat{padding:10px 4px;border-radius:14px}
   .stat strong{font-size:23px}
   .stat-main strong{font-size:27px}
   .stat span{font-size:10px}
+  .week-card{padding:11px 10px 11px}
+  .week-grid{gap:4px}
+  .stamp-day{padding:6px 1px 5px;border-radius:12px;gap:4px}
+  .stamp-seal{width:33px;height:33px}
+  .stamp-wd{font-size:10px}
+  .stamp-date{font-size:9.5px}
   .task-grid{gap:9px}
   .task{
     display:grid;
@@ -1454,27 +2013,35 @@ body[data-theme="comic"] .tabs .active{
     padding:12px 11px;
     min-height:94px;
   }
-  .task-icon{grid-area:icon;width:36px;height:36px;font-size:20px;border-radius:11px}
+  .task-icon{grid-area:icon;width:38px;height:38px;border-radius:12px}
+  .task-icon > span{width:24px;height:24px}
   .points{grid-area:pts;justify-self:end;font-size:11.5px;padding:4px 8px}
   .task-main{grid-area:main}
   .task-name{font-size:13px;line-height:1.35}
   .task-sub{font-size:10.5px;margin-top:2px}
   .rewards{gap:9px}
-  .reward{padding:12px 7px 10px}
+  .reward-top{padding:12px 7px 8px}
+  .reward-stub{padding:3px 7px 9px}
   .reward-stage{width:52px;height:52px;border-radius:16px}
-  .reward-icon{font-size:28px}
+  .reward-icon{width:32px;height:32px}
   .reward-name{font-size:12px}
   .cost{font-size:10.5px}
   .reward button{font-size:10.5px;padding:7px 4px}
+  .voucher-ribbon{top:5px;right:5px;font-size:8.5px;padding:1.5px 5px}
 }
 @media(max-width:370px){
   .wrap{padding:14px 10px 22px}
-  .mascot{width:86px;height:86px}
+  .mascot{width:88px;height:88px}
   .hero{padding:13px 11px}
   .speech{padding:10px 11px;font-size:12px}
+  .week-card{padding:10px 8px}
+  .week-grid{gap:3px}
+  .stamp-seal{width:29px;height:29px}
+  .stamp-wd{font-size:9.5px}
+  .stamp-date{font-size:9px}
   .task-grid{grid-template-columns:1fr}
   .rewards{grid-template-columns:repeat(2,1fr)}
-  .bar button{font-size:11.5px;padding:10px 6px}
+  .bar button{font-size:11.5px;padding:10px 5px}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -1482,10 +2049,11 @@ body[data-theme="comic"] .tabs .active{
 </style>
 </head>
 <body data-theme="animal">
+<div class="grain-layer" aria-hidden="true"></div>
 <main class="wrap">
   <header class="top">
-    <span id="brand" class="brand">🌿 小小动物城 · 成长护照</span>
-    <button id="settingsBtn" class="small">⚙️ 家长设置</button>
+    <span id="brand" class="brand"></span>
+    <button id="settingsBtn" class="small"></button>
   </header>
 
   <div class="title-block">
@@ -1497,42 +2065,43 @@ body[data-theme="comic"] .tabs .active{
 
   <section class="sound-banner">
     <div class="sound-meta">
-      <span class="sound-dot" aria-hidden="true">🎵</span>
+      <span id="soundDot" class="sound-dot" aria-hidden="true"></span>
       <div>
         <strong id="soundSummary"></strong>
         <small id="soundHint">先调高媒体音量，点击右侧可测试声音。</small>
       </div>
     </div>
-    <button id="soundBtn" class="orange">🔊 开启／测试声音</button>
+    <button id="soundBtn" class="orange"></button>
   </section>
 
   <section class="hero">
     <div id="scene" class="scene" aria-hidden="true"></div>
     <div class="hero-row">
-      <div id="mascot" class="mascot"></div>
+      <div id="mascot" class="mascot" role="button" tabindex="0" aria-label="点一点和小伙伴互动"></div>
       <div id="speechBox" class="speech" role="status" aria-live="polite">
         <span id="speaker" class="speaker"></span>
         <span id="encouragement"></span>
       </div>
     </div>
     <div class="stats">
-      <div class="stat stat-main"><strong id="balance">0</strong><span>可用积分 ⭐</span></div>
+      <div class="stat stat-main"><strong id="balance">0</strong><span id="balanceLabel"></span></div>
       <div class="stat"><strong id="earned">0</strong><span>累计有效打卡积分</span></div>
       <div class="stat"><strong id="dayPoints">0</strong><span>所选日打卡积分</span></div>
     </div>
   </section>
 
   <div class="bar">
-    <button id="deductBtn">➖ 自主扣分</button>
-    <button id="todayBtn">📅 回到今天</button>
-    <button id="historyBtn">📒 积分记录</button>
+    <button id="deductBtn"></button>
+    <button id="todayBtn"></button>
+    <button id="historyBtn"></button>
   </div>
   <p class="rule-note">积分长期累计，不会每周清零。每项每天一次；课程有上课再打卡。切换主题不影响积分。</p>
 
   <div class="head">
-    <h2 id="taskTitle">📝 每日打卡</h2>
+    <h2 id="taskTitle"></h2>
     <input id="day" type="date" aria-label="选择打卡日期">
   </div>
+  <div id="weekStrip" class="week-card" aria-label="近 7 日成长印章"></div>
   <div class="progress">
     <div class="progress-label">
       <span id="dayLabel"></span>
@@ -1551,7 +2120,7 @@ body[data-theme="comic"] .tabs .active{
   </div>
   <div id="rewards" class="rewards"></div>
 
-  <div class="head"><h2>📒 最近成长足迹</h2></div>
+  <div class="head"><h2 id="recentTitle"></h2></div>
   <div id="recent" class="records"></div>
   <p class="footer">
     原创主题插画与动画 · 不使用电影人物或角色仿声<br>
@@ -1562,10 +2131,15 @@ body[data-theme="comic"] .tabs .active{
 <dialog id="modal">
   <div class="modal-head">
     <h2 id="modalTitle"></h2>
-    <button id="closeModal" class="small" aria-label="关闭">✕</button>
+    <button id="closeModal" class="small" aria-label="关闭"></button>
   </div>
   <div id="modalBody" class="modal-body"></div>
 </dialog>
+
+<dialog id="promptModal" class="prompt-dialog" aria-labelledby="promptTitle">
+  <div id="promptBody" class="prompt-body"></div>
+</dialog>
+
 <div id="toast" role="status"></div>
 <audio id="voicePlayer" preload="auto" playsinline></audio>
 
@@ -1574,48 +2148,76 @@ body[data-theme="comic"] .tabs .active{
 const $=id=>document.getElementById(id);
 const KEY='anjunyan-animal-city-v1';
 const GROUPS=['学习与练习','课程打卡','每日好习惯'];
-const GROUP_ICONS={'学习与练习':'📚','课程打卡':'🎯','每日好习惯':'🌱'};
+const GROUP_ICON_KEYS={'学习与练习':'ui:group-study','课程打卡':'ui:group-course','每日好习惯':'ui:group-habit'};
 
 const THEMES={
   animal:{
-    name:'动物城',icon:'🐰',brand:'🌿 小小动物城 · 成长护照',
+    name:'动物城',icon:'🐰',brand:'小小动物城 · 成长护照',
     sub:'慢慢来，每一份努力都值得被看见。',
     speaker:'活力兔 · 温柔加油员',
     welcome:'安隽言，欢迎来到小小动物城！今天也一起收集成长的小星星吧。',
-    taskTitle:'📝 每日打卡',rewardTitle:'🎁 心愿奖励站',
-    particles:['⭐','🌼','🍃','✨'],scene:['🌿','🌼','🍃','✦'],
-    rate:.92,pitch:1.03,voiceStyle:'温柔亲切',wave:'sine',
-    notes:[659.25,830.61,987.77],step:.11,themeColor:'#a9dfbf'
+    taskTitle:'每日打卡',rewardTitle:'心愿奖励站',
+    rate:.92,pitch:1.03,voiceStyle:'温柔亲切',themeColor:'#a9dfbf',
+    chime:{wave:'sine',overtone:'triangle',ratio:2,overGain:.22,cutoff:2300,notes:[523.25,659.25,783.99,1046.5],step:.095,decay:.44},
+    tapNotes:[659.25,880],
+    chats:[
+      '嘿嘿，摸摸兔耳朵！今天也要像小兔子一样轻快前行哦。',
+      '安隽言点我啦！每一颗认真收集的小星星都在为你发光呢。',
+      '深呼吸，伸个小懒腰，我们一起完成下一件小事吧！',
+      '悄悄告诉你，你专注认真的时候，小动物城的太阳都更暖啦！'
+    ],
+    crownChat:'哇！今天 12 项小目标全都满星达成啦！戴上金色荣耀小皇冠，为闪闪发光的安隽言欢呼！'
   },
   scifi:{
-    name:'科幻',icon:'🚀',brand:'🛰️ 星光空间站 · 成长任务',
+    name:'科幻',icon:'🚀',brand:'星光空间站 · 成长任务',
     sub:'把每一份努力，变成飞向星辰的能量。',
     speaker:'星光机器人 · 航行伙伴',
     welcome:'安隽言，星光空间站已就绪！完成一个小任务，为今天的飞船补充能量吧。',
-    taskTitle:'🛰️ 今日星际任务',rewardTitle:'🌌 星际补给站',
-    particles:['✦','⚡','💠','✨'],scene:['✦','✧','·','🪐'],
-    rate:.96,pitch:.88,voiceStyle:'清晰沉稳',wave:'triangle',
-    notes:[440,660,880,1320],step:.08,themeColor:'#10213e'
+    taskTitle:'今日星际任务',rewardTitle:'星际补给站',
+    rate:.96,pitch:.88,voiceStyle:'清晰沉稳',themeColor:'#10213e',
+    chime:{wave:'sine',overtone:'sine',ratio:2,overGain:.28,cutoff:3600,notes:[587.33,880,1174.66,1318.51],step:.085,decay:.58},
+    tapNotes:[880,1318.51],
+    chats:[
+      '哔哔！收到安隽言的星际问候，能源核心已进入开心状态。',
+      '轨道扫描正常！每一次认真打卡都在点亮新的星座坐标。',
+      '飞船推进器充能完毕，随时准备陪你开启下一个小任务！',
+      '星图记录显示：今天的安隽言正稳稳航行在闪耀航线上。'
+    ],
+    crownChat:'全舰通告！今日所有星际任务 100% 达成！星航指挥官金冠已点亮，致敬最棒的小船长安隽言！'
   },
   adventure:{
-    name:'冒险',icon:'🧭',brand:'🗺️ 森林探险队 · 成长地图',
+    name:'冒险',icon:'🧭',brand:'森林探险队 · 成长地图',
     sub:'勇敢尝试一小步，也是在发现新的风景。',
     speaker:'橡果探险狐 · 同行伙伴',
     welcome:'安隽言，背好小背包，我们出发吧！每完成一件小事，地图上就多一个脚印。',
-    taskTitle:'🧭 今日探索清单',rewardTitle:'🏕️ 探险宝藏营地',
-    particles:['🍃','🌟','🧭','🍂'],scene:['🍃','🍂','✦','🌿'],
-    rate:.98,pitch:1.04,voiceStyle:'热情鼓励',wave:'sine',
-    notes:[523.25,659.25,783.99,1046.5],step:.13,themeColor:'#d8dfb7'
+    taskTitle:'今日探索清单',rewardTitle:'探险宝藏营地',
+    rate:.98,pitch:1.04,voiceStyle:'热情鼓励',themeColor:'#d8dfb7',
+    chime:{wave:'triangle',overtone:'sine',ratio:2,overGain:.24,cutoff:2500,notes:[392,493.88,587.33,783.99],step:.105,decay:.52},
+    tapNotes:[587.33,783.99],
+    chats:[
+      '探险击掌！看看指南针，前方正藏着今天的成长宝藏呢。',
+      '小狐狸摇摇尾巴：不用走得太快，每一步认真都算数！',
+      '森林里的风都在为你加油，喝口水继续发现新风景吧。',
+      '营地的小灯笼已经点亮，等着记录安隽言的新脚印啦！'
+    ],
+    crownChat:'太厉害啦！今天的探险地图全部插满荣耀小旗！金色探险皇冠属于勇敢坚持的安隽言！'
   },
   comic:{
-    name:'漫画',icon:'💥',brand:'💬 成长漫画社 · 今日主角',
+    name:'漫画',icon:'💥',brand:'成长漫画社 · 今日主角',
     sub:'今天的主角是你，每一格进步都很精彩！',
     speaker:'泡泡漫画熊猫 · 应援伙伴',
     welcome:'安隽言，今天的成长漫画开场啦！画下一个小目标，让努力变成精彩的一格吧。',
-    taskTitle:'💥 今日主角任务',rewardTitle:'🎉 漫画心愿商店',
-    particles:['💥','⭐','🎉','✨'],scene:['★','✦','!','✧'],
-    rate:1.04,pitch:1.15,voiceStyle:'活泼轻快',wave:'triangle',
-    notes:[783.99,587.33,987.77,1174.66],step:.075,themeColor:'#ffc7de'
+    taskTitle:'今日主角任务',rewardTitle:'漫画心愿商店',
+    rate:1.04,pitch:1.15,voiceStyle:'活泼轻快',themeColor:'#ffc7de',
+    chime:{wave:'sine',overtone:'triangle',ratio:2,overGain:.26,cutoff:3200,notes:[659.25,783.99,987.77,1318.51],step:.075,decay:.4},
+    tapNotes:[783.99,1046.5],
+    chats:[
+      '咚咚！主角光环启动！泡泡熊猫正在前排为你疯狂打 Call！',
+      '咔嚓！定格这一格可爱画面，今天的安隽言超有精神！',
+      '翻开漫画新一页，看看下一个高光分镜要画什么呢？',
+      '勇气气泡 +100！慢慢来，最精彩的故事都由一步步画出来！'
+    ],
+    crownChat:'全页高光大结局！今天全部主角任务通关成功！戴上金色主角皇冠，全场为你响起掌声！'
   }
 };
 
@@ -1738,9 +2340,15 @@ function fresh(){
   ],logs:[]
  };
 }
-function today(){
- const d=new Date();
+
+function fmtDate(d){
  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+function today(){return fmtDate(new Date())}
+function shiftDay(dayStr,offset){
+ const d=new Date(dayStr+'T12:00:00');
+ d.setDate(d.getDate()+offset);
+ return fmtDate(d);
 }
 function uid(){
  return globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
@@ -1752,7 +2360,7 @@ function pointsOK(n){return Number.isInteger(n)&&n>=1&&n<=999999}
 function dayOK(v){
  if(typeof v!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(v))return false;
  const d=new Date(v+'T12:00:00');
- return !isNaN(d)&&`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`===v;
+ return !isNaN(d)&&fmtDate(d)===v;
 }
 function validate(s){
  if(!s||s.version!==1||!Array.isArray(s.tasks)||!Array.isArray(s.rewards)||!Array.isArray(s.logs))return false;
@@ -1801,6 +2409,695 @@ function normalize(s){
  return s;
 }
 
+/* =========================================================
+   1. 主题随动双层立体 SVG 矢量图标库 (零外链依赖)
+   ========================================================= */
+const SVG_ICONS={
+ /* 4 主题入口 */
+ 'theme:animal':`<circle cx="16" cy="18" r="11" fill="var(--icoFill)"/>
+  <ellipse cx="12" cy="10.5" rx="3.4" ry="7.6" transform="rotate(-11 12 10.5)" fill="var(--cardSolid)" stroke="var(--accent)" stroke-width="1.8"/>
+  <ellipse cx="20" cy="10.5" rx="3.4" ry="7.6" transform="rotate(11 20 10.5)" fill="var(--cardSolid)" stroke="var(--accent)" stroke-width="1.8"/>
+  <ellipse cx="12" cy="11" rx="1.4" ry="4.4" transform="rotate(-11 12 11)" fill="var(--icoWarm)" opacity=".85"/>
+  <ellipse cx="20" cy="11" rx="1.4" ry="4.4" transform="rotate(11 20 11)" fill="var(--icoWarm)" opacity=".85"/>
+  <circle cx="16" cy="20" r="8.2" fill="var(--accent)"/>
+  <path d="M11.5 16.5a5 5 0 0 1 7.5-1.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".55" fill="none"/>
+  <path d="M16 15.2l1.2 2.5 2.7.4-2 1.9.5 2.7-2.4-1.3-2.4 1.3.5-2.7-2-1.9 2.7-.4z" fill="var(--gold2)"/>`,
+
+ 'theme:scifi':`<circle cx="16" cy="16" r="11.5" fill="var(--icoFill)"/>
+  <path d="M9 22.5c1.5-4.5 5.2-10.2 12.8-14.2 1.6-.8 2.8.4 2 2-4 7.6-9.7 11.3-14.2 12.8z" fill="var(--accent)" stroke="var(--icoStroke)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M13 18.5c2-3.5 5-6.5 9-9" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>
+  <path d="M11.2 15.2L6.8 16.4l3 3.2zM16.8 20.8l-1.2 4.4-3.2-3z" fill="var(--gold)"/>
+  <circle cx="17.8" cy="14.2" r="2.6" fill="var(--gold2)" stroke="var(--icoStroke)" stroke-width="1.2"/>
+  <path d="M6.5 25.5c1-2.2 2.4-3.2 4.2-3.5-.3 1.8-1.3 3.2-3.5 4.2z" fill="var(--icoWarm)"/>
+  <circle cx="8.5" cy="8.5" r="1.3" fill="var(--gold2)"/>`,
+
+ 'theme:adventure':`<circle cx="16" cy="16" r="12" fill="var(--gold)" stroke="var(--icoStroke)" stroke-width="1.4"/>
+  <circle cx="16" cy="16" r="8.8" fill="var(--cardSolid)"/>
+  <path d="M16 8.5v1.6M16 21.9v1.6M8.5 16h1.6M21.9 16h1.6" stroke="var(--muted)" stroke-width="1.3" stroke-linecap="round"/>
+  <path d="M21 11l-3.2 6.8L11 21l3.2-6.8z" fill="var(--accent)"/>
+  <path d="M21 11l-3.2 6.8-3.6-3.6z" fill="var(--icoWarm)"/>
+  <circle cx="16" cy="16" r="1.8" fill="var(--gold2)" stroke="var(--icoStroke)" stroke-width="1"/>
+  <path d="M10.5 10.5a8 8 0 0 1 6-2.5" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".65" fill="none"/>`,
+
+ 'theme:comic':`<path d="M16 3l3.1 6.4 6.9-2.2-1.8 7 5.8 4.2-6.5 2.9 1 7.1-6.5-3.2-5.4 4.8-.6-7.2-6.7-2.4 5.5-4.6-2.3-6.9 7 1.8z" fill="var(--gold)" stroke="var(--icoStroke)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M16 7.5l2 4.3 4.6-1.3-1.2 4.6 3.7 2.8-4.3 1.9.6 4.6-4.4-2.1-3.6 3.1-.4-4.7-4.4-1.6 3.6-3-1.4-4.5 4.5 1.2z" fill="var(--accent)"/>
+  <path d="M15.5 11.5l1 2.4 2.4.7-2.2 1.2-.5 2.4-1.6-1.9-2.5.3 1.4-2.1-1.1-2.2 2.4.7z" fill="#fff" opacity=".92"/>`,
+
+ /* 12 默认打卡任务 */
+ 't-read':`<rect x="4" y="9" width="24" height="17" rx="3.5" fill="var(--accent)" opacity=".92"/>
+  <path d="M6 10.5c3.5-1.2 7.2-.8 10 1.4 2.8-2.2 6.5-2.6 10-1.4V24c-3.5-1.1-7.2-.6-10 1.5-2.8-2.1-6.5-2.6-10-1.5z" fill="var(--cardSolid)" stroke="var(--icoStroke)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M16 11.9V25.5" stroke="var(--accent)" stroke-width="1.4"/>
+  <path d="M9 14.8h4.5M9 18h4.2M18.5 14.8H23M18.5 18h4.2" stroke="var(--muted)" stroke-width="1.3" stroke-linecap="round" opacity=".7"/>
+  <path d="M16 3.2l1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4z" fill="var(--gold)" stroke="var(--icoStroke)" stroke-width=".9" stroke-linejoin="round"/>`,
+
+ 't-dance':`<circle cx="16" cy="16" r="11.5" fill="var(--icoFill)"/>
+  <path d="M12.5 22V10.2l11-2.4V19.6" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M12.5 13.8l11-2.4" stroke="var(--accent2)" stroke-width="2.2"/>
+  <ellipse cx="10.2" cy="22.4" rx="3.4" ry="2.6" transform="rotate(-14 10.2 22.4)" fill="var(--accent)" stroke="var(--icoStroke)" stroke-width="1.1"/>
+  <ellipse cx="21.2" cy="20" rx="3.4" ry="2.6" transform="rotate(-14 21.2 20)" fill="var(--gold)" stroke="var(--icoStroke)" stroke-width="1.1"/>
+  <path d="M5.5 13.5a5 5 0 0 1 2.2-4.2M26.5 11.5a4.8 4.8 0 0 1 1 4.2" fill="none" stroke="var(--gold)" stroke-width="1.6" stroke-linecap="round"/>`,
+
+ 't-abc':`<rect x="5" y="13.5" width="12.5" height="12.5" rx="3.2" fill="var(--accent)" stroke="var(--icoStroke)" stroke-width="1.2"/>
+  <path d="M7.4 16h6.5" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".45"/>
+  <path d="M9.4 23l1.9-5.8 1.9 5.8M10 21.3h2.6" fill="none" stroke="var(--primaryInk)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="14.5" y="6" width="12.5" height="12.5" rx="3.2" fill="var(--gold)" stroke="var(--icoStroke)" stroke-width="1.2"/>
+  <path d="M16.8 8.4h6.5" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".55"/>
+  <path d="M19 9.5v5.6h2.2a1.4 1.4 0 0 0 0-2.8H19h2a1.3 1.3 0 0 0 0-2.8z" fill="none" stroke="var(--goldInk)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`,
+
+ 't-english':`<circle cx="14.5" cy="17.5" r="9.8" fill="var(--accent)" stroke="var(--icoStroke)" stroke-width="1.2"/>
+  <ellipse cx="14.5" cy="17.5" rx="4.5" ry="9.6" fill="none" stroke="#fff" stroke-width="1.2" opacity=".75"/>
+  <path d="M5.2 17.5h18.6M7.2 13h14.6M7.2 22h14.6" fill="none" stroke="#fff" stroke-width="1.15" opacity=".7"/>
+  <path d="M22.5 4.8a5.4 4.8 0 0 1 5.4 4.8c0 2.5-2.3 4.6-5.2 4.8l-3 1.7.7-2.6a4.7 4.7 0 0 1-3.3-3.9 5.4 4.8 0 0 1 5.4-4.8z" fill="var(--gold2)" stroke="var(--icoStroke)" stroke-width="1.1" stroke-linejoin="round"/>
+  <circle cx="21" cy="9.6" r=".95" fill="var(--goldInk)"/><circle cx="24" cy="9.6" r=".95" fill="var(--goldInk)"/>`,
+
+ 't-class-dance':`<path d="M16 4L6 26h20z" fill="var(--gold2)" opacity=".28"/>
+  <circle cx="16" cy="9.2" r="3" fill="var(--gold)" stroke="var(--icoStroke)" stroke-width="1.1"/>
+  <path d="M9.5 14.5l4.8 1.2 2.4-1.4 5.3-3.1" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M15.6 15l-.8 5.2-4.3 5.2M15.4 19.6l4.6 1.5 1.8 4.6" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M25 6.5l.8 1.8 1.8.8-1.8.8-.8 1.8-.8-1.8-1.8-.8 1.8-.8z" fill="var(--gold)"/>`,
+
+ 't-bike':`<circle cx="9.2" cy="21.5" r="4.6" fill="var(--icoFill)" stroke="var(--accent)" stroke-width="2.1"/>
+  <circle cx="22.8" cy="21.5" r="4.6" fill="var(--icoFill)" stroke="var(--accent)" stroke-width="2.1"/>
+  <circle cx="9.2" cy="21.5" r="1.4" fill="var(--gold)"/>
+  <circle cx="22.8" cy="21.5" r="1.4" fill="var(--gold)"/>
+  <path d="M9.2 21.5l5.4-7.2h5.2l3 7.2M14.6 14.3l-1.4-2.8h-2.5M19.8 14.3l.7-3.4h2.8" fill="none" stroke="var(--icoStroke)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M11 11.4h4.2" stroke="var(--gold)" stroke-width="2.4" stroke-linecap="round"/>`,
+
+ 't-wash':`<path d="M5 17h22v2.4a6.6 6.6 0 0 1-6.6 6.6h-8.8A6.6 6.6 0 0 1 5 19.4z" fill="var(--cardSolid)" stroke="var(--accent)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M4 17h24" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M8.5 26l-1 2.2M23.5 26l1 2.2" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"/>
+  <path d="M23.5 17v-5.5a2.4 2.4 0 0 0-4.8 0" fill="none" stroke="var(--gold)" stroke-width="1.9" stroke-linecap="round"/>
+  <circle cx="10.5" cy="11.8" r="2.7" fill="var(--icoFill)" stroke="var(--accent2)" stroke-width="1.3"/>
+  <circle cx="15.2" cy="8.5" r="2" fill="var(--gold2)" opacity=".9"/>
+  <circle cx="14.8" cy="13.5" r="1.4" fill="var(--accent2)" opacity=".7"/>`,
+
+ 't-school':`<path d="M11.5 19.5L9 28l4.6-2 2.4 2.6v-8.8zM20.5 19.5L23 28l-4.6-2-2.4 2.6v-8.8z" fill="var(--accent)"/>
+  <circle cx="16" cy="12.8" r="8.2" fill="var(--gold)" stroke="var(--icoStroke)" stroke-width="1.3"/>
+  <circle cx="16" cy="12.8" r="6" fill="var(--gold2)" opacity=".7"/>
+  <path d="M16 8.3l1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4z" fill="#fff" stroke="var(--goldInk)" stroke-width=".7" stroke-linejoin="round"/>`,
+
+ 't-floor':`<path d="M21.5 5.2L13.5 16" stroke="var(--icoStroke)" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M11 15l5.4 3.8-3.8 7.8c-2.6-.8-4.7-2.4-6.2-4.6z" fill="var(--gold)" stroke="var(--icoStroke)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M11.4 14.7l5.4 3.8" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M9.6 20.8l-1.5 2.4M12.2 22.4l-1.3 2.5" stroke="var(--goldInk)" stroke-width="1.1" stroke-linecap="round" opacity=".6"/>
+  <path d="M23.5 18l1 2.2 2.2 1-2.2 1-1 2.2-1-2.2-2.2-1 2.2-1z" fill="var(--accent2)"/>`,
+
+ 't-dishes':`<circle cx="16" cy="16.8" r="9.6" fill="var(--cardSolid)" stroke="var(--accent)" stroke-width="1.9"/>
+  <circle cx="16" cy="16.8" r="6" fill="var(--icoFill)" stroke="var(--accent2)" stroke-width="1.1" stroke-dasharray="2.5 2"/>
+  <path d="M11.4 12.6a6.4 6.4 0 0 1 6.4-2" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M24 6.2l1.1 2.4 2.4 1.1-2.4 1.1-1.1 2.4-1.1-2.4-2.4-1.1 2.4-1.1z" fill="var(--gold)"/>
+  <circle cx="8" cy="9" r="1.4" fill="var(--gold2)"/>`,
+
+ 't-clothes':`<path d="M11 7.2l-5.5 3.6 2.6 4.4 2.7-1.4V25h10.4V13.8l2.7 1.4 2.6-4.4L21 7.2c-1.3 1.7-2.9 2.4-5 2.4s-3.7-.7-5-2.4z" fill="var(--accent)" stroke="var(--icoStroke)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M12.4 8.2c1.1 1.4 2.3 2.1 3.6 2.1s2.5-.7 3.6-2.1" fill="none" stroke="var(--gold2)" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M13 15.8h6M13.8 19.6h4.4" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".6"/>`,
+
+ 't-selfread':`<rect x="6" y="19.5" width="20" height="6" rx="2.2" fill="var(--accent)" stroke="var(--icoStroke)" stroke-width="1.2"/>
+  <rect x="7.5" y="13.2" width="18" height="6" rx="2.2" fill="var(--gold)" stroke="var(--icoStroke)" stroke-width="1.2"/>
+  <rect x="6.5" y="7" width="17.5" height="6" rx="2.2" fill="var(--accent2)" stroke="var(--icoStroke)" stroke-width="1.2"/>
+  <path d="M9.5 10h9M10.5 16.2h9M9 22.5h10" stroke="#fff" stroke-width="1.3" stroke-linecap="round" opacity=".65"/>
+  <path d="M21 7v8l1.7-1.3L24.4 15V7z" fill="var(--icoWarm)"/>`,
+
+ /* 6 默认心愿奖励 */
+ 'r-snack':`<path d="M25.5 15.2a3.2 3.2 0 0 1-3.3-3.1 3.3 3.3 0 0 1-3.6-4.5A10.8 10.8 0 1 0 26.8 16c0-.3 0-.5-.1-.8z" fill="#e5a654" stroke="var(--icoStroke)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M9.2 12.2a7.5 7.5 0 0 1 6.4-4.2" fill="none" stroke="#fff4d6" stroke-width="1.7" stroke-linecap="round" opacity=".75"/>
+  <circle cx="11.5" cy="14" r="1.6" fill="#6b3d1e"/>
+  <circle cx="17" cy="13.5" r="1.4" fill="#6b3d1e"/>
+  <circle cx="14.5" cy="19.8" r="1.8" fill="#6b3d1e"/>
+  <circle cx="20.8" cy="19.5" r="1.4" fill="#6b3d1e"/>
+  <circle cx="10.2" cy="20.2" r="1.2" fill="#6b3d1e"/>`,
+
+ 'r-zoo':`<path d="M12.5 27V17.5h7V27z" fill="#f5c054" stroke="var(--icoStroke)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M12.5 8.5V6M19.5 8.5V6" stroke="var(--icoStroke)" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="12.5" cy="5.5" r="1.6" fill="#c9742a"/>
+  <circle cx="19.5" cy="5.5" r="1.6" fill="#c9742a"/>
+  <ellipse cx="9.2" cy="11.8" rx="2.8" ry="1.6" transform="rotate(-24 9.2 11.8)" fill="#f5c054" stroke="var(--icoStroke)" stroke-width="1.1"/>
+  <ellipse cx="22.8" cy="11.8" rx="2.8" ry="1.6" transform="rotate(24 22.8 11.8)" fill="#f5c054" stroke="var(--icoStroke)" stroke-width="1.1"/>
+  <rect x="9.8" y="8.2" width="12.4" height="12.2" rx="5.8" fill="#f7c95c" stroke="var(--icoStroke)" stroke-width="1.2"/>
+  <ellipse cx="16" cy="17.2" rx="4.8" ry="3.2" fill="#fff3cf"/>
+  <circle cx="13.2" cy="13.2" r="1.15" fill="var(--icoStroke)"/><circle cx="18.8" cy="13.2" r="1.15" fill="var(--icoStroke)"/>
+  <circle cx="14.2" cy="23" r="1.5" fill="#c9742a" opacity=".8"/><circle cx="17.8" cy="24.5" r="1.2" fill="#c9742a" opacity=".8"/>`,
+
+ 'r-movie':`<rect x="5" y="12.5" width="22" height="14" rx="3" fill="var(--accent)" stroke="var(--icoStroke)" stroke-width="1.3"/>
+  <path d="M5 12.5l22-3.4-.8-3.8-22 3.4z" fill="var(--gold)" stroke="var(--icoStroke)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M9.5 7.9l2.4 3.6M15.5 7l2.4 3.6M21.5 6.1l2.4 3.6" stroke="var(--icoStroke)" stroke-width="1.6"/>
+  <path d="M16 15.6l1.3 2.5 2.8.4-2 2 .5 2.8-2.6-1.3-2.6 1.3.5-2.8-2-2 2.8-.4z" fill="var(--gold2)"/>`,
+
+ 'r-game':`<path d="M9.5 11.5h13a5.5 5.5 0 0 1 5.3 6.8l-1.1 4.4a3.2 3.2 0 0 1-5.4 1.5l-2.3-2.3h-6l-2.3 2.3a3.2 3.2 0 0 1-5.4-1.5l-1.1-4.4a5.5 5.5 0 0 1 5.3-6.8z" fill="var(--accent)" stroke="var(--icoStroke)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M10.5 14.5v4.4M8.3 16.7h4.4" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/>
+  <circle cx="21.5" cy="15.3" r="1.4" fill="var(--gold2)"/>
+  <circle cx="23.6" cy="17.7" r="1.4" fill="var(--icoWarm)"/>
+  <path d="M12 13.4h8" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".35"/>`,
+
+ 'r-marble':`<circle cx="16" cy="16" r="11" fill="var(--accent)" stroke="var(--icoStroke)" stroke-width="1.3"/>
+  <path d="M8.5 19.5c2.2-5.5 6.6-7.6 14.8-7.5-1.5 5.8-6.4 9.5-14.8 7.5z" fill="var(--gold2)" opacity=".88"/>
+  <path d="M11 23c2.8-2.2 6.8-3.8 12.2-4.2" fill="none" stroke="var(--icoWarm)" stroke-width="2.2" stroke-linecap="round" opacity=".85"/>
+  <ellipse cx="12.2" cy="10.8" rx="3.4" ry="1.9" transform="rotate(-32 12.2 10.8)" fill="#fff" opacity=".85"/>
+  <circle cx="16" cy="8.5" r=".9" fill="#fff" opacity=".8"/>`,
+
+ 'r-toy':`<circle cx="9.2" cy="9.2" r="3.4" fill="#d99252" stroke="var(--icoStroke)" stroke-width="1.2"/>
+  <circle cx="22.8" cy="9.2" r="3.4" fill="#d99252" stroke="var(--icoStroke)" stroke-width="1.2"/>
+  <circle cx="9.2" cy="9.2" r="1.5" fill="#f7cfa0"/>
+  <circle cx="22.8" cy="9.2" r="1.5" fill="#f7cfa0"/>
+  <ellipse cx="16" cy="23.5" rx="7.2" ry="5.2" fill="#d99252" stroke="var(--icoStroke)" stroke-width="1.2"/>
+  <circle cx="16" cy="14.5" r="7.4" fill="#e5a05e" stroke="var(--icoStroke)" stroke-width="1.2"/>
+  <ellipse cx="16" cy="16.4" rx="3.5" ry="2.6" fill="#fff1d6"/>
+  <ellipse cx="16" cy="15.4" rx="1.4" ry="1" fill="var(--icoStroke)"/>
+  <circle cx="13.2" cy="13.2" r="1.05" fill="var(--icoStroke)"/><circle cx="18.8" cy="13.2" r="1.05" fill="var(--icoStroke)"/>
+  <path d="M13 21.2l3 1.4 3-1.4v3l-3-1.3-3 1.3z" fill="var(--accent)"/>`,
+
+ /* 界面功能、标题、分组、流水图标 */
+ 'ui:brand-animal':`<circle cx="16" cy="16" r="12" fill="var(--icoFill)"/>
+  <path d="M9 22.5C9.5 13 15.5 8 24 7c-.8 9.2-5.8 14.8-15 15.5z" fill="var(--accent)"/>
+  <path d="M9.5 22c3.5-4.5 7.5-8.5 13-13" stroke="var(--gold2)" stroke-width="1.8" stroke-linecap="round"/>`,
+ 'ui:brand-scifi':`<circle cx="16" cy="16" r="6" fill="var(--accent)"/>
+  <ellipse cx="16" cy="16" rx="13" ry="5" transform="rotate(-24 16 16)" fill="none" stroke="var(--gold2)" stroke-width="2"/>
+  <circle cx="25" cy="11" r="2" fill="var(--gold)"/>`,
+ 'ui:brand-adventure':`<path d="M5 9l7-2.5 8 2.5 7-2.5v16.5l-7 2.5-8-2.5-7 2.5z" fill="var(--icoFill)" stroke="var(--accent)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M12 6.5V23M20 9v16.5" stroke="var(--accent)" stroke-width="1.4"/>
+  <circle cx="16" cy="15.5" r="2.2" fill="var(--gold)"/>`,
+ 'ui:brand-comic':`<path d="M5 7h22v15H14l-5.5 4.2V22H5z" fill="var(--gold)" stroke="var(--icoStroke)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M16 10.6v5M16 18.4v.2" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/>`,
+
+ 'ui:settings':`<circle cx="16" cy="16" r="5" fill="var(--icoFill)" stroke="var(--accent)" stroke-width="2.1"/>
+  <path d="M16 4.5v3M16 24.5v3M4.5 16h3M24.5 16h3M7.9 7.9l2.1 2.1M22 22l2.1 2.1M24.1 7.9L22 10M10 22l-2.1 2.1" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="16" cy="16" r="2" fill="var(--gold)"/>`,
+
+ 'ui:sound-on':`<path d="M7 13h5l6.5-5.2v16.4L12 19H7a1.8 1.8 0 0 1-1.8-1.8v-2.4A1.8 1.8 0 0 1 7 13z" fill="var(--accent)"/>
+  <path d="M22 12a5.5 5.5 0 0 1 0 8M25 9.2a9.4 9.4 0 0 1 0 13.6" fill="none" stroke="var(--gold)" stroke-width="2.2" stroke-linecap="round"/>`,
+ 'ui:sound-off':`<path d="M7 13h5l6.5-5.2v16.4L12 19H7a1.8 1.8 0 0 1-1.8-1.8v-2.4A1.8 1.8 0 0 1 7 13z" fill="var(--muted)" opacity=".7"/>
+  <path d="M22 12.5l5.5 7M27.5 12.5L22 19.5" stroke="var(--dangerInk)" stroke-width="2.3" stroke-linecap="round"/>`,
+
+ 'ui:deduct':`<circle cx="16" cy="16" r="11" fill="var(--dangerBg)" stroke="var(--dangerInk)" stroke-width="1.8"/>
+  <path d="M10.5 16h11" stroke="var(--dangerInk)" stroke-width="2.8" stroke-linecap="round"/>`,
+
+ 'ui:today':`<rect x="5" y="7" width="22" height="20" rx="4" fill="var(--icoFill)" stroke="var(--accent)" stroke-width="1.8"/>
+  <path d="M5 13h22M11 4.5v4.5M21 4.5v4.5" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+  <path d="M16 16l1.1 2.3 2.5.4-1.8 1.8.4 2.5-2.2-1.2-2.2 1.2.4-2.5-1.8-1.8 2.5-.4z" fill="var(--gold)"/>`,
+
+ 'ui:history':`<rect x="7" y="5" width="19" height="22" rx="3.5" fill="var(--icoFill)" stroke="var(--accent)" stroke-width="1.8"/>
+  <path d="M5 10h4M5 16h4M5 22h4" stroke="var(--gold)" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M12.5 11.5h9M12.5 16h9M12.5 20.5h6" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"/>`,
+
+ 'ui:star':`<path d="M16 4l3.5 7.2 8 1.1-5.8 5.6 1.4 7.9L16 22l-7.1 3.8 1.4-7.9-5.8-5.6 8-1.1z" fill="var(--gold)" stroke="#c77d16" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M16 6.8l2.2 4.7 5 .7-3.6 3.5.7 4.4-4.3-2.2z" fill="#fff" opacity=".36"/>`,
+
+ 'ui:crown':`<path d="M4.5 23L7 10.5l5.5 5.2L16 7.5l3.5 8.2L25 10.5 27.5 23z" fill="var(--gold)" stroke="#b36d10" stroke-width="1.4" stroke-linejoin="round"/>
+  <rect x="5" y="23" width="22" height="3.4" rx="1.5" fill="var(--gold2)" stroke="#b36d10" stroke-width="1.2"/>
+  <circle cx="16" cy="7" r="1.9" fill="#fff4b8"/><circle cx="6.8" cy="10" r="1.5" fill="#fff4b8"/><circle cx="25.2" cy="10" r="1.5" fill="#fff4b8"/>
+  <circle cx="16" cy="18.2" r="1.7" fill="var(--icoWarm)"/>`,
+
+ 'ui:sparkle':`<path d="M16 3l3.1 8.9L28 15l-8.9 3.1L16 27l-3.1-8.9L4 15l8.9-3.1z" fill="var(--gold)" stroke="#c77d16" stroke-width="1" stroke-linejoin="round"/>
+  <circle cx="24.5" cy="7.5" r="2" fill="var(--gold2)"/>`,
+
+ 'ui:flame':`<path d="M16.5 4.2c3.5 4.2 8 7.5 8 13.4a8.5 8.5 0 1 1-17 0c0-3.4 1.6-6.2 3.8-8.2.2 2.2 1.2 3.5 2.4 4 .2-3.4 1-6.5 2.8-9.2z" fill="#f59e0b" stroke="#b45309" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M16 14.5c2 2.2 3.8 4 3.8 6.5a3.8 3.8 0 1 1-7.6 0c0-2.5 1.8-4.3 3.8-6.5z" fill="#fef08a"/>`,
+
+ 'ui:check':`<path d="M7.5 16.5l5.6 5.6L24.5 10.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`,
+
+ 'ui:group-study':`<rect x="5" y="7" width="22" height="18" rx="3.5" fill="var(--icoFill)" stroke="var(--accent)" stroke-width="1.7"/>
+  <path d="M16 7v18M9 12.5h4M9 16.5h4M19 12.5h4M19 16.5h4" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round"/>`,
+ 'ui:group-course':`<circle cx="16" cy="16" r="10.5" fill="var(--icoFill)" stroke="var(--accent)" stroke-width="1.8"/>
+  <circle cx="16" cy="16" r="6" fill="none" stroke="var(--gold)" stroke-width="1.9"/>
+  <circle cx="16" cy="16" r="2.4" fill="var(--accent)"/>`,
+ 'ui:group-habit':`<path d="M16 26V14" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M16 16c-6 0-9.5-3.5-9.5-8.5 5 0 9.5 3.2 9.5 8.5z" fill="var(--accent2)"/>
+  <path d="M16 18c5.5 0 9.5-3 9.5-7.8-4.8 0-9.5 2.8-9.5 7.8z" fill="var(--gold)"/>`,
+
+ 'ui:task-animal':`<rect x="6" y="5" width="20" height="22" rx="4" fill="var(--icoFill)" stroke="var(--accent)" stroke-width="1.8"/>
+  <path d="M11 13l2.6 2.6L19.5 10M11 20.5h10" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`,
+ 'ui:task-scifi':`<rect x="5" y="6" width="22" height="20" rx="5" fill="var(--icoFill)" stroke="var(--accent)" stroke-width="1.8"/>
+  <path d="M10 16h3.5l2-4.5 2.5 8.5 2-4h2" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`,
+ 'ui:task-adventure':`<circle cx="16" cy="16" r="10.5" fill="var(--icoFill)" stroke="var(--accent)" stroke-width="1.8"/>
+  <path d="M20.8 11.2l-3 6.6-6.6 3 3-6.6z" fill="var(--gold)" stroke="var(--icoStroke)" stroke-width="1.1"/>`,
+ 'ui:task-comic':`<path d="M17.5 4L8 17.5h7L13.5 28 24 14.5h-7z" fill="var(--gold)" stroke="var(--icoStroke)" stroke-width="1.6" stroke-linejoin="round"/>`,
+
+ 'ui:reward-animal':`<rect x="6" y="13" width="20" height="13" rx="3" fill="var(--icoFill)" stroke="var(--accent)" stroke-width="1.8"/>
+  <rect x="4.5" y="9" width="23" height="5" rx="2" fill="var(--gold)" stroke="var(--icoStroke)" stroke-width="1.3"/>
+  <path d="M16 9v17M16 9c-2.2-3.5-6-3.8-6-1.2 0 1.8 3 1.2 6 1.2s6 .6 6-1.2c0-2.6-3.8-2.3-6 1.2z" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linejoin="round"/>`,
+ 'ui:reward-scifi':`<path d="M16 4l10 6v12l-10 6-10-6V10z" fill="var(--icoFill)" stroke="var(--accent)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M16 10l4 6-4 6-4-6z" fill="var(--gold)"/>`,
+ 'ui:reward-adventure':`<path d="M5 13h22v12a2.5 2.5 0 0 1-2.5 2.5h-17A2.5 2.5 0 0 1 5 25z" fill="var(--gold)" stroke="var(--icoStroke)" stroke-width="1.5"/>
+  <path d="M5 13c0-4 3.5-6.5 11-6.5S27 9 27 13z" fill="var(--accent)" stroke="var(--icoStroke)" stroke-width="1.5"/>
+  <rect x="13.8" y="11.2" width="4.4" height="5" rx="1.2" fill="var(--gold2)" stroke="var(--icoStroke)" stroke-width="1.2"/>`,
+ 'ui:reward-comic':`<path d="M5 11h22v14H5z" fill="var(--gold)" stroke="var(--icoStroke)" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M16 11v14M5 17.5h22" stroke="var(--accent)" stroke-width="2.4"/>
+  <path d="M11 11c-2.5-3.8 1.5-5.8 5-1.5 3.5-4.3 7.5-2.3 5 1.5" fill="none" stroke="var(--icoStroke)" stroke-width="1.8" stroke-linecap="round"/>`,
+
+ 'ui:log-earn':`<path d="M16 4.5l3.3 6.8 7.5 1.1-5.4 5.2 1.3 7.4L16 21.5 9.3 25l1.3-7.4-5.4-5.2 7.5-1.1z" fill="var(--gold)" stroke="#c77d16" stroke-width="1.2" stroke-linejoin="round"/>`,
+ 'ui:log-undo':`<path d="M11 10L6 15l5 5" fill="none" stroke="var(--warnInk)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M7 15h11a6 6 0 1 1 0 12h-4" fill="none" stroke="var(--warnInk)" stroke-width="2.4" stroke-linecap="round"/>`,
+ 'ui:log-deduct':`<circle cx="16" cy="16" r="10" fill="none" stroke="var(--dangerInk)" stroke-width="2.1"/>
+  <path d="M11 16h10" stroke="var(--dangerInk)" stroke-width="2.5" stroke-linecap="round"/>`,
+ 'ui:log-redeem':`<rect x="5" y="11" width="22" height="14" rx="3" fill="var(--accent)" opacity=".92"/>
+  <path d="M16 11v14M5 17h22" stroke="var(--gold2)" stroke-width="2.2"/>
+  <path d="M11 11c-2-3.5 1.5-5 5-1.4 3.5-3.6 7-2.1 5 1.4" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"/>`,
+
+ 'ui:export':`<path d="M16 20V6M10.5 11.5L16 6l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M6 19v5a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>`,
+ 'ui:import':`<path d="M16 6v14M10.5 14.5L16 20l5.5-5.5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M6 19v5a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>`,
+ 'ui:bell':`<path d="M16 5a7 7 0 0 1 7 7v5.5l2 2.5H7l2-2.5V12a7 7 0 0 1 7-7z" fill="currentColor" opacity=".88"/>
+  <path d="M13 23a3 3 0 0 0 6 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>`,
+ 'ui:mic':`<rect x="12" y="5" width="8" height="13" rx="4" fill="currentColor"/>
+  <path d="M8.5 15.5a7.5 7.5 0 0 0 15 0M16 23v4M12 27h8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>`,
+ 'ui:plus':`<path d="M16 7v18M7 16h18" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>`,
+ 'ui:close':`<path d="M9 9l14 14M23 9L9 23" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>`,
+ 'ui:warn':`<path d="M16 4.5L28 25.5H4z" fill="var(--warnBg)" stroke="var(--dangerInk)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M16 12v6.2M16 21.8v.4" stroke="var(--dangerInk)" stroke-width="2.5" stroke-linecap="round"/>`,
+ 'ui:ticket':`<path d="M4.5 9.5h23v4.2a2.3 2.3 0 0 0 0 4.6v4.2h-23v-4.2a2.3 2.3 0 0 0 0-4.6z" fill="var(--gold)" stroke="#b36d10" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M19.5 10.5v11" stroke="#b36d10" stroke-width="1.4" stroke-dasharray="2.5 2"/>
+  <path d="M11.8 12.2l1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3z" fill="#fff"/>`
+};
+
+const EMOJI_TO_ICON={
+ '📖':'t-read','🎵':'t-dance','🔤':'t-abc','🌍':'t-english','🕺':'t-class-dance','🚲':'t-bike',
+ '🛁':'t-wash','👍':'t-school','🧹':'t-floor','🍽️':'t-dishes','🍽':'t-dishes','👕':'t-clothes','📚':'t-selfread',
+ '🍪':'r-snack','🦒':'r-zoo','🎬':'r-movie','🎮':'r-game','🔮':'r-marble','🧸':'r-toy',
+ '🌟':'ui:star','⭐':'ui:star','🎁':'ui:reward-animal'
+};
+
+function renderIcon(idOrKey,fallbackIcon=''){
+ const key=SVG_ICONS[idOrKey]?idOrKey:(SVG_ICONS[fallbackIcon]?fallbackIcon:EMOJI_TO_ICON[fallbackIcon]||EMOJI_TO_ICON[idOrKey]);
+ if(key&&SVG_ICONS[key]){
+  return `<svg viewBox="0 0 32 32" aria-hidden="true">${SVG_ICONS[key]}</svg>`;
+ }
+ const txt=fallbackIcon||idOrKey||'';
+ return `<span class="custom-emoji-badge" aria-hidden="true">${esc(txt)}</span>`;
+}
+function ico(key,size='sm'){
+ return `<span class="ico ico-${size}" aria-hidden="true">${renderIcon(key)}</span>`;
+}
+
+/* =========================================================
+   2. 顶栏多层景深微缩插画剧场 (Hero Panorama Diorama)
+   ========================================================= */
+function dioramaSVG(theme){
+ if(theme==='animal'){
+  return `<svg class="hero-diorama" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+   <defs>
+    <radialGradient id="da-sun" cx="50%" cy="50%" r="50%">
+     <stop offset="0%" stop-color="#fffce0" stop-opacity=".95"/>
+     <stop offset="55%" stop-color="#ffe89e" stop-opacity=".45"/>
+     <stop offset="100%" stop-color="#ffe89e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="da-ray" x1="0" y1="0" x2="1" y2="1">
+     <stop offset="0%" stop-color="#ffffff" stop-opacity=".38"/>
+     <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="da-hill1" x1="0" y1="0" x2="0" y2="1">
+     <stop offset="0%" stop-color="#7ecaa0" stop-opacity=".48"/>
+     <stop offset="100%" stop-color="#5db185" stop-opacity=".22"/>
+    </linearGradient>
+    <linearGradient id="da-hill2" x1="0" y1="0" x2="0" y2="1">
+     <stop offset="0%" stop-color="#4ea87b" stop-opacity=".42"/>
+     <stop offset="100%" stop-color="#2e8762" stop-opacity=".22"/>
+    </linearGradient>
+   </defs>
+   <circle cx="675" cy="64" r="98" fill="url(#da-sun)"/>
+   <circle cx="675" cy="64" r="32" fill="#fffbe2" opacity=".78"/>
+   <polygon points="640,0 740,0 510,320 380,320" fill="url(#da-ray)"/>
+   <polygon points="550,0 620,0 320,320 220,320" fill="url(#da-ray)" opacity=".7"/>
+   <g class="diorama-float" fill="#ffffff" opacity=".52">
+    <path d="M120 72a22 22 0 0 1 42-6 18 18 0 0 1 28 14 14 14 0 0 1-10 24H122a16 16 0 0 1-2-32z"/>
+    <path d="M460 54a18 18 0 0 1 34-4 15 15 0 0 1 22 12 12 12 0 0 1-8 20h-46a14 14 0 0 1-2-28z" opacity=".75"/>
+   </g>
+   <path d="M0 226 Q180 165 370 212 T800 188 L800 320 L0 320 Z" fill="url(#da-hill1)"/>
+   <path d="M0 264 Q230 205 470 250 T800 232 L800 320 L0 320 Z" fill="url(#da-hill2)"/>
+   <g stroke="#2a7e5c" stroke-width="2" stroke-linecap="round" opacity=".32" fill="none">
+    <path d="M74 282q-4-12-10-18M76 282q4-13 9-16M726 270q-4-14-10-19M729 270q5-12 11-15"/>
+   </g>
+   <g class="diorama-twinkle" fill="#fff6c2">
+    <circle cx="290" cy="238" r="3.2" opacity=".75"/><circle cx="565" cy="242" r="2.8" opacity=".7"/>
+    <circle cx="610" cy="218" r="2.4" opacity=".65"/>
+   </g>
+  </svg>`;
+ }
+ if(theme==='scifi'){
+  return `<svg class="hero-diorama" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+   <defs>
+    <radialGradient id="ds-neb" cx="50%" cy="50%" r="50%">
+     <stop offset="0%" stop-color="#6eeaff" stop-opacity=".28"/>
+     <stop offset="60%" stop-color="#7c63ff" stop-opacity=".14"/>
+     <stop offset="100%" stop-color="#7c63ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ds-planet" x1="0" y1="0" x2="1" y2="1">
+     <stop offset="0%" stop-color="#9cf2ff" stop-opacity=".75"/>
+     <stop offset="100%" stop-color="#2c6eb8" stop-opacity=".55"/>
+    </linearGradient>
+    <linearGradient id="ds-grid" x1="0" y1="0" x2="0" y2="1">
+     <stop offset="0%" stop-color="#5ae2ff" stop-opacity="0"/>
+     <stop offset="100%" stop-color="#5ae2ff" stop-opacity=".22"/>
+    </linearGradient>
+   </defs>
+   <ellipse cx="620" cy="96" rx="180" ry="96" fill="url(#ds-neb)"/>
+   <ellipse cx="190" cy="230" rx="160" ry="80" fill="url(#ds-neb)" opacity=".6"/>
+   <g stroke="#8beeff" stroke-width="1" opacity=".28" fill="none">
+    <path d="M120 62L186 88L244 54L306 92"/>
+    <path d="M448 56L505 84L552 46"/>
+   </g>
+   <g class="diorama-twinkle" fill="#e8fbff">
+    <circle cx="120" cy="62" r="2.4"/><circle cx="186" cy="88" r="2"/><circle cx="244" cy="54" r="2.8"/>
+    <circle cx="306" cy="92" r="1.8"/><circle cx="448" cy="56" r="2.2"/><circle cx="505" cy="84" r="1.8"/>
+    <circle cx="552" cy="46" r="2.5"/><circle cx="742" cy="140" r="2.2"/><circle cx="380" cy="42" r="1.6"/>
+   </g>
+   <g class="diorama-float">
+    <circle cx="672" cy="94" r="36" fill="url(#ds-planet)"/>
+    <ellipse cx="672" cy="94" rx="64" ry="15" transform="rotate(-18 672 94)" fill="none" stroke="#ffe184" stroke-width="3.2" opacity=".62"/>
+   </g>
+   <path d="M0 245Q400 208 800 245L800 320L0 320Z" fill="url(#ds-grid)"/>
+   <path d="M0 272Q400 244 800 272M0 296Q400 274 800 296" fill="none" stroke="#68e8ff" stroke-width="1" opacity=".22"/>
+   <path d="M18 32Q400 -10 782 32M18 288Q400 326 782 288" fill="none" stroke="#80ecff" stroke-width="1.4" opacity=".26"/>
+  </svg>`;
+ }
+ if(theme==='adventure'){
+  return `<svg class="hero-diorama" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+   <defs>
+    <linearGradient id="dv-mt1" x1="0" y1="0" x2="0" y2="1">
+     <stop offset="0%" stop-color="#8ea66e" stop-opacity=".46"/>
+     <stop offset="100%" stop-color="#6d864e" stop-opacity=".2"/>
+    </linearGradient>
+    <linearGradient id="dv-mt2" x1="0" y1="0" x2="0" y2="1">
+     <stop offset="0%" stop-color="#5d7c41" stop-opacity=".44"/>
+     <stop offset="100%" stop-color="#45612e" stop-opacity=".22"/>
+    </linearGradient>
+    <radialGradient id="dv-lamp" cx="50%" cy="50%" r="50%">
+     <stop offset="0%" stop-color="#ffe78f" stop-opacity=".9"/>
+     <stop offset="100%" stop-color="#ffe78f" stop-opacity="0"/>
+    </radialGradient>
+   </defs>
+   <g fill="none" stroke="#9b7b3e" stroke-width="1.1" opacity=".22">
+    <path d="M-20 74Q170 42 360 80T820 62"/>
+    <path d="M-20 118Q190 88 380 124T820 106"/>
+    <path d="M40 164Q250 132 450 168T820 148"/>
+   </g>
+   <path d="M0 228L110 144L210 202L345 118L470 206L610 132L735 198L800 168L800 320L0 320Z" fill="url(#dv-mt1)"/>
+   <path d="M0 264L145 192L265 244L415 178L555 242L680 184L800 236L800 320L0 320Z" fill="url(#dv-mt2)"/>
+   <!-- Distant camp tent glow -->
+   <circle cx="678" cy="218" r="30" fill="url(#dv-lamp)"/>
+   <path d="M662 232L678 202L694 232Z" fill="#d88f3b" opacity=".78"/>
+   <path d="M674 232L678 216L682 232Z" fill="#fff4c4" opacity=".9"/>
+   <g class="diorama-float" fill="#d99335" opacity=".46">
+    <ellipse cx="242" cy="76" rx="7" ry="3.5" transform="rotate(-28 242 76)"/>
+    <ellipse cx="524" cy="96" rx="6" ry="3" transform="rotate(24 524 96)"/>
+    <ellipse cx="645" cy="58" rx="7" ry="3.2" transform="rotate(-18 645 58)"/>
+   </g>
+  </svg>`;
+ }
+ return `<svg class="hero-diorama" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+   <pattern id="dc-dots" width="14" height="14" patternUnits="userSpaceOnUse">
+    <circle cx="4" cy="4" r="1.7" fill="#ffffff" opacity=".45"/>
+   </pattern>
+  </defs>
+  <polygon points="0,0 320,0 210,320 0,320" fill="#ff9cc7" opacity=".28"/>
+  <polygon points="560,0 800,0 800,320 450,320" fill="#ffe166" opacity=".32"/>
+  <rect width="800" height="320" fill="url(#dc-dots)"/>
+  <g stroke="#342347" stroke-width="2" opacity=".14" stroke-linecap="round">
+   <line x1="790" y1="16" x2="700" y2="72"/><line x1="796" y1="54" x2="718" y2="92"/>
+   <line x1="786" y1="96" x2="732" y2="112"/><line x1="12" y1="302" x2="92" y2="252"/>
+   <line x1="20" y1="262" x2="86" y2="232"/>
+  </g>
+  <g class="diorama-twinkle" fill="#ffffff" stroke="#342347" stroke-width="1.6" stroke-linejoin="round" opacity=".75">
+   <path d="M686 58l5 10 10 5-10 5-5 10-5-10-10-5 10-5z"/>
+   <path d="M268 42l3.5 7 7 3.5-7 3.5-3.5 7-3.5-7-7-3.5 7-3.5z"/>
+  </g>
+ </svg>`;
+}
+
+/* =========================================================
+   3. 原创立体光影 SVG 吉祥物 + 情绪进化 + 全勤荣耀皇冠
+   ========================================================= */
+function mascotSVG(theme,mood='idle'){
+ const isCrown=mood==='crown',isHappy=mood==='happy'||isCrown;
+ const glossyEyes=(col='#2a3e35',y=73)=>{
+  if(isCrown){
+   return `<g fill="none" stroke="${col}" stroke-width="3.2" stroke-linecap="round">
+    <path d="M58.5 ${y+1.5}Q65 ${y-6.5} 71.5 ${y+1.5}"/>
+    <path d="M88.5 ${y+1.5}Q95 ${y-6.5} 101.5 ${y+1.5}"/>
+   </g>`;
+  }
+  return `<g class="blink">
+   <circle cx="65" cy="${y}" r="4.6" fill="${col}"/>
+   <circle cx="95" cy="${y}" r="4.6" fill="${col}"/>
+   <circle cx="63.3" cy="${y-1.8}" r="1.7" fill="#ffffff"/>
+   <circle cx="93.3" cy="${y-1.8}" r="1.7" fill="#ffffff"/>
+   <circle cx="66.6" cy="${y+1.8}" r=".85" fill="#ffffff" opacity=".85"/>
+   <circle cx="96.6" cy="${y+1.8}" r=".85" fill="#ffffff" opacity=".85"/>
+  </g>`;
+ };
+ const blush=(id,y=83)=>`
+  <g fill="url(#${id})" opacity="${isHappy?'.92':'.68'}">
+   <ellipse cx="52" cy="${y}" rx="${isHappy?10.5:9}" ry="${isHappy?6.2:5.5}"/>
+   <ellipse cx="108" cy="${y}" rx="${isHappy?10.5:9}" ry="${isHappy?6.2:5.5}"/>
+  </g>`;
+ const smile=(col,y=90.5)=>isHappy
+  ? `<path d="M71 ${y-1}Q80 ${y+9} 89 ${y-1}Z" fill="${col}" opacity=".22"/><path d="M71 ${y-1}Q80 ${y+8.5} 89 ${y-1}" fill="none" stroke="${col}" stroke-width="2.7" stroke-linecap="round"/>`
+  : `<path d="M72 ${y}Q80 ${y+7} 88 ${y}" fill="none" stroke="${col}" stroke-width="2.6" stroke-linecap="round"/>`;
+
+ const royalCrown=(y=18,stroke='#b26b0e')=>`
+  <g class="crown-glow" transform="translate(0,${y})">
+   <path d="M62 22L65 7L73.5 14.5L80 4L86.5 14.5L95 7L98 22Z" fill="url(#crown-g)" stroke="${stroke}" stroke-width="2" stroke-linejoin="round"/>
+   <rect x="61.5" y="20.5" width="37" height="5.5" rx="2.6" fill="#ffe896" stroke="${stroke}" stroke-width="1.6"/>
+   <circle cx="80" cy="3.5" r="2.5" fill="#fff9d6" stroke="${stroke}" stroke-width="1"/>
+   <circle cx="64.8" cy="6.5" r="2" fill="#fff9d6" stroke="${stroke}" stroke-width="1"/>
+   <circle cx="95.2" cy="6.5" r="2" fill="#fff9d6" stroke="${stroke}" stroke-width="1"/>
+   <circle cx="80" cy="17" r="2.3" fill="#ff6b8b"/>
+   <circle cx="71" cy="18.2" r="1.5" fill="#46c99b"/>
+   <circle cx="89" cy="18.2" r="1.5" fill="#46c99b"/>
+  </g>`;
+
+ const crownHalo=isCrown?`
+  <g class="twinkle" fill="#ffe37a">
+   <path d="M22 30l3 6 6 3-6 3-3 6-3-6-6-3 6-3z"/>
+   <path d="M138 26l2.5 5 5 2.5-5 2.5-2.5 5-2.5-5-5-2.5 5-2.5z"/>
+   <circle cx="34" cy="112" r="3" opacity=".8"/>
+   <circle cx="128" cy="108" r="2.6" opacity=".8"/>
+  </g>`:'';
+
+ let defs=`<linearGradient id="crown-g" x1="0" y1="0" x2="1" y2="1">
+   <stop offset="0%" stop-color="#fff4ad"/>
+   <stop offset="52%" stop-color="#f8be3c"/>
+   <stop offset="100%" stop-color="#d88616"/>
+  </linearGradient>`;
+ let shapes='',shadowFill='rgba(36,84,60,.18)';
+
+ if(theme==='animal'){
+  defs+=`
+   <radialGradient id="an-fur" cx="42%" cy="32%" r="72%">
+    <stop offset="0%" stop-color="#ffffff"/><stop offset="58%" stop-color="#fff8e8"/><stop offset="100%" stop-color="#f1e1c4"/>
+   </radialGradient>
+   <linearGradient id="an-ear" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#f7c8ba"/><stop offset="100%" stop-color="#e59e8d"/>
+   </linearGradient>
+   <linearGradient id="an-badge" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#3eb489"/><stop offset="100%" stop-color="#1d7a5e"/>
+   </linearGradient>
+   <linearGradient id="an-gold" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#ffe794"/><stop offset="100%" stop-color="#f0a836"/>
+   </linearGradient>
+   <radialGradient id="an-blush" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#f79f8b"/><stop offset="100%" stop-color="#f79f8b" stop-opacity="0"/>
+   </radialGradient>`;
+  shapes=`
+   ${crownHalo}
+   <g class="twinkle" fill="url(#an-gold)">
+    <path d="M24 44l2.5 5 5 2.5-5 2.5-2.5 5-2.5-5-5-2.5 5-2.5z"/>
+    <path d="M135 34l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" opacity=".85"/>
+   </g>
+   <g class="bob">
+    <g fill="url(#an-fur)" stroke="#e4cfa8" stroke-width="1.4">
+     <ellipse cx="60" cy="37" rx="12.5" ry="27" transform="rotate(-10 60 37)"/>
+     <ellipse cx="100" cy="37" rx="12.5" ry="27" transform="rotate(10 100 37)"/>
+    </g>
+    <g fill="url(#an-ear)">
+     <ellipse cx="60" cy="37" rx="5.6" ry="18" transform="rotate(-10 60 37)"/>
+     <ellipse cx="100" cy="37" rx="5.6" ry="18" transform="rotate(10 100 37)"/>
+    </g>
+    <ellipse cx="80" cy="123" rx="33" ry="24" fill="url(#an-fur)" stroke="#e4cfa8" stroke-width="1.4"/>
+    <ellipse cx="52" cy="122" rx="8.5" ry="6" fill="url(#an-fur)" stroke="#e4cfa8" stroke-width="1.2" transform="rotate(-22 52 122)"/>
+    <ellipse cx="108" cy="122" rx="8.5" ry="6" fill="url(#an-fur)" stroke="#e4cfa8" stroke-width="1.2" transform="rotate(22 108 122)"/>
+    <ellipse cx="80" cy="78" rx="41" ry="34.5" fill="url(#an-fur)" stroke="#e4cfa8" stroke-width="1.4"/>
+    <ellipse cx="68" cy="58" rx="14" ry="7" fill="#ffffff" opacity=".68" transform="rotate(-14 68 58)"/>
+    ${blush('an-blush',83)}
+    ${glossyEyes('#274036',73)}
+    <ellipse cx="80" cy="82.5" rx="4.2" ry="3.1" fill="#d98773"/>
+    <ellipse cx="78.8" cy="81.5" rx="1.4" ry=".9" fill="#ffdfd6"/>
+    ${smile('#6c5142',90.5)}
+    <path d="M64 117L80 107L96 117L91 137Q80 142 69 137Z" fill="url(#an-badge)" stroke="url(#an-gold)" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M73 122L78.5 127.5L88 117.5" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    ${isCrown?royalCrown(20):''}
+   </g>`;
+ }else if(theme==='scifi'){
+  shadowFill='rgba(56,216,255,.22)';
+  defs+=`
+   <linearGradient id="sf-metal" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#f2fcff"/><stop offset="52%" stop-color="#bceeff"/><stop offset="100%" stop-color="#6cb9de"/>
+   </linearGradient>
+   <linearGradient id="sf-body" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#a8e8ff"/><stop offset="100%" stop-color="#4e94c4"/>
+   </linearGradient>
+   <linearGradient id="sf-visor" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#0b2444"/><stop offset="65%" stop-color="#143d6b"/><stop offset="100%" stop-color="#1e548a"/>
+   </linearGradient>
+   <radialGradient id="sf-glow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#fff4ad"/><stop offset="50%" stop-color="#ffca4f"/><stop offset="100%" stop-color="#ffca4f" stop-opacity="0"/>
+   </radialGradient>
+   <radialGradient id="sf-core" cx="45%" cy="40%" r="55%">
+    <stop offset="0%" stop-color="#e3fff9"/><stop offset="55%" stop-color="#5cf2d6"/><stop offset="100%" stop-color="#189db0"/>
+   </radialGradient>
+   <linearGradient id="sf-orbit" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#68e8ff" stop-opacity=".2"/><stop offset="50%" stop-color="#7ef2ff" stop-opacity=".9"/><stop offset="100%" stop-color="#ffd96b" stop-opacity=".8"/>
+   </linearGradient>`;
+  const scifiEyes=isCrown
+   ? `<g fill="none" stroke="#79fff2" stroke-width="3.6" stroke-linecap="round">
+       <path d="M58 70Q65.5 61 73 70"/><path d="M87 70Q94.5 61 102 70"/>
+      </g>`
+   : `<g class="blink">
+       <rect x="60" y="62" width="11" height="13" rx="5" fill="#79fff2"/>
+       <rect x="89" y="62" width="11" height="13" rx="5" fill="#79fff2"/>
+       <circle cx="63.5" cy="65.5" r="2" fill="#ffffff"/>
+       <circle cx="92.5" cy="65.5" r="2" fill="#ffffff"/>
+      </g>`;
+  const scifiCrown=isCrown?`
+   <g class="crown-glow">
+    <path d="M51 39L44 21L64 31L80 12L96 31L116 21L109 39Z" fill="url(#crown-g)" stroke="#ffe89c" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M62 39H98" stroke="#fff6cc" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="80" cy="27" r="3.4" fill="#79fff2" stroke="#0d2c4d" stroke-width="1.2"/>
+   </g>`:'';
+  shapes=`
+   ${crownHalo}
+   <g class="orbit" fill="none">
+    <ellipse cx="80" cy="84" rx="70" ry="24" transform="rotate(-24 80 84)" stroke="url(#sf-orbit)" stroke-width="2.2" stroke-dasharray="6 4"/>
+    <circle cx="15" cy="79" r="5" fill="#ffd86b"/>
+    <circle cx="13.5" cy="77.5" r="1.6" fill="#ffffff"/>
+    <circle cx="144" cy="89" r="3" fill="#70f2ff"/>
+   </g>
+   <g class="bob">
+    <path d="M80 35V21" stroke="#8deeff" stroke-width="4.2" stroke-linecap="round"/>
+    <circle class="antenna" cx="80" cy="19" r="11" fill="url(#sf-glow)"/>
+    <circle class="antenna" cx="80" cy="19" r="5.5" fill="#fff099" stroke="#ffbe3b" stroke-width="1.4"/>
+    <rect x="36" y="60" width="8" height="20" rx="4" fill="#63bce0"/>
+    <rect x="116" y="60" width="8" height="20" rx="4" fill="#63bce0"/>
+    <rect x="42" y="38" width="76" height="63" rx="22" fill="url(#sf-metal)" stroke="#62c3e6" stroke-width="2.4"/>
+    <path d="M56 44H104" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" opacity=".75"/>
+    <rect x="50" y="51" width="60" height="35" rx="13" fill="url(#sf-visor)" stroke="#49aad6" stroke-width="1.6"/>
+    <path d="M56 57L68 57" stroke="#8bf2ff" stroke-width="2" stroke-linecap="round" opacity=".45"/>
+    ${scifiEyes}
+    ${isHappy?`<ellipse cx="56" cy="77" rx="4" ry="2.2" fill="#ff8ec4" opacity=".6"/><ellipse cx="104" cy="77" rx="4" ry="2.2" fill="#ff8ec4" opacity=".6"/>`:''}
+    ${smile('#3e8db5',92)}
+    <path d="M44 112L32 125M116 112L128 125" stroke="url(#sf-metal)" stroke-width="9" stroke-linecap="round"/>
+    <rect x="51" y="105" width="58" height="33" rx="15" fill="url(#sf-body)" stroke="#70d0ee" stroke-width="2"/>
+    <circle cx="80" cy="121.5" r="11" fill="#0d2c4d" stroke="#75e9ff" stroke-width="1.8"/>
+    <circle class="antenna" cx="80" cy="121.5" r="7.2" fill="url(#sf-core)"/>
+    <circle cx="77.5" cy="119" r="2" fill="#ffffff" opacity=".85"/>
+    ${scifiCrown}
+   </g>`;
+ }else if(theme==='adventure'){
+  shadowFill='rgba(92,68,26,.2)';
+  defs+=`
+   <linearGradient id="ad-fox" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#f2b56b"/><stop offset="55%" stop-color="#df8f41"/><stop offset="100%" stop-color="#be6d2a"/>
+   </linearGradient>
+   <radialGradient id="ad-cream" cx="50%" cy="35%" r="65%">
+    <stop offset="0%" stop-color="#fffcf0"/><stop offset="100%" stop-color="#f7dfb3"/>
+   </radialGradient>
+   <linearGradient id="ad-hat" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#89ab5f"/><stop offset="100%" stop-color="#567537"/>
+   </linearGradient>
+   <linearGradient id="ad-brass" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#ffea99"/><stop offset="50%" stop-color="#e3ad45"/><stop offset="100%" stop-color="#a87420"/>
+   </linearGradient>
+   <radialGradient id="ad-blush" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#e88a68"/><stop offset="100%" stop-color="#e88a68" stop-opacity="0"/>
+   </radialGradient>`;
+  shapes=`
+   ${crownHalo}
+   <g>
+    <path d="M120 143V47" stroke="#855e30" stroke-width="4.2" stroke-linecap="round"/>
+    <circle cx="120" cy="45" r="4" fill="url(#ad-brass)"/>
+    <g class="flag">
+     <path d="M121 49L150 54.5L137 63L150 71.5L121 68Z" fill="url(#ad-brass)" stroke="#9e6d21" stroke-width="1.3" stroke-linejoin="round"/>
+     <path d="M127 58.5L131 60.5L127 62.5" fill="none" stroke="#fff7dc" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+   </g>
+   <g class="bob">
+    <g fill="url(#ad-fox)" stroke="#9e5a22" stroke-width="1.3" stroke-linejoin="round">
+     <path d="M41 62L37 27L67 49Z"/><path d="M93 49L123 27L119 62Z"/>
+     <ellipse cx="80" cy="121" rx="32" ry="24"/>
+     <path d="M39 62Q80 32 121 62Q122 98 80 110Q38 98 39 62Z"/>
+    </g>
+    <path d="M44 55L43 35L59 48Z" fill="#fce4ba"/>
+    <path d="M116 55L117 35L101 48Z" fill="#fce4ba"/>
+    <path d="M43 76Q61 65 80 82Q99 65 117 76Q110 102 80 107Q50 102 43 76Z" fill="url(#ad-cream)"/>
+    ${blush('ad-blush',83)}
+    ${glossyEyes('#362818',73)}
+    <ellipse cx="80" cy="82.5" rx="4.6" ry="3.3" fill="#4f331c"/>
+    <ellipse cx="78.8" cy="81.5" rx="1.4" ry=".9" fill="#c79e7a"/>
+    ${smile('#66482b',91)}
+    <path d="M46 52L58 27H102L114 52Z" fill="url(#ad-hat)" stroke="#445e2b" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M49 47H111" stroke="#b98330" stroke-width="4.5"/>
+    <rect x="74" y="43" width="12" height="8" rx="2.5" fill="url(#ad-brass)" stroke="#6e4b16" stroke-width="1.2"/>
+    <path d="M37 52.5H123" stroke="#536b37" stroke-width="8.5" stroke-linecap="round"/>
+    <path d="M52 114L80 130L108 114" fill="none" stroke="#638742" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="80" cy="131" r="10.5" fill="url(#ad-brass)" stroke="#7a5318" stroke-width="1.6"/>
+    <circle cx="80" cy="131" r="7" fill="#fff9e6"/>
+    <path d="M80 125L83.2 131L80 137L76.8 131Z" fill="#bf4b30"/>
+    <circle cx="80" cy="131" r="1.6" fill="#5e3e12"/>
+    ${isCrown?royalCrown(4,'#8f5b12'):''}
+   </g>`;
+ }else{
+  shadowFill='rgba(52,35,71,.22)';
+  defs+=`
+   <linearGradient id="cm-star" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#fff49c"/><stop offset="55%" stop-color="#ffd647"/><stop offset="100%" stop-color="#ffb338"/>
+   </linearGradient>
+   <radialGradient id="cm-head" cx="42%" cy="32%" r="70%">
+    <stop offset="0%" stop-color="#ffffff"/><stop offset="70%" stop-color="#fffdf2"/><stop offset="100%" stop-color="#f2ead9"/>
+   </radialGradient>
+   <linearGradient id="cm-badge" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#ff85bb"/><stop offset="100%" stop-color="#d4458a"/>
+   </linearGradient>
+   <radialGradient id="cm-blush" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#ff7ea8"/><stop offset="100%" stop-color="#ff7ea8" stop-opacity="0"/>
+   </radialGradient>`;
+  shapes=`
+   ${crownHalo}
+   <path class="comic-star" d="M80 13L94 33L121 20L120 50L149 53L133 78L153 100L121 108L123 139L96 129L80 155L64 133L34 146L36 115L8 105L26 82L8 55L39 51L37 23L63 34Z"
+    fill="url(#cm-star)" stroke="#342347" stroke-width="3" stroke-linejoin="round"/>
+   <g class="bob">
+    <g fill="#423254" stroke="#2d1e3d" stroke-width="2.5">
+     <circle cx="49" cy="49" r="15.5"/><circle cx="111" cy="49" r="15.5"/><ellipse cx="80" cy="123" rx="31" ry="22.5"/>
+    </g>
+    <circle cx="46" cy="45" r="4.5" fill="#6b5780" opacity=".6"/><circle cx="108" cy="45" r="4.5" fill="#6b5780" opacity=".6"/>
+    <ellipse cx="80" cy="79" rx="41.5" ry="35" fill="url(#cm-head)" stroke="#342347" stroke-width="3"/>
+    <ellipse cx="66" cy="58" rx="13" ry="6" fill="#ffffff" opacity=".8" transform="rotate(-14 66 58)"/>
+    <g fill="#57466b">
+     <ellipse cx="63.5" cy="72" rx="12.5" ry="15" transform="rotate(20 63.5 72)"/>
+     <ellipse cx="96.5" cy="72" rx="12.5" ry="15" transform="rotate(-20 96.5 72)"/>
+    </g>
+    ${blush('cm-blush',84)}
+    ${glossyEyes('#1e1429',73)}
+    <ellipse cx="80" cy="83.5" rx="4.6" ry="3.2" fill="#3b284d"/>
+    <ellipse cx="78.8" cy="82.5" rx="1.4" ry=".9" fill="#c7b8d9"/>
+    ${smile('#342347',92)}
+    <path d="M61 117H99L93 140H67Z" fill="url(#cm-badge)" stroke="#342347" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M80 122V130.5" stroke="#fffef5" stroke-width="3.6" stroke-linecap="round"/>
+    <circle cx="80" cy="135.5" r="2.1" fill="#fffef5"/>
+    ${isCrown?royalCrown(17,'#342347'):''}
+   </g>`;
+ }
+
+ return `<svg viewBox="0 0 160 162" role="img" aria-label="${esc(THEMES[theme].speaker)}动态插画">
+  <defs>${defs}</defs>
+  <ellipse cx="80" cy="151" rx="39" ry="6.5" fill="${shadowFill}"/>
+  ${shapes}
+ </svg><span class="mascot-tip">${isCrown?'满星荣耀':'点我互动'}</span>`;
+}
+
+/* =========================================================
+   4. 状态读取与定制主题弹窗引擎 (零原生 alert / confirm / prompt)
+   ========================================================= */
 let state=normalize(fresh()),blocked=false,loadWarning='';
 try{
  const raw=localStorage.getItem(KEY);
@@ -1813,7 +3110,8 @@ try{
  blocked=true;
  loadWarning='原有数据无法读取，已暂停覆盖。请在数据页导入备份，或确认清零后开始。';
 }
-let selected=today(),toastTimer,saveWarned=false;
+let selected=today(),toastTimer,saveWarned=false,lastMascotKey='',mascotChatIdx=0;
+
 function toast(text){
  $('toast').textContent=text;$('toast').classList.add('show');
  clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),3800);
@@ -1821,13 +3119,135 @@ function toast(text){
 function editable(){
  if(blocked){toast(loadWarning);return false;}return true;
 }
+
+let promptResolve=null;
+function closePrompt(val){
+ const d=$('promptModal');
+ const fn=promptResolve;promptResolve=null;
+ if(d.open)d.close();
+ if(fn)fn(val);
+}
+$('promptModal').addEventListener('cancel',e=>{
+ e.preventDefault();closePrompt(false);
+});
+$('promptModal').addEventListener('click',e=>{
+ if(e.target===$('promptModal'))closePrompt(false);
+});
+
+function uiAlert({title='温馨提示',message='',icon='ui:warn',tone='default',okText='我知道了'}){
+ return new Promise(resolve=>{
+  promptResolve=resolve;
+  const ringCls=tone==='danger'?'tone-danger':tone==='gold'?'tone-gold':'';
+  $('promptBody').innerHTML=`
+   <div class="prompt-hero">
+    <span class="prompt-icon-ring ${ringCls}">${ico(icon,'lg')}</span>
+    <h3 id="promptTitle" class="prompt-title">${esc(title)}</h3>
+   </div>
+   <p class="prompt-msg">${esc(message)}</p>
+   <div class="prompt-actions"><button id="pmOk" class="primary">${esc(okText)}</button></div>`;
+  $('pmOk').onclick=()=>closePrompt(true);
+  $('promptModal').showModal();
+  $('pmOk').focus();
+ });
+}
+
+function uiConfirm({title='请确认',message='',detail='',icon='ui:sparkle',tone='default',okText='确认',cancelText='先等等'}){
+ return new Promise(resolve=>{
+  promptResolve=resolve;
+  const ringCls=tone==='danger'?'tone-danger':tone==='gold'?'tone-gold':'';
+  const okCls=tone==='danger'?'danger':tone==='gold'?'orange':'primary';
+  $('promptBody').innerHTML=`
+   <div class="prompt-hero">
+    <span class="prompt-icon-ring ${ringCls}">${ico(icon,'lg')}</span>
+    <h3 id="promptTitle" class="prompt-title">${esc(title)}</h3>
+   </div>
+   <p class="prompt-msg">${esc(message)}</p>
+   ${detail?`<div class="prompt-detail">${esc(detail)}</div>`:''}
+   <div class="prompt-actions">
+    <button id="pmCancel">${esc(cancelText)}</button>
+    <button id="pmOk" class="${okCls}">${esc(okText)}</button>
+   </div>`;
+  $('pmCancel').onclick=()=>closePrompt(false);
+  $('pmOk').onclick=()=>closePrompt(true);
+  $('promptModal').showModal();
+  $('pmOk').focus();
+ });
+}
+
+function uiRedeemConfirm(reward,currentBalance){
+ return new Promise(resolve=>{
+  promptResolve=resolve;
+  const remain=currentBalance-reward.cost;
+  $('promptBody').innerHTML=`
+   <div class="prompt-hero">
+    <span class="prompt-icon-ring tone-gold">${ico('ui:ticket','lg')}</span>
+    <h3 id="promptTitle" class="prompt-title">家长确认兑换心愿礼券</h3>
+   </div>
+   <div class="prompt-voucher-preview">
+    <div class="prompt-voucher-top">
+     <div class="prompt-voucher-icon"><span class="ico ico-xl">${renderIcon(reward.id,reward.icon)}</span></div>
+     <div class="prompt-voucher-info">
+      <strong>${esc(reward.name)}</strong>
+      <span>${ico('ui:sparkle','xs')} 专属成长心愿兑换券</span>
+     </div>
+    </div>
+    <div class="prompt-voucher-tear"><i></i></div>
+    <div class="prompt-voucher-stats">
+     <div><small>本次消耗积分</small><b>-${reward.cost} 分</b></div>
+     <div><small>兑换后剩余积分</small><b>${remain} 分</b></div>
+    </div>
+   </div>
+   <div class="prompt-detail">温馨提示：确认兑换后将立即扣除对应积分，记得和安隽言约好兑现这份小小心愿的时间哦。</div>
+   <div class="prompt-actions">
+    <button id="pmCancel">暂不兑换</button>
+    <button id="pmOk" class="orange">${ico('ui:sparkle','xs')} 确认兑换心愿</button>
+   </div>`;
+  $('pmCancel').onclick=()=>closePrompt(false);
+  $('pmOk').onclick=()=>closePrompt(true);
+  $('promptModal').showModal();
+  $('pmOk').focus();
+ });
+}
+
+function uiResetPrompt(){
+ return new Promise(resolve=>{
+  promptResolve=resolve;
+  $('promptBody').innerHTML=`
+   <div class="prompt-hero">
+    <span class="prompt-icon-ring tone-danger">${ico('ui:warn','lg')}</span>
+    <h3 id="promptTitle" class="prompt-title">高危操作：清零积分与记录</h3>
+   </div>
+   <p class="prompt-msg">将清除全部积分与所有日期的打卡、扣分、兑换记录。</p>
+   <div class="prompt-detail">任务项、心愿奖励、主题设置与真人录音会完整保留。建议先在数据页导出备份。</div>
+   <div class="field" style="margin:10px 0 4px">
+    <label for="pmResetInput">请输入“清零”二字以解锁确认按钮</label>
+    <input id="pmResetInput" placeholder="在此输入：清零" autocomplete="off">
+   </div>
+   <div class="prompt-actions">
+    <button id="pmCancel">取消</button>
+    <button id="pmOk" class="danger" disabled>确认清零</button>
+   </div>`;
+  const inp=$('pmResetInput'),ok=$('pmOk');
+  inp.oninput=()=>{ok.disabled=inp.value.trim()!=='清零'};
+  inp.onkeydown=e=>{if(e.key==='Enter'&&!ok.disabled)closePrompt(true)};
+  $('pmCancel').onclick=()=>closePrompt(false);
+  ok.onclick=()=>{if(inp.value.trim()==='清零')closePrompt(true)};
+  $('promptModal').showModal();
+  inp.focus();
+ });
+}
+
 function save(){
  if(blocked)return false;
  try{localStorage.setItem(KEY,JSON.stringify(state));return true;}
  catch(e){
   if(!saveWarned){
    saveWarned=true;
-   alert('浏览器没有成功保存数据。当前修改可能只在本次打开有效，请立即在“家长设置 → 数据”导出备份。');
+   uiAlert({
+    title:'数据保存提醒',
+    message:'浏览器没有成功保存数据。当前修改可能只在本次打开有效，请立即在“家长设置 → 数据”导出备份。',
+    icon:'ui:warn',tone:'danger'
+   });
   }
   return false;
  }
@@ -1853,267 +3273,49 @@ function nextLine(){
  const i=c.queue.shift();c.last=i;return i;
 }
 
-/* 原创立体光影 SVG 吉祥物，零外链依赖 */
-function mascotSVG(theme){
- const glossyEyes=(col='#2a3e35')=>`
-  <g class="blink">
-   <circle cx="65" cy="67" r="4.6" fill="${col}"/>
-   <circle cx="95" cy="67" r="4.6" fill="${col}"/>
-   <circle cx="63.3" cy="65.2" r="1.7" fill="#ffffff"/>
-   <circle cx="93.3" cy="65.2" r="1.7" fill="#ffffff"/>
-   <circle cx="66.6" cy="68.8" r=".85" fill="#ffffff" opacity=".85"/>
-   <circle cx="96.6" cy="68.8" r=".85" fill="#ffffff" opacity=".85"/>
-  </g>`;
- const blush=(id)=>`
-  <g fill="url(#${id})" opacity=".72">
-   <ellipse cx="52" cy="77" rx="9" ry="5.5"/>
-   <ellipse cx="108" cy="77" rx="9" ry="5.5"/>
-  </g>`;
- let defs='',shapes='',shadowFill='rgba(36,84,60,.18)';
+function computeMood(earns=activeEarns()){
+ const doneIds=new Set(earns.filter(l=>l.day===selected).map(l=>l.taskId));
+ const count=state.tasks.filter(t=>doneIds.has(t.id)).length;
+ if(state.tasks.length>0&&count===state.tasks.length)return 'crown';
+ if(count>0)return 'happy';
+ return 'idle';
+}
 
- if(theme==='animal'){
-  defs=`
-   <radialGradient id="an-fur" cx="42%" cy="32%" r="72%">
-    <stop offset="0%" stop-color="#ffffff"/>
-    <stop offset="58%" stop-color="#fff8e8"/>
-    <stop offset="100%" stop-color="#f1e1c4"/>
-   </radialGradient>
-   <linearGradient id="an-ear" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0%" stop-color="#f7c8ba"/>
-    <stop offset="100%" stop-color="#e59e8d"/>
-   </linearGradient>
-   <linearGradient id="an-badge" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0%" stop-color="#3eb489"/>
-    <stop offset="100%" stop-color="#1d7a5e"/>
-   </linearGradient>
-   <linearGradient id="an-gold" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0%" stop-color="#ffe794"/>
-    <stop offset="100%" stop-color="#f0a836"/>
-   </linearGradient>
-   <radialGradient id="an-blush" cx="50%" cy="50%" r="50%">
-    <stop offset="0%" stop-color="#f79f8b"/>
-    <stop offset="100%" stop-color="#f79f8b" stop-opacity="0"/>
-   </radialGradient>`;
-  shapes=`
-   <g class="twinkle" fill="url(#an-gold)">
-    <path d="M24 38l2.5 5 5 2.5-5 2.5-2.5 5-2.5-5-5-2.5 5-2.5z"/>
-    <path d="M135 28l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" opacity=".85"/>
-   </g>
-   <g class="bob">
-    <g fill="url(#an-fur)" stroke="#e4cfa8" stroke-width="1.4">
-     <ellipse cx="61" cy="31" rx="12.5" ry="27" transform="rotate(-7 61 31)"/>
-     <ellipse cx="99" cy="31" rx="12.5" ry="27" transform="rotate(7 99 31)"/>
-    </g>
-    <g fill="url(#an-ear)">
-     <ellipse cx="61" cy="31" rx="5.6" ry="18" transform="rotate(-7 61 31)"/>
-     <ellipse cx="99" cy="31" rx="5.6" ry="18" transform="rotate(7 99 31)"/>
-    </g>
-    <ellipse cx="80" cy="117" rx="33" ry="24" fill="url(#an-fur)" stroke="#e4cfa8" stroke-width="1.4"/>
-    <ellipse cx="52" cy="116" rx="8.5" ry="6" fill="url(#an-fur)" stroke="#e4cfa8" stroke-width="1.2" transform="rotate(-22 52 116)"/>
-    <ellipse cx="108" cy="116" rx="8.5" ry="6" fill="url(#an-fur)" stroke="#e4cfa8" stroke-width="1.2" transform="rotate(22 108 116)"/>
-    <ellipse cx="80" cy="72" rx="41" ry="34.5" fill="url(#an-fur)" stroke="#e4cfa8" stroke-width="1.4"/>
-    <ellipse cx="68" cy="52" rx="14" ry="7" fill="#ffffff" opacity=".68" transform="rotate(-14 68 52)"/>
-    ${blush('an-blush')}
-    ${glossyEyes('#274036')}
-    <ellipse cx="80" cy="76.5" rx="4.2" ry="3.1" fill="#d98773"/>
-    <ellipse cx="78.8" cy="75.5" rx="1.4" ry=".9" fill="#ffdfd6"/>
-    <path d="M72 84.5Q80 91.5 88 84.5" fill="none" stroke="#6c5142" stroke-width="2.6" stroke-linecap="round"/>
-    <path d="M64 111L80 101L96 111L91 131Q80 136 69 131Z" fill="url(#an-badge)" stroke="url(#an-gold)" stroke-width="2.4" stroke-linejoin="round"/>
-    <path d="M73 116L78.5 121.5L88 111.5" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-   </g>`;
- }else if(theme==='scifi'){
-  shadowFill='rgba(56,216,255,.22)';
-  defs=`
-   <linearGradient id="sf-metal" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0%" stop-color="#f2fcff"/>
-    <stop offset="52%" stop-color="#bceeff"/>
-    <stop offset="100%" stop-color="#6cb9de"/>
-   </linearGradient>
-   <linearGradient id="sf-body" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0%" stop-color="#a8e8ff"/>
-    <stop offset="100%" stop-color="#4e94c4"/>
-   </linearGradient>
-   <linearGradient id="sf-visor" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0%" stop-color="#0b2444"/>
-    <stop offset="65%" stop-color="#143d6b"/>
-    <stop offset="100%" stop-color="#1e548a"/>
-   </linearGradient>
-   <radialGradient id="sf-glow" cx="50%" cy="50%" r="50%">
-    <stop offset="0%" stop-color="#fff4ad"/>
-    <stop offset="50%" stop-color="#ffca4f"/>
-    <stop offset="100%" stop-color="#ffca4f" stop-opacity="0"/>
-   </radialGradient>
-   <radialGradient id="sf-core" cx="45%" cy="40%" r="55%">
-    <stop offset="0%" stop-color="#e3fff9"/>
-    <stop offset="55%" stop-color="#5cf2d6"/>
-    <stop offset="100%" stop-color="#189db0"/>
-   </radialGradient>
-   <linearGradient id="sf-orbit" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="#68e8ff" stop-opacity=".2"/>
-    <stop offset="50%" stop-color="#7ef2ff" stop-opacity=".9"/>
-    <stop offset="100%" stop-color="#ffd96b" stop-opacity=".8"/>
-   </linearGradient>`;
-  shapes=`
-   <g class="orbit" fill="none">
-    <ellipse cx="80" cy="78" rx="70" ry="24" transform="rotate(-24 80 78)" stroke="url(#sf-orbit)" stroke-width="2.2" stroke-dasharray="6 4"/>
-    <circle cx="15" cy="73" r="5" fill="#ffd86b"/>
-    <circle cx="13.5" cy="71.5" r="1.6" fill="#ffffff"/>
-    <circle cx="144" cy="83" r="3" fill="#70f2ff"/>
-   </g>
-   <g class="bob">
-    <path d="M80 29V15" stroke="#8deeff" stroke-width="4.2" stroke-linecap="round"/>
-    <circle class="antenna" cx="80" cy="13" r="11" fill="url(#sf-glow)"/>
-    <circle class="antenna" cx="80" cy="13" r="5.5" fill="#fff099" stroke="#ffbe3b" stroke-width="1.4"/>
-    <rect x="36" y="54" width="8" height="20" rx="4" fill="#63bce0"/>
-    <rect x="116" y="54" width="8" height="20" rx="4" fill="#63bce0"/>
-    <rect x="42" y="32" width="76" height="63" rx="22" fill="url(#sf-metal)" stroke="#62c3e6" stroke-width="2.4"/>
-    <path d="M56 38H104" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" opacity=".75"/>
-    <rect x="50" y="45" width="60" height="35" rx="13" fill="url(#sf-visor)" stroke="#49aad6" stroke-width="1.6"/>
-    <path d="M56 51L68 51" stroke="#8bf2ff" stroke-width="2" stroke-linecap="round" opacity=".45"/>
-    <g class="blink">
-     <rect x="60" y="56" width="11" height="13" rx="5" fill="#79fff2"/>
-     <rect x="89" y="56" width="11" height="13" rx="5" fill="#79fff2"/>
-     <circle cx="63.5" cy="59.5" r="2" fill="#ffffff"/>
-     <circle cx="92.5" cy="59.5" r="2" fill="#ffffff"/>
-    </g>
-    <path d="M71 86Q80 91.5 89 86" fill="none" stroke="#3e8db5" stroke-width="2.8" stroke-linecap="round"/>
-    <path d="M44 106L32 119M116 106L128 119" stroke="url(#sf-metal)" stroke-width="9" stroke-linecap="round"/>
-    <rect x="51" y="99" width="58" height="33" rx="15" fill="url(#sf-body)" stroke="#70d0ee" stroke-width="2"/>
-    <circle cx="80" cy="115.5" r="11" fill="#0d2c4d" stroke="#75e9ff" stroke-width="1.8"/>
-    <circle class="antenna" cx="80" cy="115.5" r="7.2" fill="url(#sf-core)"/>
-    <circle cx="77.5" cy="113" r="2" fill="#ffffff" opacity=".85"/>
-   </g>`;
- }else if(theme==='adventure'){
-  shadowFill='rgba(92,68,26,.2)';
-  defs=`
-   <linearGradient id="ad-fox" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0%" stop-color="#f2b56b"/>
-    <stop offset="55%" stop-color="#df8f41"/>
-    <stop offset="100%" stop-color="#be6d2a"/>
-   </linearGradient>
-   <radialGradient id="ad-cream" cx="50%" cy="35%" r="65%">
-    <stop offset="0%" stop-color="#fffcf0"/>
-    <stop offset="100%" stop-color="#f7dfb3"/>
-   </radialGradient>
-   <linearGradient id="ad-hat" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0%" stop-color="#89ab5f"/>
-    <stop offset="100%" stop-color="#567537"/>
-   </linearGradient>
-   <linearGradient id="ad-brass" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0%" stop-color="#ffea99"/>
-    <stop offset="50%" stop-color="#e3ad45"/>
-    <stop offset="100%" stop-color="#a87420"/>
-   </linearGradient>
-   <radialGradient id="ad-blush" cx="50%" cy="50%" r="50%">
-    <stop offset="0%" stop-color="#e88a68"/>
-    <stop offset="100%" stop-color="#e88a68" stop-opacity="0"/>
-   </radialGradient>`;
-  shapes=`
-   <g>
-    <path d="M120 137V41" stroke="#855e30" stroke-width="4.2" stroke-linecap="round"/>
-    <circle cx="120" cy="39" r="4" fill="url(#ad-brass)"/>
-    <g class="flag">
-     <path d="M121 43L150 48.5L137 57L150 65.5L121 62Z" fill="url(#ad-brass)" stroke="#9e6d21" stroke-width="1.3" stroke-linejoin="round"/>
-     <path d="M127 52.5L131 54.5L127 56.5" fill="none" stroke="#fff7dc" stroke-width="1.8" stroke-linecap="round"/>
-    </g>
-   </g>
-   <g class="bob">
-    <g fill="url(#ad-fox)" stroke="#9e5a22" stroke-width="1.3" stroke-linejoin="round">
-     <path d="M41 56L37 21L67 43Z"/>
-     <path d="M93 43L123 21L119 56Z"/>
-     <ellipse cx="80" cy="115" rx="32" ry="24"/>
-     <path d="M39 56Q80 26 121 56Q122 92 80 104Q38 92 39 56Z"/>
-    </g>
-    <path d="M44 49L43 29L59 42Z" fill="#fce4ba"/>
-    <path d="M116 49L117 29L101 42Z" fill="#fce4ba"/>
-    <path d="M43 70Q61 59 80 76Q99 59 117 70Q110 96 80 101Q50 96 43 70Z" fill="url(#ad-cream)"/>
-    ${blush('ad-blush')}
-    ${glossyEyes('#362818')}
-    <ellipse cx="80" cy="76.5" rx="4.6" ry="3.3" fill="#4f331c"/>
-    <ellipse cx="78.8" cy="75.5" rx="1.4" ry=".9" fill="#c79e7a"/>
-    <path d="M72 85Q80 91.5 88 85" fill="none" stroke="#66482b" stroke-width="2.5" stroke-linecap="round"/>
-    <path d="M46 46L58 21H102L114 46Z" fill="url(#ad-hat)" stroke="#445e2b" stroke-width="1.6" stroke-linejoin="round"/>
-    <path d="M49 41H111" stroke="#b98330" stroke-width="4.5"/>
-    <rect x="74" y="37" width="12" height="8" rx="2.5" fill="url(#ad-brass)" stroke="#6e4b16" stroke-width="1.2"/>
-    <path d="M37 46.5H123" stroke="#536b37" stroke-width="8.5" stroke-linecap="round"/>
-    <path d="M52 108L80 124L108 108" fill="none" stroke="#638742" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="80" cy="125" r="10.5" fill="url(#ad-brass)" stroke="#7a5318" stroke-width="1.6"/>
-    <circle cx="80" cy="125" r="7" fill="#fff9e6"/>
-    <path d="M80 119L83.2 125L80 131L76.8 125Z" fill="#bf4b30"/>
-    <circle cx="80" cy="125" r="1.6" fill="#5e3e12"/>
-   </g>`;
- }else{
-  shadowFill='rgba(52,35,71,.22)';
-  defs=`
-   <linearGradient id="cm-star" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0%" stop-color="#fff49c"/>
-    <stop offset="55%" stop-color="#ffd647"/>
-    <stop offset="100%" stop-color="#ffb338"/>
-   </linearGradient>
-   <radialGradient id="cm-head" cx="42%" cy="32%" r="70%">
-    <stop offset="0%" stop-color="#ffffff"/>
-    <stop offset="70%" stop-color="#fffdf2"/>
-    <stop offset="100%" stop-color="#f2ead9"/>
-   </radialGradient>
-   <linearGradient id="cm-badge" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0%" stop-color="#ff85bb"/>
-    <stop offset="100%" stop-color="#d4458a"/>
-   </linearGradient>
-   <radialGradient id="cm-blush" cx="50%" cy="50%" r="50%">
-    <stop offset="0%" stop-color="#ff7ea8"/>
-    <stop offset="100%" stop-color="#ff7ea8" stop-opacity="0"/>
-   </radialGradient>`;
-  shapes=`
-   <path class="comic-star" d="M80 7L94 27L121 14L120 44L149 47L133 72L153 94L121 102L123 133L96 123L80 149L64 127L34 140L36 109L8 99L26 76L8 49L39 45L37 17L63 28Z"
-    fill="url(#cm-star)" stroke="#342347" stroke-width="3" stroke-linejoin="round"/>
-   <g class="bob">
-    <g fill="#423254" stroke="#2d1e3d" stroke-width="2.5">
-     <circle cx="49" cy="43" r="15.5"/>
-     <circle cx="111" cy="43" r="15.5"/>
-     <ellipse cx="80" cy="117" rx="31" ry="22.5"/>
-    </g>
-    <circle cx="46" cy="39" r="4.5" fill="#6b5780" opacity=".6"/>
-    <circle cx="108" cy="39" r="4.5" fill="#6b5780" opacity=".6"/>
-    <ellipse cx="80" cy="73" rx="41.5" ry="35" fill="url(#cm-head)" stroke="#342347" stroke-width="3"/>
-    <ellipse cx="66" cy="52" rx="13" ry="6" fill="#ffffff" opacity=".8" transform="rotate(-14 66 52)"/>
-    <g fill="#57466b">
-     <ellipse cx="63.5" cy="66" rx="12.5" ry="15" transform="rotate(20 63.5 66)"/>
-     <ellipse cx="96.5" cy="66" rx="12.5" ry="15" transform="rotate(-20 96.5 66)"/>
-    </g>
-    ${blush('cm-blush')}
-    ${glossyEyes('#1e1429')}
-    <ellipse cx="80" cy="77.5" rx="4.6" ry="3.2" fill="#3b284d"/>
-    <ellipse cx="78.8" cy="76.5" rx="1.4" ry=".9" fill="#c7b8d9"/>
-    <path d="M72 86Q80 92.5 88 86" fill="none" stroke="#342347" stroke-width="2.8" stroke-linecap="round"/>
-    <path d="M61 111H99L93 134H67Z" fill="url(#cm-badge)" stroke="#342347" stroke-width="2.6" stroke-linejoin="round"/>
-    <path d="M80 116V124.5" stroke="#fffef5" stroke-width="3.6" stroke-linecap="round"/>
-    <circle cx="80" cy="129.5" r="2.1" fill="#fffef5"/>
-   </g>`;
- }
-
- return `<svg viewBox="0 0 160 156" role="img" aria-label="${esc(THEMES[theme].speaker)}动态插画">
-  <defs>${defs}</defs>
-  <ellipse cx="80" cy="145" rx="39" ry="6.5" fill="${shadowFill}"/>
-  ${shapes}
- </svg>`;
+function updateMascot(mood,force=false){
+ const key=state.theme+'|'+mood;
+ if(!force&&key===lastMascotKey)return;
+ lastMascotKey=key;
+ const el=$('mascot');
+ el.classList.toggle('is-crown',mood==='crown');
+ el.innerHTML=mascotSVG(state.theme,mood);
 }
 
 function applyTheme(){
  const t=THEMES[state.theme];
  document.body.dataset.theme=state.theme;
  $('themeMeta').content=t.themeColor;
- $('brand').textContent=t.brand;$('subtitle').textContent=t.sub;
- $('taskTitle').textContent=t.taskTitle;$('rewardTitle').textContent=t.rewardTitle;
- $('speaker').textContent=t.speaker;$('encouragement').textContent=t.welcome;
- $('mascot').innerHTML=mascotSVG(state.theme);
- $('scene').innerHTML=Array.from({length:10},(_,i)=>`
-  <i style="--left:${(i*31+5)%94}%;--top:${(i*23+7)%86}%;--size:${14+i%4*4}px;--speed:${4.5+i%4}s;--delay:-${i*.6}s">${t.scene[i%t.scene.length]}</i>
- `).join('');
+ $('brand').innerHTML=`${ico('ui:brand-'+state.theme,'sm')}<span>${esc(t.brand)}</span>`;
+ $('settingsBtn').innerHTML=`${ico('ui:settings','xs')}<span>家长设置</span>`;
+ $('subtitle').textContent=t.sub;
+ $('taskTitle').innerHTML=`${ico('ui:task-'+state.theme,'md')}<span>${esc(t.taskTitle)}</span>`;
+ $('rewardTitle').innerHTML=`${ico('ui:reward-'+state.theme,'md')}<span>${esc(t.rewardTitle)}</span>`;
+ $('recentTitle').innerHTML=`${ico('ui:history','md')}<span>最近成长足迹</span>`;
+ $('balanceLabel').innerHTML=`<span>可用积分</span>${ico('ui:star','xs')}`;
+ $('deductBtn').innerHTML=`${ico('ui:deduct','sm')}<span>自主扣分</span>`;
+ $('todayBtn').innerHTML=`${ico('ui:today','sm')}<span>回到今天</span>`;
+ $('historyBtn').innerHTML=`${ico('ui:history','sm')}<span>积分记录</span>`;
+ $('soundBtn').innerHTML=`${ico('ui:sound-on','xs')}<span>开启／测试声音</span>`;
+ $('closeModal').innerHTML=ico('ui:close','xs');
+ $('speaker').textContent=t.speaker;
+ $('encouragement').textContent=t.welcome;
+ $('scene').innerHTML=dioramaSVG(state.theme);
+ updateMascot(computeMood(),true);
  $('themes').innerHTML=Object.entries(THEMES).map(([k,v])=>`
   <button class="theme-btn ${k===state.theme?'active':''}" data-theme-choice="${k}" aria-pressed="${k===state.theme}">
-   <span aria-hidden="true">${v.icon}</span>${v.name}
+   <span class="theme-ico" aria-hidden="true">${renderIcon('theme:'+k)}</span><span>${v.name}</span>
   </button>`).join('');
 }
+
 $('themes').onclick=e=>{
  const b=e.target.closest('[data-theme-choice]');
  if(!b||b.dataset.themeChoice===state.theme||!editable())return;
@@ -2123,7 +3325,31 @@ $('themes').onclick=e=>{
  toast('已切换到'+THEMES[state.theme].name+'主题，积分和记录保持不变');
 };
 
-/* 声音：点击时直接播放，不异步等待数据库 */
+function interactMascot(){
+ const el=$('mascot'),t=THEMES[state.theme],mood=computeMood();
+ el.classList.remove('mascot-jump');
+ void el.offsetWidth;
+ el.classList.add('mascot-jump');
+ if(mood==='crown'){
+  $('encouragement').textContent=t.crownChat;
+ }else{
+  const msg=t.chats[mascotChatIdx%t.chats.length];
+  mascotChatIdx++;
+  $('encouragement').textContent=msg;
+ }
+ const box=$('speechBox');
+ if(box){box.classList.remove('pop-pulse');void box.offsetWidth;box.classList.add('pop-pulse');}
+ burstParticles(el,mood==='crown'?14:8);
+ if(state.sound)playTapNote();
+}
+$('mascot').onclick=interactMascot;
+$('mascot').onkeydown=e=>{
+ if(e.key==='Enter'||e.key===' '){e.preventDefault();interactMascot();}
+};
+
+/* =========================================================
+   5. 温润乐器级 WebAudio 多泛音和弦引擎 + 真人录音兼容
+   ========================================================= */
 const player=$('voicePlayer');
 let ctx=null,voiceList=[],speechObject=null,playbackId=0,watchdog;
 let soundStatus='请选择提示音、中文朗读或真人录音进行测试。';
@@ -2148,9 +3374,27 @@ function getContext(){
  if(!C)throw new Error('此浏览器不支持网页提示音');
  ctx=new C();return ctx;
 }
-function playChime(diagnostic=false){
+function triggerHarmonicNote(c,dest,freq,at,cfg,ampScale=1){
+ const osc1=c.createOscillator(),osc2=c.createOscillator();
+ const g1=c.createGain(),g2=c.createGain();
+ osc1.type=cfg.wave;osc1.frequency.setValueAtTime(freq,at);
+ osc2.type=cfg.overtone;osc2.frequency.setValueAtTime(freq*cfg.ratio,at);
+ const peak=.13*ampScale;
+ g1.gain.setValueAtTime(.0001,at);
+ g1.gain.linearRampToValueAtTime(peak,at+.014);
+ g1.gain.exponentialRampToValueAtTime(.0008,at+cfg.decay);
+ g2.gain.setValueAtTime(.0001,at);
+ g2.gain.linearRampToValueAtTime(peak*cfg.overGain,at+.012);
+ g2.gain.exponentialRampToValueAtTime(.0006,at+cfg.decay*.72);
+ osc1.connect(g1);g1.connect(dest);
+ osc2.connect(g2);g2.connect(dest);
+ osc1.start(at);osc2.start(at);
+ osc1.stop(at+cfg.decay+.03);osc2.stop(at+cfg.decay+.03);
+ osc1.onended=()=>{osc1.disconnect();g1.disconnect();osc2.disconnect();g2.disconnect();};
+}
+function playChime(diagnostic=false,celebrateMode=false){
  try{
-  const c=getContext(),t=THEMES[state.theme];
+  const c=getContext(),t=THEMES[state.theme],cfg=t.chime;
   if(c.state!=='running'){
    const p=c.resume();
    if(p&&p.then)p.then(()=>{
@@ -2159,22 +3403,35 @@ function playChime(diagnostic=false){
       : '提示音仍被暂停，请使用正常浏览器重新点击测试。');
    }).catch(()=>setStatus('浏览器不允许启动提示音，请重新点击测试或换用系统浏览器。'));
   }
+  const filter=c.createBiquadFilter();
+  filter.type='lowpass';
+  filter.frequency.setValueAtTime(cfg.cutoff,c.currentTime);
+  filter.Q.setValueAtTime(.7,c.currentTime);
+  const master=c.createGain();
+  master.gain.setValueAtTime(.88,c.currentTime);
+  filter.connect(master);master.connect(c.destination);
   const start=c.currentTime+.025;
-  t.notes.forEach((freq,index)=>{
-   const osc=c.createOscillator(),gain=c.createGain(),at=start+index*t.step;
-   osc.type=t.wave;osc.frequency.setValueAtTime(freq,at);
-   if(state.theme==='scifi')osc.frequency.exponentialRampToValueAtTime(freq*1.12,at+.16);
-   if(state.theme==='comic')osc.frequency.exponentialRampToValueAtTime(freq*.86,at+.12);
-   gain.gain.setValueAtTime(0,at);
-   gain.gain.linearRampToValueAtTime(t.wave==='triangle'?.1:.14,at+.015);
-   gain.gain.exponentialRampToValueAtTime(.001,at+.23);
-   osc.connect(gain);gain.connect(c.destination);osc.start(at);osc.stop(at+.25);
-   osc.onended=()=>{osc.disconnect();gain.disconnect();};
+  const seq=celebrateMode?[...cfg.notes,cfg.notes[cfg.notes.length-1]*1.25]:cfg.notes;
+  seq.forEach((freq,idx)=>{
+   triggerHarmonicNote(c,filter,freq,start+idx*cfg.step,cfg,celebrateMode?1.08:1);
   });
+  setTimeout(()=>{try{filter.disconnect();master.disconnect();}catch(e){}},(seq.length*cfg.step+cfg.decay+.4)*1000);
   if(diagnostic)setStatus(c.state==='running'
-    ? '已发出'+t.name+'主题提示音。\n网页无法判断扬声器实际是否发声，请以你听到的声音为准。'
+    ? '已发出'+t.name+'主题温润乐器提示音。\n网页无法判断扬声器实际是否发声，请以你听到的声音为准。'
     : '正在开启提示音引擎…');
  }catch(e){if(diagnostic)setStatus('提示音启动失败：'+e.message)}
+}
+function playTapNote(){
+ try{
+  const c=getContext(),t=THEMES[state.theme],cfg=t.chime;
+  if(c.state!=='running'){const p=c.resume();if(p&&p.catch)p.catch(()=>{});}
+  const filter=c.createBiquadFilter();
+  filter.type='lowpass';filter.frequency.setValueAtTime(cfg.cutoff,c.currentTime);
+  filter.connect(c.destination);
+  const start=c.currentTime+.015;
+  t.tapNotes.forEach((f,i)=>triggerHarmonicNote(c,filter,f,start+i*.075,{...cfg,decay:.32},.72));
+  setTimeout(()=>{try{filter.disconnect();}catch(e){}},700);
+ }catch(e){}
 }
 
 function refreshVoices(){
@@ -2294,17 +3551,13 @@ function playRecorded(i,theme=state.theme){
   },7000);
  }catch(e){failed(e)}
 }
-function encourage(i){
+function encourage(i,allDoneNow=false){
  const theme=state.theme;
- $('encouragement').textContent=LINES[theme][i];
+ $('encouragement').textContent=allDoneNow?THEMES[theme].crownChat:LINES[theme][i];
  const box=$('speechBox');
- if(box){
-  box.classList.remove('pop-pulse');
-  void box.offsetWidth;
-  box.classList.add('pop-pulse');
- }
+ if(box){box.classList.remove('pop-pulse');void box.offsetWidth;box.classList.add('pop-pulse');}
  if(!state.sound)return;
- playChime(false);
+ playChime(false,allDoneNow);
  if(clipURLs.has(clipKey(theme,i)))playRecorded(i,theme);
  else speakLine(i,theme);
 }
@@ -2344,7 +3597,7 @@ function refreshClipRows(){
  for(let i=0;i<20;i++){
   const key=clipKey(state.theme,i),has=clipURLs.has(key);
   if($('clipStatus'+i))$('clipStatus'+i).textContent=has
-   ?clipMemoryOnly.has(key)?'本次已加载，尚未持久保存，请保留原文件':'✓ 真人录音已预加载，可直接试听'
+   ?clipMemoryOnly.has(key)?'本次已加载，尚未持久保存，请保留原文件':'已预加载真人录音，可直接试听'
    :clipsReady?'未上传，打卡时使用本主题中文朗读':'正在预加载本地录音…';
   if($('clipPlay'+i))$('clipPlay'+i).disabled=!has;
   if($('clipInput'+i))$('clipInput'+i).disabled=!clipsReady;
@@ -2362,44 +3615,107 @@ async function loadClips(){
 }
 loadClips();
 
-/* 主页面 */
+/* =========================================================
+   6. 主页面渲染：近 7 日成长印章格 + 任务板 + 实体齿孔心愿礼券
+   ========================================================= */
 function timeText(time){
  return new Date(time).toLocaleString('zh-CN',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
 }
 function recordsHTML(limit){
  const list=state.logs.slice().reverse().slice(0,limit);
- if(!list.length)return '<div class="empty">第一颗成长星星，等你点亮 ✨</div>';
+ if(!list.length)return `<div class="empty"><span>第一颗成长星星，等你点亮</span>${ico('ui:star','sm')}</div>`;
  return list.map(l=>`<div class="record">
-  <span class="record-badge" aria-hidden="true">${({earn:'🌟',undo:'↩️',deduct:'📝',redeem:'🎁'})[l.type]}</span>
+  <span class="record-badge type-${esc(l.type)}" aria-hidden="true">${ico('ui:log-'+l.type,'sm')}</span>
   <div class="record-info">${esc(l.label)}
    <small>${esc(timeText(l.time))}${['earn','undo'].includes(l.type)?' · 打卡日 '+esc(l.day):''}</small>
   </div>
   <span class="record-num ${l.delta>0?'plus':'minus'}">${l.delta>0?'+':''}${l.delta}</span>
  </div>`).join('');
 }
+
+function renderWeekStrip(earns){
+ const now=today();
+ const taskIds=new Set(state.tasks.map(t=>t.id));
+ const totalTasks=state.tasks.length;
+ const dayCounts=new Map();
+ for(const l of earns){
+  if(!dayCounts.has(l.day))dayCounts.set(l.day,new Set());
+  if(taskIds.has(l.taskId))dayCounts.get(l.day).add(l.taskId);
+  else dayCounts.get(l.day).add('legacy:'+l.id);
+ }
+ const days=Array.from({length:7},(_,i)=>shiftDay(now,i-6));
+ const wdNames=['周日','周一','周二','周三','周四','周五','周六'];
+ let stampedIn7=0;
+ days.forEach(d=>{if((dayCounts.get(d)?.size||0)>0)stampedIn7++;});
+ /* 计算连续盖章天数（从今天起算，若今天未打卡则从昨天起算） */
+ let streak=0;
+ let cur=(dayCounts.get(now)?.size||0)>0?now:shiftDay(now,-1);
+ while((dayCounts.get(cur)?.size||0)>0){
+  streak++;
+  cur=shiftDay(cur,-1);
+  if(streak>3650)break;
+ }
+ const pillHtml=streak>=2
+  ? `<span class="week-streak hot">${ico('ui:flame','xs')}<span>连续盖章 ${streak} 天</span></span>`
+  : `<span class="week-streak">${ico('ui:sparkle','xs')}<span>近 7 天已盖章 ${stampedIn7} 天</span></span>`;
+
+ $('weekStrip').innerHTML=`
+  <div class="week-head">
+   <span class="week-title">${ico('ui:today','xs')}<span>近 7 日成长印章</span></span>
+   ${pillHtml}
+  </div>
+  <div class="week-grid">${days.map(d=>{
+   const dt=new Date(d+'T12:00:00');
+   const wd=d===now?'今天':wdNames[dt.getDay()];
+   const shortDate=`${dt.getMonth()+1}/${dt.getDate()}`;
+   const cnt=dayCounts.get(d)?.size||0;
+   const isFull=totalTasks>0&&cnt>=totalTasks;
+   const isStamped=cnt>0&&!isFull;
+   const cls=`stamp-day ${d===selected?'active':''} ${isFull?'full':isStamped?'stamped':''}`;
+   const sealInner=isFull
+    ? ico('ui:crown','sm')
+    : isStamped
+      ? ico('ui:star','sm')
+      : '';
+   return `<button class="${cls}" data-pick-day="${d}" aria-label="${d} ${wd}，已打卡 ${cnt} 项" aria-pressed="${d===selected}">
+    <span class="stamp-wd">${wd}</span>
+    <span class="stamp-seal">${sealInner}${cnt>0?`<span class="stamp-count-dot">${cnt}</span>`:''}</span>
+    <span class="stamp-date">${shortDate}</span>
+   </button>`;
+  }).join('')}</div>`;
+}
+
 function render(){
  const total=balance(),earns=activeEarns();
  const done=new Map(earns.filter(l=>l.day===selected).map(l=>[l.taskId,l]));
  const count=state.tasks.filter(t=>done.has(t.id)).length;
+ const allDone=state.tasks.length>0&&count===state.tasks.length;
  const pct=state.tasks.length?Math.round(count/state.tasks.length*100):0;
+
  $('balance').textContent=total;
  $('earned').textContent=earns.reduce((n,l)=>n+l.delta,0);
  $('dayPoints').textContent=earns.filter(l=>l.day===selected).reduce((n,l)=>n+l.delta,0);
  $('day').value=selected;$('day').max=today();
  $('dayLabel').textContent=selected===today()?'今天的小目标':selected;
  $('progressLabel').textContent=`完成 ${count} / ${state.tasks.length} 项`;
- $('progressPct').textContent=state.tasks.length&&count===state.tasks.length?'🎉 全部达成':pct+'%';
- $('progressPct').classList.toggle('all-done',state.tasks.length>0&&count===state.tasks.length);
+ $('progressPct').innerHTML=allDone?`${ico('ui:crown','xs')}<span>全部达成</span>`:`<span>${pct}%</span>`;
+ $('progressPct').classList.toggle('all-done',allDone);
  $('fill').style.width=pct+'%';
+
+ $('soundDot').innerHTML=ico(state.sound?'ui:sound-on':'ui:sound-off','sm');
  $('soundSummary').textContent=state.sound
   ? THEMES[state.theme].name+'声音 · '+THEMES[state.theme].voiceStyle
   :'打卡声音已关闭';
+
+ updateMascot(computeMood(earns));
+ renderWeekStrip(earns);
+
  $('tasks').innerHTML=GROUPS.map(group=>{
   const items=state.tasks.filter(t=>t.group===group);
   if(!items.length)return '';
   const groupDone=items.filter(t=>done.has(t.id)).length;
   return `<div class="group">
-    <span aria-hidden="true">${GROUP_ICONS[group]||'✨'}</span>
+    ${ico(GROUP_ICON_KEYS[group]||'ui:sparkle','sm')}
     <span>${esc(group)}</span>
     ${group===GROUPS[1]?'<span class="group-sub">· 有课再打卡</span>':''}
     <span class="group-count">${groupDone}/${items.length}</span>
@@ -2408,48 +3724,75 @@ function render(){
    <div class="task-grid">${items.map((t,i)=>{
     const finished=done.get(t.id);
     return `<button class="task ${finished?'done':''}" data-task="${esc(t.id)}" aria-pressed="${!!finished}">
-     <span class="task-icon"><span style="--delay:-${i*.4}s">${esc(t.icon)}</span></span>
+     <span class="task-icon"><span style="--delay:-${i*.4}s">${renderIcon(t.id,t.icon)}</span></span>
      <span class="task-main"><span class="task-name">${esc(t.name)}</span>
       <span class="task-sub">${finished?'已完成 · 点按可撤销':'完成后点这里打卡'}</span>
      </span>
-     <span class="points">${finished?'✓ +'+finished.delta:'+'+t.points+' ⭐'}</span>
+     <span class="points">${finished?`${ico('ui:check','xs')}<span>+${finished.delta}</span>`:`<span>+${t.points}</span>${ico('ui:star','xs')}`}</span>
     </button>`;
    }).join('')}</div>`;
  }).join('')||'<div class="empty">暂无任务，请在设置中添加。</div>';
+
  $('rewards').innerHTML=state.rewards.map(r=>{
   const ready=total>=r.cost;
   const ratio=Math.min(100,Math.round(total/r.cost*100));
   const shown=Math.min(total,r.cost);
   return `<div class="reward ${ready?'ready':''}">
-   <div class="reward-stage"><span class="reward-icon">${esc(r.icon)}</span></div>
-   <div class="reward-name">${esc(r.name)}</div>
-   <div class="cost">${r.cost} 积分</div>
-   <div class="reward-meter-wrap" aria-label="心愿达成进度 ${ratio}%">
-    <div class="reward-meter-meta"><span>${shown}/${r.cost}</span><span>${ready?'已达标':ratio+'%'}</span></div>
-    <div class="reward-meter"><div class="reward-meter-fill" style="width:${ratio}%"></div></div>
+   ${ready?'<span class="voucher-ribbon">可兑换</span>':''}
+   <div class="reward-top">
+    <div class="reward-stage"><span class="reward-icon">${renderIcon(r.id,r.icon)}</span></div>
+    <div class="reward-name">${esc(r.name)}</div>
+    <div class="cost">${r.cost} 积分</div>
+    <div class="reward-meter-wrap" aria-label="心愿达成进度 ${ratio}%">
+     <div class="reward-meter-meta"><span>${shown}/${r.cost}</span><span>${ready?'已达标':ratio+'%'}</span></div>
+     <div class="reward-meter"><div class="reward-meter-fill" style="width:${ratio}%"></div></div>
+    </div>
    </div>
-   <button data-reward="${esc(r.id)}" ${ready?'':'disabled'}>${ready?'✨ 兑换心愿':'还差 '+(r.cost-total)+' 分'}</button>
+   <div class="voucher-tear" aria-hidden="true"><span class="voucher-line"></span></div>
+   <div class="reward-stub">
+    <button data-reward="${esc(r.id)}" ${ready?'':'disabled'}>${ready?`${ico('ui:sparkle','xs')}<span>兑换心愿</span>`:`还差 ${r.cost-total} 分`}</button>
+   </div>
   </div>`;
  }).join('')||'<div class="empty">暂无奖励</div>';
+
  $('recent').innerHTML=recordsHTML(6);
+}
+
+/* SVG 微光彩纸粒子动画 (无裸 Emoji) */
+function burstParticles(anchorEl,count=16){
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const r=anchorEl.getBoundingClientRect();
+ const x=r.left+r.width/2,y=r.top+r.height/2;
+ const keys=['ui:star','ui:sparkle','ui:crown'];
+ for(let i=0;i<count;i++){
+  const p=document.createElement('i');p.className='particle';
+  p.innerHTML=renderIcon(keys[i%keys.length]);
+  p.style.left=(x-9)+'px';p.style.top=(y-9)+'px';
+  p.style.setProperty('--x',(Math.random()-.5)*240+'px');
+  p.style.setProperty('--y',(-36-Math.random()*155)+'px');
+  p.style.setProperty('--r',(Math.random()-.5)*220+'deg');
+  document.body.appendChild(p);setTimeout(()=>p.remove(),1100);
+ }
 }
 function celebrate(button,points){
  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const r=button.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
  const pop=document.createElement('span');pop.className='score-pop';
- pop.textContent='+'+points+' ⭐';pop.style.left=(x-30)+'px';pop.style.top=(y-20)+'px';
+ pop.innerHTML=`<span>+${points}</span>${ico('ui:star','md')}`;
+ pop.style.left=(x-36)+'px';pop.style.top=(y-22)+'px';
  document.body.appendChild(pop);setTimeout(()=>pop.remove(),1100);
- const types=THEMES[state.theme].particles;
- for(let i=0;i<18;i++){
-  const p=document.createElement('i');p.className='particle';p.textContent=types[i%types.length];
-  p.style.left=x+'px';p.style.top=y+'px';
-  p.style.setProperty('--x',(Math.random()-.5)*230+'px');
-  p.style.setProperty('--y',(-30-Math.random()*150)+'px');
-  p.style.setProperty('--r',(Math.random()-.5)*180+'deg');
-  document.body.appendChild(p);setTimeout(()=>p.remove(),1100);
- }
+ burstParticles(button,16);
 }
-$('tasks').onclick=e=>{
+
+$('weekStrip').onclick=e=>{
+ const btn=e.target.closest('[data-pick-day]');
+ if(!btn)return;
+ const d=btn.dataset.pickDay;
+ if(!dayOK(d)||d>today())return;
+ selected=d;render();
+};
+
+$('tasks').onclick=async e=>{
  const b=e.target.closest('[data-task]');
  if(!b||!editable())return;
  const t=state.tasks.find(t=>t.id===b.dataset.task);
@@ -2457,25 +3800,41 @@ $('tasks').onclick=e=>{
  const finished=activeEarns().find(l=>l.day===selected&&l.taskId===t.id);
  if(finished){
   if(balance()<finished.delta){toast('当前积分不足以扣回此次打卡分数，暂时不能撤销。');return;}
-  if(!confirm(`撤销“${t.name}”？\n将扣回当时获得的 ${finished.delta} 分。`))return;
+  const ok=await uiConfirm({
+   title:'撤销此次打卡',
+   message:`确认撤销“${t.name}”的打卡记录吗？`,
+   detail:`将扣回当时获得的 ${finished.delta} 分，撤销后可随时重新打卡。`,
+   icon:'ui:log-undo',tone:'danger',okText:'确认撤销',cancelText:'保留打卡'
+  });
+  if(!ok)return;
   addLog('undo',-finished.delta,'撤销打卡：'+finished.label,{target:finished.id,day:finished.day});
   save();render();toast('已撤销并扣回原分数');return;
  }
  addLog('earn',t.points,t.name,{taskId:t.id,day:selected});
+ const allDoneNow=computeMood()==='crown';
  const i=nextLine();
- encourage(i);celebrate(b,t.points);save();render();
- toast('打卡成功！获得 '+t.points+' 分 ⭐');
+ encourage(i,allDoneNow);
+ celebrate(b,t.points);
+ if(allDoneNow)burstParticles($('mascot'),18);
+ save();render();
+ toast(allDoneNow?`今日全部达成！获得 +${t.points} 分，金色荣耀皇冠已解锁`:`打卡成功！获得 +${t.points} 分`);
 };
-$('rewards').onclick=e=>{
+
+$('rewards').onclick=async e=>{
  const b=e.target.closest('[data-reward]');
  if(!b||!editable())return;
  const r=state.rewards.find(r=>r.id===b.dataset.reward);
- if(!r||balance()<r.cost)return;
- if(!confirm(`家长确认兑换“${r.name}”？\n扣除 ${r.cost} 分后剩余 ${balance()-r.cost} 分。\n记得和孩子约好兑现时间。`))return;
+ const cur=balance();
+ if(!r||cur<r.cost)return;
+ const ok=await uiRedeemConfirm(r,cur);
+ if(!ok)return;
  addLog('redeem',-r.cost,'兑换奖励：'+r.name,{rewardId:r.id});
- if(state.sound)playChime(false);
- save();render();toast('兑换成功，记得兑现小小心愿！');
+ if(state.sound)playChime(false,true);
+ burstParticles(b,22);
+ save();render();
+ toast(`心愿「${r.name}」兑换成功，记得和孩子约好兑现时间哦！`);
 };
+
 $('day').onchange=e=>{
  const v=e.target.value;
  if(!dayOK(v)||v>today()){e.target.value=selected;toast('请选择今天或之前的日期。');return;}
@@ -2483,9 +3842,12 @@ $('day').onchange=e=>{
 };
 $('todayBtn').onclick=()=>{selected=today();render()};
 
-/* 弹窗与家长功能 */
-function openModal(title,html){
- $('modalTitle').textContent=title;$('modalBody').innerHTML=html;
+/* =========================================================
+   7. 家长设置弹窗与业务操作
+   ========================================================= */
+function openModal(titleText,html,iconKey='ui:settings'){
+ $('modalTitle').innerHTML=`${ico(iconKey,'sm')}<span>${esc(titleText)}</span>`;
+ $('modalBody').innerHTML=html;
  if(!$('modal').open)$('modal').showModal();
  $('modalBody').scrollTop=0;
 }
@@ -2496,11 +3858,11 @@ $('modal').addEventListener('click',e=>{
 });
 $('settingsBtn').onclick=()=>showSettings('tasks');
 $('soundBtn').onclick=()=>showSettings('sound');
-$('historyBtn').onclick=()=>openModal('📒 全部积分记录',
- `<p class="note">按操作时间倒序显示，历史积分不随设置修改。</p><div class="records">${recordsHTML(state.logs.length)}</div>`);
+$('historyBtn').onclick=()=>openModal('全部积分记录',
+ `<p class="note">按操作时间倒序显示，历史积分不随设置修改。</p><div class="records">${recordsHTML(state.logs.length)}</div>`,'ui:history');
 
 $('deductBtn').onclick=()=>{
- openModal('➖ 家长自主扣分',`
+ openModal('家长自主扣分',`
   <p class="note">不指定扣分事项，原因可不填。建议先说明规则，温和沟通。</p>
   <p>当前可用积分：<strong>${balance()}</strong></p>
   <div class="field"><label for="minusAmount">扣除分数</label>
@@ -2511,13 +3873,19 @@ $('deductBtn').onclick=()=>{
   </div>
   <button id="confirmDeduct" class="danger full">确认扣分</button>
   <p class="note">最多扣除当前可用积分，不会扣成负分。</p>
- `);
- $('confirmDeduct').onclick=()=>{
+ `,'ui:deduct');
+ $('confirmDeduct').onclick=async()=>{
   if(!editable())return;
   const n=Number($('minusAmount').value),reason=$('minusReason').value.trim();
   if(!pointsOK(n)){toast('请输入 1～999999 的整数。');return;}
   if(n>balance()){toast('扣分不能超过当前可用积分。');return;}
-  if(!confirm(`确认扣除 ${n} 分${reason?'？\n原因：'+reason:'？'}`))return;
+  const ok=await uiConfirm({
+   title:'确认自主扣分',
+   message:`确认从当前可用积分中扣除 ${n} 分吗？`,
+   detail:reason?`记录原因：${reason}（扣分后余额 ${balance()-n} 分）`:`扣分后余额 ${balance()-n} 分，不会扣成负分。`,
+   icon:'ui:deduct',tone:'danger',okText:'确认扣分',cancelText:'取消'
+  });
+  if(!ok)return;
   addLog('deduct',-n,reason?'自主扣分：'+reason:'家长自主扣分');
   save();render();$('modal').close();toast('已扣除 '+n+' 分');
  };
@@ -2535,42 +3903,42 @@ function showSettings(tab){
    ${state[tab].map(item=>`<div class="edit-row">
     <input data-edit="${esc(item.id)}" data-field="name" value="${esc(item.name)}" maxlength="60" aria-label="名称">
     <input data-edit="${esc(item.id)}" data-field="${field}" value="${item[field]}" type="number" inputmode="numeric" min="1" max="999999" aria-label="分数">
-    <button class="danger" data-remove="${esc(item.id)}" aria-label="删除">×</button>
+    <button class="danger" data-remove="${esc(item.id)}" aria-label="删除">${ico('ui:close','xs')}</button>
    </div>`).join('')}
-   <button id="addItem" class="full">＋ 新增${isTask?'加分任务':'奖励'}</button>
+   <button id="addItem" class="full">${ico('ui:plus','xs')}<span>新增${isTask?'加分任务':'奖励'}</span></button>
    <p class="note">删除不会删除历史积分。已完成任务如需撤销，请先撤销再删除。</p>
   `;
  }else if(tab==='sound'){
   const t=THEMES[state.theme];
   html=`
    <div class="panel">
-    <h3>${t.icon} 当前：${t.name}主题</h3>
+    <h3>${ico('theme:'+state.theme,'sm')}<span>当前：${t.name}主题</span></h3>
     <p class="note">风格：${t.voiceStyle} · 每轮 20 句不重复。每个主题分别记录播放进度。</p>
     <label class="note" for="soundTheme">切换要设置的主题</label>
-    <select id="soundTheme" class="full">${Object.entries(THEMES).map(([k,v])=>`<option value="${k}" ${k===state.theme?'selected':''}>${v.icon} ${v.name}</option>`).join('')}</select>
+    <select id="soundTheme" class="full">${Object.entries(THEMES).map(([k,v])=>`<option value="${k}" ${k===state.theme?'selected':''}>${v.name}主题</option>`).join('')}</select>
    </div>
    <div class="actions">
-    <button id="toggleSound" class="${state.sound?'primary':''}">${state.sound?'🔊 打卡声音：开':'🔇 打卡声音：关'}</button>
-    <button id="stopSound">■ 停止语音</button>
+    <button id="toggleSound" class="${state.sound?'primary':''}">${ico(state.sound?'ui:sound-on':'ui:sound-off','xs')}<span>${state.sound?'打卡声音：开':'打卡声音：关'}</span></button>
+    <button id="stopSound">停止语音</button>
    </div>
    <div id="soundStatus" class="status" role="status" aria-live="polite">${esc(soundStatus)}</div>
    <div class="panel">
-    <h3>① 本主题提示音</h3>
-    <p class="note">四种主题使用不同旋律；无需网络或中文语音包。</p>
-    <button id="testChime" class="orange full">🔔 开启音频并测试${t.name}提示音</button>
+    <h3>1. 本主题温润乐器提示音</h3>
+    <p class="note">四种主题使用不同乐器音色与泛音和弦；无需网络或中文语音包。</p>
+    <button id="testChime" class="orange full">${ico('ui:bell','xs')}<span>开启音频并测试${t.name}提示音</span></button>
    </div>
    <div class="panel">
-    <h3>② 本主题中文 AI 朗读</h3>
+    <h3>2. 本主题中文 AI 朗读</h3>
     <select id="voiceSelect" class="full" aria-label="选择本主题中文声音"></select>
     <p id="voiceInfo" class="note"></p>
-    <button id="testSpeech" class="primary full">🗣️ 试听${t.name}鼓励语</button>
+    <button id="testSpeech" class="primary full">${ico('ui:mic','xs')}<span>试听${t.name}鼓励语</span></button>
     <p class="note">主题通过语速、语调和可用音色区分。若设备只有一个中文音色，仍会使用该音色；并非电影角色仿声。</p>
    </div>
    <div class="warning">
     如果无声：调高媒体音量，检查静音模式及蓝牙输出，并使用正常浏览器打开。
     提示音有声但朗读无声时，检查系统中文语音包或改用真人录音。
    </div>
-   <h3>③ ${t.name}主题 · 20句鼓励与真人录音</h3>
+   <h3>3. ${t.name}主题 · 20句鼓励与真人录音</h3>
    <p class="note">
     每个主题可分别上传20段录音，打卡时优先使用对应主题的录音。
     真人录音保留原本音色，不做变声；未上传的句子使用设备朗读。
@@ -2593,8 +3961,8 @@ function showSettings(tab){
    ${blocked?`<div class="warning">${esc(loadWarning)}</div>`:''}
    <p class="note">积分不自动清零。主题切换不会改变积分。数据保存在当前浏览器，不自动云同步。</p>
    <div class="actions">
-    <button id="exportData" class="primary">📤 导出积分备份</button>
-    <button id="importData">📥 导入积分备份</button>
+    <button id="exportData" class="primary">${ico('ui:export','xs')}<span>导出积分备份</span></button>
+    <button id="importData">${ico('ui:import','xs')}<span>导入积分备份</span></button>
    </div>
    <input id="backupInput" type="file" accept=".json,application/json" hidden>
    <p class="note">
@@ -2610,7 +3978,7 @@ function showSettings(tab){
    <p class="note">家长操作没有密码保护，建议家长陪同使用。请避免多个标签页同时打卡。</p>
   `;
  }
- openModal('⚙️ 家长设置',tabs+html);
+ openModal('家长设置',tabs+html,'ui:settings');
  $('modalBody').querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{
   stopVoice();showSettings(b.dataset.tab);
  });
@@ -2638,26 +4006,34 @@ function bindEdit(tab){
    save();render();toast('设置已更新');
   };
  });
- $('modalBody').querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{
+ $('modalBody').querySelectorAll('[data-remove]').forEach(b=>b.onclick=async()=>{
   if(!editable())return;
   const item=state[tab].find(x=>x.id===b.dataset.remove);
-  if(!item||!confirm(`删除“${item.name}”？\n历史积分不会删除。`))return;
+  if(!item)return;
+  const ok=await uiConfirm({
+   title:'删除确认',
+   message:`确认删除“${item.name}”吗？`,
+   detail:'删除只移除该项目本身，历史已经获得的积分和成长记录不会被删除。',
+   icon:'ui:warn',tone:'danger',okText:'确认删除',cancelText:'取消'
+  });
+  if(!ok)return;
   state[tab]=state[tab].filter(x=>x.id!==item.id);
   save();render();showSettings(tab);
  });
  $('addItem').onclick=()=>showAdd(tab);
 }
+
 function showAdd(tab){
  const task=tab==='tasks';
- openModal('＋ 新增'+(task?'任务':'奖励'),`
+ openModal('新增'+(task?'任务':'奖励'),`
   <div class="field"><label for="newName">名称</label><input id="newName" maxlength="60"></div>
   <div class="field"><label for="newPoints">${task?'完成加几分':'兑换所需积分'}</label>
    <input id="newPoints" type="number" inputmode="numeric" min="1" max="999999" value="${task?2:100}">
   </div>
-  <div class="field"><label for="newIcon">图标（建议一个表情）</label><input id="newIcon" maxlength="12" value="${task?'🌟':'🎁'}"></div>
+  <div class="field"><label for="newIcon">图标（可填一个表情符号）</label><input id="newIcon" maxlength="12" value="${task?'🌟':'🎁'}"></div>
   ${task?`<div class="field"><label for="newGroup">分组</label><select id="newGroup">${GROUPS.map(g=>`<option>${g}</option>`).join('')}</select></div>`:''}
   <div class="actions"><button id="backSettings">返回</button><button id="saveNew" class="primary">添加</button></div>
- `);
+ `,'ui:plus');
  $('backSettings').onclick=()=>showSettings(tab);
  $('saveNew').onclick=()=>{
   if(!editable())return;
@@ -2714,13 +4090,20 @@ function bindSound(){
   b.onclick=async()=>{
    const i=Number(b.dataset.deleteClip),key=clipKey(theme,i);
    if(!clipURLs.has(key)){toast('这一句还没有录音。');return;}
-   if(!confirm('移除这一句真人录音，改用本主题中文朗读？'))return;
+   const ok=await uiConfirm({
+    title:'移除真人录音',
+    message:'确认移除这一句真人录音吗？',
+    detail:'移除后打卡到该句时将自动改用本主题中文朗读。',
+    icon:'ui:sound-off',tone:'danger',okText:'确认移除',cancelText:'保留'
+   });
+   if(!ok)return;
    stopVoice();URL.revokeObjectURL(clipURLs.get(key));clipURLs.delete(key);clipMemoryOnly.delete(key);refreshClipRows();
    try{await clipOp('delete',key);toast('录音已移除')}
    catch(e){toast('本次已移除，但存储删除失败，重新打开时可能恢复。')}
   };
  });
 }
+
 function download(text,name){
  const blob=new Blob([text],{type:'application/json;charset=utf-8'});
  const url=URL.createObjectURL(blob),a=document.createElement('a');
@@ -2728,6 +4111,7 @@ function download(text,name){
  setTimeout(()=>URL.revokeObjectURL(url),60000);
  toast('已发起导出，请确认文件已保存到手机。');
 }
+
 function bindData(){
  $('exportData').onclick=()=>download(JSON.stringify(state,null,2),'安隽言四主题打卡备份-'+today()+'.json');
  $('importData').onclick=()=>$('backupInput').click();
@@ -2737,24 +4121,36 @@ function bindData(){
  };
  $('backupInput').onchange=async e=>{
   const file=e.target.files[0];if(!file)return;
+  e.target.value='';
   let incoming;
   try{
    if(file.size>30*1024*1024)throw new Error('文件过大');
    incoming=JSON.parse(await file.text());
    if(!validate(incoming))throw new Error('备份格式或积分记录校验失败');
-  }catch(err){alert('导入失败：'+err.message+'\n当前数据未改变。');return;}
-  if(!confirm('导入将覆盖当前任务、奖励和积分记录，真人录音保留。\n确认继续？'))return;
+  }catch(err){
+   await uiAlert({title:'备份导入失败',message:err.message+'，当前数据未发生任何改变。',icon:'ui:warn',tone:'danger'});
+   return;
+  }
+  const ok=await uiConfirm({
+   title:'确认导入积分备份',
+   message:'导入将覆盖当前的任务、奖励与积分记录。',
+   detail:'本机已上传的真人录音会完整保留。确认继续导入吗？',
+   icon:'ui:import',tone:'gold',okText:'确认导入',cancelText:'取消'
+  });
+  if(!ok)return;
   stopVoice();state=normalize(incoming);blocked=false;loadWarning='';selected=today();
   save();applyTheme();render();showSettings('data');toast('备份已导入');
  };
- $('resetData').onclick=()=>{
-  if(prompt('将清除全部积分与所有打卡、扣分、兑换记录。\n保留任务、奖励、主题和真人录音。\n请输入“清零”确认：')!=='清零')return;
+ $('resetData').onclick=async()=>{
+  const ok=await uiResetPrompt();
+  if(!ok)return;
   stopVoice();state.logs=[];
   for(const k of Object.keys(THEMES))state.voiceCycles[k]={queue:[],last:-1};
   blocked=false;loadWarning='';selected=today();
   save();render();showSettings('data');toast('积分与打卡记录已清零');
  };
 }
+
 window.addEventListener('storage',e=>{
  if(e.key!==KEY)return;
  if(!e.newValue){
@@ -2775,7 +4171,7 @@ document.addEventListener('visibilitychange',()=>{
  else{refreshVoices();render()}
 });
 applyTheme();render();
-if(loadWarning)setTimeout(()=>alert(loadWarning),200);
+if(loadWarning)setTimeout(()=>uiAlert({title:'数据读取提醒',message:loadWarning,icon:'ui:warn',tone:'danger'}),200);
 </script>
 </body>
 </html>
