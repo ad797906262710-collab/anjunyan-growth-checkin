@@ -306,9 +306,9 @@ input:focus,select:focus,textarea:focus{
   font-size:11.5px;
   font-weight:600;
   color:var(--muted);
-  display:flex;
-  align-items:center;
-  gap:6px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
 }
 .top-actions{
   display:flex;
@@ -344,8 +344,86 @@ input:focus,select:focus,textarea:focus{
   backdrop-filter:blur(10px);
   white-space:nowrap;
 }
+.sync-pill{
+  background:var(--card);
+  border:1px solid rgba(118,126,118,.26);
+  border-radius:999px;
+  padding:5px 10px;
+  height:34px;
+  font-size:11.5px;
+  font-weight:750;
+  color:var(--muted);
+  box-shadow:var(--highlight),var(--shadow-sm);
+  backdrop-filter:blur(10px);
+  white-space:nowrap;
+  gap:5px;
+}
+.sync-dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#A8B2AA;
+  flex-shrink:0;
+  transition:background-color .25s ease,box-shadow .25s ease;
+}
+.sync-pill[data-phase="connecting"],
+.sync-pill[data-phase="syncing"]{
+  color:#186F66;
+  border-color:rgba(24,132,120,.34);
+  background:rgba(232,248,244,.94);
+}
+.sync-pill[data-phase="connecting"] .sync-dot,
+.sync-pill[data-phase="syncing"] .sync-dot{
+  background:#22A699;
+  box-shadow:0 0 0 3px rgba(34,166,153,.24);
+  animation:syncBreath 1.25s ease-in-out infinite;
+}
+.sync-pill[data-phase="online"]{
+  color:#14684D;
+  border-color:rgba(29,144,104,.34);
+  background:rgba(233,248,240,.94);
+}
+.sync-pill[data-phase="online"] .sync-dot{
+  background:#1E9E6E;
+  box-shadow:0 0 0 3px rgba(30,158,110,.2);
+}
+.sync-pill[data-phase="offline"]{
+  color:#8A5610;
+  border-color:rgba(217,138,26,.4);
+  background:rgba(253,245,222,.95);
+}
+.sync-pill[data-phase="offline"] .sync-dot{
+  background:#DF9420;
+  box-shadow:0 0 0 3px rgba(223,148,32,.22);
+}
+.sync-pill[data-phase="error"]{
+  color:var(--danger-ink);
+  border-color:var(--danger-line);
+  background:rgba(253,240,236,.96);
+}
+.sync-pill[data-phase="error"] .sync-dot{
+  background:#D14B36;
+  box-shadow:0 0 0 3px rgba(209,75,54,.22);
+}
+.sync-pending-badge{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:16px;
+  height:16px;
+  padding:0 4px;
+  border-radius:999px;
+  background:#D98A1A;
+  color:#FFFDF8;
+  font-size:10px;
+  font-weight:850;
+  font-variant-numeric:tabular-nums;
+  line-height:1;
+}
+.sync-pill .sync-text-desktop{display:inline}
+.sync-pill .sync-text-mobile{display:none}
 @media(hover:hover){
-  .icon-pill:hover,.manage-pill:hover{
+  .icon-pill:hover,.manage-pill:hover,.sync-pill:hover{
     transform:translateY(-1px);
     border-color:var(--role-line-strong);
   }
@@ -1602,18 +1680,266 @@ dialog[open]{animation:modalIn .22s cubic-bezier(.2,.9,.3,1.1)}
 
 /* 家庭管理弹窗内对象切换 & 二级标签 */
 .mgr-targets{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;
   padding:5px;background:var(--role-soft);border:1px solid var(--role-line);
   border-radius:16px;margin-bottom:12px;
 }
 .mgr-target-btn{
-  border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:800;
-  padding:8px 4px;border-radius:12px;gap:4px;white-space:nowrap;
+  border:0;background:transparent;color:var(--muted);font-size:11.5px;font-weight:800;
+  padding:8px 4px;border-radius:12px;gap:4px;white-space:nowrap;min-width:0;
 }
 .mgr-target-btn.active{
   background:var(--card-solid);color:var(--ink);
   box-shadow:0 4px 12px -4px rgba(24,48,38,.2);
 }
+.mgr-target-dot{
+  width:6px;height:6px;border-radius:50%;background:#A8B2AA;flex-shrink:0;
+}
+.mgr-target-dot[data-phase="online"]{background:#1E9E6E}
+.mgr-target-dot[data-phase="connecting"],
+.mgr-target-dot[data-phase="syncing"]{background:#22A699}
+.mgr-target-dot[data-phase="offline"]{background:#DF9420}
+.mgr-target-dot[data-phase="error"]{background:#D14B36}
+
+/* =========================================================
+   双手机实时云同步面板、3 分钟清单手风琴与 10 秒扫码绑定向导
+   ========================================================= */
+.sync-prefill-tip{
+  display:flex;align-items:flex-start;gap:9px;
+  padding:10px 13px;margin:0 0 11px;border-radius:15px;
+  background:linear-gradient(145deg,rgba(255,250,235,.96),rgba(244,250,245,.94));
+  border:1.5px solid rgba(47,125,99,.28);
+  box-shadow:var(--highlight);
+  font-size:12px;line-height:1.6;color:var(--ink);font-weight:650;
+}
+.sync-prefill-tip .ico{color:var(--role-acc);flex-shrink:0;margin-top:2px}
+.sync-prefill-tip code{
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11.5px;
+  background:rgba(47,125,99,.12);color:var(--role-acc);padding:1px 6px;border-radius:6px;font-weight:800;
+}
+.sync-status-card{
+  background:linear-gradient(145deg,rgba(255,253,247,.97),var(--role-soft2));
+  border:1.5px solid var(--role-line);
+  border-radius:18px;
+  padding:14px 15px;
+  margin:0 0 12px;
+  box-shadow:var(--highlight),var(--shadow-sm);
+}
+.sync-status-card[data-phase="online"]{
+  border-color:rgba(30,158,110,.36);
+  background:linear-gradient(145deg,rgba(255,253,248,.98),rgba(233,248,240,.92));
+}
+.sync-status-card[data-phase="offline"]{
+  border-color:rgba(217,138,26,.42);
+  background:linear-gradient(145deg,rgba(255,252,243,.98),rgba(253,244,218,.9));
+}
+.sync-status-card[data-phase="error"]{
+  border-color:var(--danger-line);
+  background:linear-gradient(145deg,rgba(255,252,250,.98),rgba(253,240,236,.92));
+}
+.sync-status-top{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+.sync-status-main{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
+.sync-status-lamp{
+  width:11px;height:11px;border-radius:50%;background:#A8B2AA;flex-shrink:0;margin-top:2px;
+}
+.sync-status-card[data-phase="online"] .sync-status-lamp{background:#1E9E6E;box-shadow:0 0 0 4px rgba(30,158,110,.18)}
+.sync-status-card[data-phase="connecting"] .sync-status-lamp,
+.sync-status-card[data-phase="syncing"] .sync-status-lamp{background:#22A699;box-shadow:0 0 0 4px rgba(34,166,153,.2);animation:syncBreath 1.2s ease-in-out infinite}
+.sync-status-card[data-phase="offline"] .sync-status-lamp{background:#DF9420;box-shadow:0 0 0 4px rgba(223,148,32,.2)}
+.sync-status-card[data-phase="error"] .sync-status-lamp{background:#D14B36;box-shadow:0 0 0 4px rgba(209,75,54,.2)}
+.sync-status-title{font-size:14.5px;font-weight:850;color:var(--ink);line-height:1.3}
+.sync-status-detail{font-size:12px;color:var(--muted);line-height:1.5;margin-top:2px}
+.sync-mode-chip{
+  display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;
+  font-size:10.5px;font-weight:800;background:var(--card-solid);color:var(--role-acc);
+  border:1px solid var(--role-line);white-space:nowrap;
+}
+.sync-meta-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:11px;
+}
+.sync-meta-cell{
+  background:rgba(255,253,248,.82);border:1px solid var(--role-line);border-radius:12px;
+  padding:7px 9px;min-width:0;
+}
+.sync-meta-cell small{display:block;font-size:10.5px;color:var(--muted);font-weight:650}
+.sync-meta-cell strong{
+  display:block;font-size:12px;font-weight:800;color:var(--ink);margin-top:2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums;
+}
+.sync-voice-strip{
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px;
+  padding-top:10px;border-top:1px dashed var(--role-line);
+}
+.sync-voice-chip{
+  display:inline-flex;align-items:center;gap:4px;padding:3.5px 9px;border-radius:999px;
+  font-size:11px;font-weight:750;background:var(--card-solid);color:var(--muted);
+  border:1px solid var(--role-line);
+}
+.sync-voice-chip.has-voice{
+  background:var(--role-soft);color:var(--role-acc);border-color:var(--role-line-strong);
+}
+
+.sync-guide{
+  border-radius:16px;background:rgba(255,252,242,.92);border:1px solid var(--warn-line);
+  margin:11px 0;overflow:hidden;
+}
+.sync-guide summary{
+  list-style:none;cursor:pointer;padding:11px 14px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font-size:13px;font-weight:800;color:var(--warn-ink);user-select:none;
+}
+.sync-guide summary::-webkit-details-marker{display:none}
+.sync-guide[open] .guide-chev{transform:rotate(180deg)}
+.guide-chev{transition:transform .2s ease;color:var(--warn-ink)}
+.sync-guide-body{padding:0 14px 13px;border-top:1px dashed var(--warn-line)}
+.sync-step-list{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:9px}
+.sync-step-item{
+  display:flex;align-items:flex-start;gap:9px;font-size:12px;line-height:1.62;color:var(--ink);
+}
+.sync-step-num{
+  width:20px;height:20px;border-radius:50%;flex-shrink:0;margin-top:1px;
+  background:linear-gradient(135deg,var(--gold-light),var(--role-gold));
+  color:var(--gold-ink);font-size:11px;font-weight:900;display:grid;place-items:center;
+}
+.sync-copy-inline{
+  display:inline-flex;align-items:center;gap:4px;margin-top:5px;margin-right:6px;
+  padding:4px 9px;border-radius:999px;font-size:11px;font-weight:750;
+  background:var(--card-solid);color:var(--role-acc);border:1px solid var(--role-line-strong);
+}
+.sync-copy-inline code{
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:10.5px;
+  background:var(--role-soft);padding:1px 5px;border-radius:6px;color:var(--ink);
+}
+
+.sync-form-card{
+  background:rgba(255,253,248,.94);border:1.5px solid var(--role-line);
+  border-radius:18px;padding:14px 15px;margin:11px 0;
+  box-shadow:var(--highlight),var(--shadow-sm);backdrop-filter:blur(10px);
+}
+.sync-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.pwd-wrap{position:relative;display:flex;align-items:center}
+.pwd-wrap input{width:100%;padding-right:42px}
+.pwd-eye-btn{
+  position:absolute;right:5px;top:50%;transform:translateY(-50%);
+  width:32px;height:32px;padding:0;border-radius:9px;border:0;
+  background:transparent;color:var(--muted);
+}
+.pwd-eye-btn:hover{color:var(--role-acc);background:var(--role-soft)}
+.field-hint{font-size:11px;color:var(--muted);line-height:1.5;margin-top:2px}
+.sync-toggle-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 12px;border-radius:13px;background:var(--role-soft2);
+  border:1px solid var(--role-line);margin:12px 0;cursor:pointer;
+}
+.sync-toggle-copy{min-width:0;flex:1}
+.sync-toggle-copy strong{display:flex;align-items:flex-start;gap:6px;font-size:12.5px;font-weight:800;color:var(--ink);line-height:1.45}
+.sync-toggle-copy strong .ico{flex-shrink:0;margin-top:2px}
+.sync-toggle-copy small{display:block;font-size:11px;color:var(--muted);margin-top:2px;line-height:1.45}
+.switch-input{
+  position:relative;width:42px;height:24px;flex-shrink:0;appearance:none;-webkit-appearance:none;
+  background:rgba(99,112,104,.28);border-radius:999px;border:0;padding:0;cursor:pointer;
+  transition:background-color .2s ease;
+}
+.switch-input::after{
+  content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;
+  background:#FFFDF8;box-shadow:0 2px 5px rgba(0,0,0,.22);transition:transform .2s ease;
+}
+.switch-input:checked{background:var(--role-acc)}
+.switch-input:checked::after{transform:translateX(18px)}
+.sync-feedback{
+  margin-top:10px;padding:9px 12px;border-radius:12px;font-size:12px;line-height:1.55;font-weight:650;
+}
+.sync-feedback.is-ok{background:#E8F6EE;color:#14684D;border:1px solid rgba(30,158,110,.32)}
+.sync-feedback.is-err{background:var(--danger-bg);color:var(--danger-ink);border:1px solid var(--danger-line)}
+.sync-feedback.is-info{background:var(--role-soft);color:var(--role-acc);border:1px solid var(--role-line)}
+
+.sync-bind-card{
+  background:linear-gradient(155deg,rgba(255,253,246,.98),rgba(255,244,212,.88));
+  border:1.5px solid rgba(224,158,42,.52);
+  border-radius:20px;padding:15px;margin:13px 0 4px;
+  box-shadow:var(--highlight),0 12px 26px -14px rgba(196,130,22,.34);
+  transition:opacity .22s ease,filter .22s ease;
+}
+.sync-bind-card.is-locked{
+  background:var(--role-soft2);border-color:var(--role-line);
+  box-shadow:none;opacity:.76;
+}
+.sync-bind-lock-tip{
+  display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:13px;
+  background:rgba(255,253,248,.88);border:1px dashed var(--role-line-strong);
+  font-size:12px;color:var(--muted);line-height:1.55;margin-top:8px;
+}
+.sync-role-tabs{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0;
+}
+.sync-role-tab{
+  padding:8px 6px;border-radius:12px;font-size:11.5px;font-weight:800;
+  background:rgba(255,253,248,.88);color:var(--muted);border:1.5px solid var(--role-line);
+  flex-direction:column;gap:2px;
+}
+.sync-role-tab small{font-size:10px;font-weight:650;opacity:.78;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.sync-role-tab.active{
+  background:var(--card-solid);color:var(--role-acc);border-color:var(--role-acc);
+  box-shadow:0 6px 14px -8px rgba(24,78,64,.3);
+}
+.qr-showcase{
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  margin:12px 0;padding:14px;border-radius:18px;
+  background:rgba(255,253,248,.92);border:1px solid rgba(218,150,36,.34);
+}
+.qr-frame{
+  width:224px;max-width:100%;aspect-ratio:1/1;padding:12px;border-radius:18px;
+  background:#FFFDF7;border:2px solid rgba(218,150,36,.44);
+  box-shadow:0 10px 24px -10px rgba(176,118,22,.28),inset 0 0 0 4px rgba(255,244,208,.45);
+  display:grid;place-items:center;
+}
+.qr-frame svg{width:100%;height:100%;display:block;border-radius:8px}
+.qr-caption{
+  display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;
+  font-size:11px;font-weight:800;background:var(--role-soft);color:var(--role-acc);
+}
+.qr-caption.is-auto{background:#FDF3DA;color:#925B10;border:1px solid rgba(218,150,36,.35)}
+.qr-url-preview{
+  width:100%;font-size:11px;color:var(--muted);background:var(--role-soft2);
+  border:1px solid var(--role-line);border-radius:10px;padding:7px 10px;
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;
+}
+.pwa-steps{
+  margin-top:12px;padding:11px 12px;border-radius:14px;
+  background:rgba(255,253,248,.85);border:1px solid var(--role-line);
+}
+.pwa-steps-title{
+  display:flex;align-items:center;gap:6px;font-size:12px;font-weight:850;color:var(--ink);margin-bottom:7px;
+}
+.pwa-steps ol{margin:0;padding-left:18px;font-size:11.5px;line-height:1.68;color:var(--muted)}
+.pwa-steps li strong{color:var(--ink)}
+
+/* 顶部远端实时同步到达轻提示条 */
+.sync-bind-card h3{align-items:flex-start}
+.sync-bind-card h3 .ico{flex-shrink:0;margin-top:2px}
+#syncBanner{
+  position:fixed;z-index:3050;left:50%;top:calc(58px + env(safe-area-inset-top));
+  transform:translate(-50%,-18px) scale(.96);opacity:0;pointer-events:none;
+  transition:opacity .26s ease,transform .32s cubic-bezier(.2,.88,.3,1.12);
+  display:inline-flex;align-items:center;gap:7px;
+  padding:9px 16px;border-radius:999px;max-width:min(92vw,520px);
+  background:rgba(255,252,243,.96);color:var(--ink);
+  border:1.5px solid rgba(30,158,110,.45);
+  box-shadow:0 14px 32px -10px rgba(24,62,48,.3),inset 0 1px 0 rgba(255,255,255,.95);
+  backdrop-filter:blur(12px);
+  font-size:12.5px;font-weight:750;line-height:1.4;
+}
+#syncBanner.show{opacity:1;transform:translate(-50%,0) scale(1)}
+#syncBanner .sync-banner-dot{
+  width:8px;height:8px;border-radius:50%;background:#1E9E6E;flex-shrink:0;
+  box-shadow:0 0 0 3px rgba(30,158,110,.22);
+}
+
+/* 远端星光到达金色微光脉冲 */
+.star-pulse{animation:starPulse .95s cubic-bezier(.2,.85,.32,1.15)}
 .mgr-subtabs{
   display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-bottom:14px;
 }
@@ -1740,6 +2066,13 @@ dialog[open]{animation:modalIn .22s cubic-bezier(.2,.9,.3,1.1)}
 @keyframes rise{0%{transform:translateY(0) scale(.85);opacity:1}30%{transform:translateY(-26px) scale(1.12);opacity:1}100%{transform:translateY(-82px) scale(1);opacity:0}}
 @keyframes speechPop{0%{transform:scale(.98)}45%{transform:scale(1.016)}100%{transform:scale(1)}}
 @keyframes modalIn{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes syncBreath{0%,100%{opacity:.55;transform:scale(.88)}50%{opacity:1;transform:scale(1.22)}}
+@keyframes starPulse{
+  0%{transform:scale(1);box-shadow:0 0 0 0 rgba(239,169,52,.55)}
+  35%{transform:scale(1.08);box-shadow:0 0 0 10px rgba(239,169,52,.22),0 0 22px rgba(239,169,52,.52)}
+  70%{transform:scale(.99);box-shadow:0 0 0 15px rgba(239,169,52,0)}
+  100%{transform:scale(1);box-shadow:none}
+}
 
 /* =========================================================
    多视口响应式精细调优 (Desktop / 390px / 360px)
@@ -1758,6 +2091,10 @@ dialog[open]{animation:modalIn .22s cubic-bezier(.2,.9,.3,1.1)}
   .brand-date{font-size:11px}
   .icon-pill{padding:5px 8px;height:32px;min-width:34px}
   .manage-pill{font-size:11.5px;padding:5px 10px;height:32px}
+  .sync-pill{font-size:11px;padding:4px 8px;height:32px;gap:4px}
+  .sync-pill .sync-text-desktop{display:none}
+  .sync-pill .sync-text-mobile{display:inline}
+  .top-actions{gap:5px}
   .seat-dock{gap:5px;padding:5px;border-radius:19px}
   .seat-btn{padding:7px 3px 8px;border-radius:14px;gap:3px}
   .seat-avatar-wrap{width:34px;height:34px;border-radius:11px}
@@ -1826,16 +2163,28 @@ dialog[open]{animation:modalIn .22s cubic-bezier(.2,.9,.3,1.1)}
   .family-hero-title{font-size:18.5px}
   .trio-chip{width:50px;height:50px;border-radius:15px}
   .trio-chip svg{width:40px;height:40px}
-  .mgr-targets{gap:4px;padding:4px}
-  .mgr-target-btn{font-size:11px;padding:7px 2px}
+  .mgr-targets{display:flex;flex-wrap:wrap;gap:4px;padding:4px}
+  .mgr-target-btn{flex:1 1 calc(33.33% - 6px);font-size:11px;padding:7px 4px}
+  .sync-grid-2{grid-template-columns:1fr}
+  .sync-meta-grid{grid-template-columns:1fr 1fr}
+  .sync-role-tabs{grid-template-columns:1fr}
+  .qr-frame{width:206px}
   .mgr-subtabs{gap:4px}
   .mgr-subtab{font-size:11px;padding:7px 2px}
   .edit-row-task{grid-template-columns:1fr 56px 54px 34px;gap:5px}
 }
 @media(max-width:372px){
   .wrap{padding:10px 10px 22px}
-  .brand-title{font-size:15.5px}
-  .manage-pill{font-size:11px;padding:5px 8px}
+  .brand-emblem{width:34px;height:34px;border-radius:11px}
+  .brand-emblem svg{width:24px;height:24px}
+  .brand-title{font-size:14.5px}
+  .brand-date{font-size:10px}
+  .top{gap:6px}
+  .top-actions{gap:4px}
+  .sync-pill{font-size:10.5px;padding:4px 7px;height:30px}
+  .sync-pill .ico{display:none}
+  .icon-pill{padding:4px 7px;height:30px;min-width:30px}
+  .manage-pill{font-size:10.5px;padding:4px 8px;height:30px}
   .seat-name{font-size:11px}
   .seat-stars{font-size:9.5px;padding:1px 4.5px}
   .mascot{width:82px;height:82px}
@@ -1871,6 +2220,7 @@ dialog[open]{animation:modalIn .22s cubic-bezier(.2,.9,.3,1.1)}
       </div>
     </div>
     <div class="top-actions">
+      <button id="syncStatusPill" class="sync-pill" type="button" data-phase="unconfigured" title="双手机实时云同步设置" aria-label="打开双手机实时云同步设置"></button>
       <button id="quickSoundBtn" class="icon-pill" type="button" title="点击静音/开音，长按进入语音设置" aria-label="一键切换声音开关"></button>
       <button id="settingsBtn" class="manage-pill" type="button"></button>
     </div>
@@ -2005,8 +2355,8 @@ dialog[open]{animation:modalIn .22s cubic-bezier(.2,.9,.3,1.1)}
   </div>
 
   <p class="footer">
-    晨光暖林 · 家庭绘本手账 v4 · 零外链纯本地运行<br>
-    一家三口的成长记录与真人鼓励语音均安全保存在本机浏览器，可在「家庭管理」随时导出备份。
+    晨光暖林 · 家庭绘本手账 v5 · 纯本地离线与双手机实时云同步<br>
+    一家三口的成长记录与真人鼓励语音均安全保存在本机浏览器，开启「双机同步」即可实现全家多手机毫秒级实时联动。
   </p>
 </main>
 
@@ -2022,9 +2372,11 @@ dialog[open]{animation:modalIn .22s cubic-bezier(.2,.9,.3,1.1)}
   <div id="promptBody" class="prompt-body"></div>
 </dialog>
 
+<div id="syncBanner" role="status" aria-live="polite"></div>
 <div id="toast" role="status"></div>
 <audio id="voicePlayer" preload="auto" playsinline></audio>
 
+<script src="./sync-engine.js"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -2588,7 +2940,34 @@ const SVG_ICONS={
    <path d="M16 12v6.2M16 21.8v.4" stroke="var(--danger-ink)" stroke-width="2.5" stroke-linecap="round"/>`,
   'ui:chevron-right':`<path d="M12.5 8.5L20 16l-7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`,
   'ui:chevron-down':`<path d="M8.5 12.5L16 20l7.5-7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`,
-  'ui:arrow-right':`<path d="M7 16h18M19 10l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`
+  'ui:arrow-right':`<path d="M7 16h18M19 10l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`,
+  'ui:cloud':`<path d="M9.5 24h13.5a5.5 5.5 0 0 0 .8-10.9A7.5 7.5 0 0 0 9.6 11a5.8 5.8 0 0 0-.1 13z" fill="var(--role-ico-fill)" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>`,
+  'ui:cloud-check':`<path d="M9.5 24h13.5a5.5 5.5 0 0 0 .8-10.9A7.5 7.5 0 0 0 9.6 11a5.8 5.8 0 0 0-.1 13z" fill="var(--role-ico-fill)" stroke="var(--role-acc)" stroke-width="1.9" stroke-linejoin="round"/>
+   <path d="M12.5 17.5l2.5 2.6 5.2-5.2" fill="none" stroke="var(--role-acc)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>`,
+  'ui:cloud-off':`<path d="M9.5 24h13a5.2 5.2 0 0 0 1-10.3A7.2 7.2 0 0 0 10.2 11a5.6 5.6 0 0 0-.7 13z" fill="var(--warn-bg)" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+   <path d="M7 7l18 18" stroke="var(--danger-ink)" stroke-width="2.2" stroke-linecap="round"/>`,
+  'ui:sync':`<path d="M23.5 12A8.5 8.5 0 0 0 8.8 10.5M8.5 20a8.5 8.5 0 0 0 14.7 1.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+   <path d="M24 7.5V12h-4.5M8 24.5V20h4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`,
+  'ui:phone':`<rect x="9.5" y="4.5" width="13" height="23" rx="3.2" fill="var(--role-ico-fill)" stroke="var(--role-acc)" stroke-width="1.9"/>
+   <path d="M14 23.5h4" stroke="var(--role-acc)" stroke-width="2" stroke-linecap="round"/>
+   <path d="M16 11.2l1 2 2.2.3-1.6 1.5.4 2.2-2-1.1-2 1.1.4-2.2-1.6-1.5 2.2-.3z" fill="var(--role-gold)"/>`,
+  'ui:qr':`<rect x="5" y="5" width="8.5" height="8.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="2"/>
+   <rect x="18.5" y="5" width="8.5" height="8.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="2"/>
+   <rect x="5" y="18.5" width="8.5" height="8.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="2"/>
+   <rect x="8.2" y="8.2" width="2.2" height="2.2" fill="currentColor"/><rect x="21.7" y="8.2" width="2.2" height="2.2" fill="currentColor"/><rect x="8.2" y="21.7" width="2.2" height="2.2" fill="currentColor"/>
+   <path d="M18.5 18.5h3.5v3.5h-3.5zM23.5 23.5H27V27h-3.5zM23.5 18.5H27M18.5 24.5V27" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>`,
+  'ui:copy':`<rect x="11" y="9" width="14" height="17" rx="2.8" fill="var(--role-ico-fill)" stroke="currentColor" stroke-width="2"/>
+   <path d="M8.5 21H7.8A2.8 2.8 0 0 1 5 18.2V8.8A2.8 2.8 0 0 1 7.8 6h9.4A2.8 2.8 0 0 1 20 8.8v.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`,
+  'ui:eye':`<path d="M4.5 16s4.4-7 11.5-7 11.5 7 11.5 7-4.4 7-11.5 7S4.5 16 4.5 16z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+   <circle cx="16" cy="16" r="3.4" fill="currentColor"/>`,
+  'ui:eye-off':`<path d="M4.5 16s4.4-7 11.5-7c2.4 0 4.5.8 6.3 1.9M27.5 16s-4.4 7-11.5 7c-2.4 0-4.5-.8-6.3-1.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+   <path d="M6.5 6.5l19 19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>`,
+  'ui:sql':`<ellipse cx="16" cy="9" rx="9.5" ry="3.8" fill="var(--role-ico-fill)" stroke="currentColor" stroke-width="1.9"/>
+   <path d="M6.5 9v14c0 2.1 4.3 3.8 9.5 3.8s9.5-1.7 9.5-3.8V9" fill="none" stroke="currentColor" stroke-width="1.9"/>
+   <path d="M6.5 16c0 2.1 4.3 3.8 9.5 3.8s9.5-1.7 9.5-3.8" fill="none" stroke="currentColor" stroke-width="1.7"/>`,
+  'ui:link':`<path d="M13.5 18.5l5-5M11 14.5l-2.8 2.8a4.2 4.2 0 1 0 6 6l2.8-2.8M21 17.5l2.8-2.8a4.2 4.2 0 1 0-6-6L15 11.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>`,
+  'ui:key':`<circle cx="11.5" cy="16" r="5.5" fill="var(--role-ico-fill)" stroke="currentColor" stroke-width="2"/>
+   <path d="M17 16h10M23 16v3.8M26.5 16v2.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>`
 };
 
 const EMOJI_TO_ICON={
@@ -3026,10 +3405,20 @@ function migrateLegacyToKid(legacy,prefsRaw){
   return kid;
 }
 
+function copySyncMeta(src,dst){
+  if(!src||typeof src!=='object'||!dst||typeof dst!=='object')return dst;
+  for(const k of Object.keys(src)){
+    if(k.startsWith('_')||k==='updatedAt'||k==='deletedAt'||k==='tombstones'||k==='syncMeta'){
+      if(src[k]!==undefined&&dst[k]===undefined)dst[k]=src[k];
+    }
+  }
+  return dst;
+}
+
 function normalizeMember(m,roleId){
   const base=freshMember(roleId);
   if(!m||typeof m!=='object')return base;
-  const tasks=Array.isArray(m.tasks)?m.tasks.filter(t=>t&&typeof t.id==='string'&&typeof t.name==='string'&&pointsOK(Number(t.points))).map(t=>({
+  const tasks=Array.isArray(m.tasks)?m.tasks.filter(t=>t&&typeof t.id==='string'&&typeof t.name==='string'&&pointsOK(Number(t.points))).map(t=>copySyncMeta(t,{
     id:String(t.id),
     name:String(t.name).slice(0,80),
     points:Number(t.points),
@@ -3038,7 +3427,7 @@ function normalizeMember(m,roleId){
     isBonus:!!t.isBonus
   })):base.tasks;
 
-  const wishes=Array.isArray(m.wishes)?m.wishes.filter(w=>w&&typeof w.id==='string'&&typeof w.name==='string'&&pointsOK(Number(w.cost))).map(w=>({
+  const wishes=Array.isArray(m.wishes)?m.wishes.filter(w=>w&&typeof w.id==='string'&&typeof w.name==='string'&&pointsOK(Number(w.cost))).map(w=>copySyncMeta(w,{
     id:String(w.id),
     name:String(w.name).slice(0,80),
     cost:Number(w.cost),
@@ -3054,7 +3443,7 @@ function normalizeMember(m,roleId){
     }
   }
 
-  const vouchers=Array.isArray(m.vouchers)?m.vouchers.filter(v=>v&&typeof v.id==='string'&&typeof v.name==='string').map(v=>({
+  const vouchers=Array.isArray(m.vouchers)?m.vouchers.filter(v=>v&&typeof v.id==='string'&&typeof v.name==='string').map(v=>copySyncMeta(v,{
     id:String(v.id),
     logId:String(v.logId||v.id),
     wishId:String(v.wishId||''),
@@ -3065,7 +3454,7 @@ function normalizeMember(m,roleId){
     fulfilledAt:typeof v.fulfilledAt==='string'&&!isNaN(Date.parse(v.fulfilledAt))?v.fulfilledAt:null
   })):[];
 
-  const history=Array.isArray(m.history)?m.history.filter(h=>h&&typeof h.id==='string'&&Number.isInteger(h.delta)).map(h=>({
+  const history=Array.isArray(m.history)?m.history.filter(h=>h&&typeof h.id==='string'&&Number.isInteger(h.delta)).map(h=>copySyncMeta(h,{
     id:String(h.id),
     type:['earn','undo','kudos','redeem','adjust_add','adjust_deduct'].includes(h.type)?h.type:'earn',
     delta:h.delta,
@@ -3083,7 +3472,7 @@ function normalizeMember(m,roleId){
 
   const vc=m.voiceCycle;
   const queue=Array.isArray(vc?.queue)&&vc.queue.every(i=>Number.isInteger(i)&&i>=0&&i<20)&&new Set(vc.queue).size===vc.queue.length?vc.queue:[];
-  return {
+  return copySyncMeta(m,{
     id:roleId,
     name:(typeof m.name==='string'&&m.name.trim())?m.name.trim().slice(0,24):base.name,
     points:Math.max(0,Number.isInteger(m.points)?m.points:0),
@@ -3096,7 +3485,7 @@ function normalizeMember(m,roleId){
     history,
     voiceCycle:{queue,last:Number.isInteger(vc?.last)&&vc.last>=0&&vc.last<20?vc.last:-1},
     voicePref:typeof m.voicePref==='string'?m.voicePref.slice(0,300):''
-  };
+  });
 }
 
 function validateV4(s){
@@ -3108,14 +3497,14 @@ function normalizeState(raw){
   if(!raw||typeof raw!=='object')return base;
   const members={};
   for(const id of MEMBER_IDS)members[id]=normalizeMember(raw.members?.[id],id);
-  const kudos=Array.isArray(raw.family?.kudos)?raw.family.kudos.filter(k=>k&&typeof k.id==='string'&&MEMBER_IDS.includes(k.from)&&MEMBER_IDS.includes(k.to)&&k.from!==k.to&&pointsOK(Number(k.points))).map(k=>({
+  const kudos=Array.isArray(raw.family?.kudos)?raw.family.kudos.filter(k=>k&&typeof k.id==='string'&&MEMBER_IDS.includes(k.from)&&MEMBER_IDS.includes(k.to)&&k.from!==k.to&&pointsOK(Number(k.points))).map(k=>copySyncMeta(k,{
     id:String(k.id),from:k.from,to:k.to,
     message:String(k.message||'真棒！').slice(0,160),
     points:Number(k.points),
     time:k.time||new Date().toISOString(),
     logId:String(k.logId||'')
   })):[];
-  const coopWishes=Array.isArray(raw.family?.coopWishes)?raw.family.coopWishes.filter(c=>c&&typeof c.id==='string'&&typeof c.name==='string'&&pointsOK(Number(c.target))).map(c=>({
+  const coopWishes=Array.isArray(raw.family?.coopWishes)?raw.family.coopWishes.filter(c=>c&&typeof c.id==='string'&&typeof c.name==='string'&&pointsOK(Number(c.target))).map(c=>copySyncMeta(c,{
     id:String(c.id),
     name:String(c.name).slice(0,80),
     target:Number(c.target),
@@ -3123,14 +3512,36 @@ function normalizeState(raw){
     achievedAt:typeof c.achievedAt==='string'&&!isNaN(Date.parse(c.achievedAt))?c.achievedAt:null
   })):base.family.coopWishes;
 
-  return {
+  const familyObj=copySyncMeta(raw.family,{kudos,coopWishes});
+  return copySyncMeta(raw,{
     version:4,
     familyTitle:(typeof raw.familyTitle==='string'&&raw.familyTitle.trim())?raw.familyTitle.trim().slice(0,36):base.familyTitle,
     activeSeat:SEAT_IDS.includes(raw.activeSeat)?raw.activeSeat:'kid',
     sound:raw.sound!==false,
     members,
-    family:{kudos,coopWishes}
-  };
+    family:familyObj
+  });
+}
+
+const PREFERRED_ROLE_KEY='anjunyan-preferred-role-v1';
+const VOICE_META_KEY='anjunyan-voice-meta-v1';
+const cloudSync=window.FamilyCloudSync||null;
+
+function getUrlRoleParam(){
+  try{
+    const r=new URLSearchParams(location.search).get('role');
+    return SEAT_IDS.includes(r)?r:null;
+  }catch(e){return null;}
+}
+function savePreferredRole(role){
+  if(!SEAT_IDS.includes(role))return;
+  try{localStorage.setItem(PREFERRED_ROLE_KEY,role);}catch(e){}
+}
+function readPreferredRole(){
+  try{
+    const r=localStorage.getItem(PREFERRED_ROLE_KEY);
+    return SEAT_IDS.includes(r)?r:null;
+  }catch(e){return null;}
 }
 
 let state=freshState(),blocked=false,loadWarning='',migratedFromLegacy=false;
@@ -3141,24 +3552,32 @@ let state=freshState(),blocked=false,loadWarning='',migratedFromLegacy=false;
       const parsed=JSON.parse(rawV4);
       if(!validateV4(parsed))throw new Error('v4 数据格式异常');
       state=normalizeState(parsed);
-      return;
-    }
-    const rawLegacy=localStorage.getItem(LEGACY_KEY);
-    if(rawLegacy){
-      const legacy=JSON.parse(rawLegacy);
-      if(validateLegacyV1(legacy)){
-        let prefs=null;
-        try{prefs=JSON.parse(localStorage.getItem(LEGACY_PREFS_KEY)||'null');}catch(e){}
-        const next=freshState();
-        next.members.kid=migrateLegacyToKid(legacy,prefs);
-        next.sound=legacy.sound!==false;
-        state=normalizeState(next);
-        migratedFromLegacy=true;
-        try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(e){}
-        return;
+    }else{
+      const rawLegacy=localStorage.getItem(LEGACY_KEY);
+      if(rawLegacy){
+        const legacy=JSON.parse(rawLegacy);
+        if(validateLegacyV1(legacy)){
+          let prefs=null;
+          try{prefs=JSON.parse(localStorage.getItem(LEGACY_PREFS_KEY)||'null');}catch(e){}
+          const next=freshState();
+          next.members.kid=migrateLegacyToKid(legacy,prefs);
+          next.sound=legacy.sound!==false;
+          state=normalizeState(next);
+          migratedFromLegacy=true;
+          try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(e){}
+        }else{
+          state=freshState();
+        }
+      }else{
+        state=freshState();
       }
     }
-    state=freshState();
+    const urlRole=getUrlRoleParam();
+    if(urlRole){
+      state.activeSeat=urlRole;
+      savePreferredRole(urlRole);
+      try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(e){}
+    }
   }catch(e){
     blocked=true;
     loadWarning='原有家庭手账数据无法读取，已暂停覆盖。请在「家庭管理 → 全家与数据」导入备份，或确认清零后开始。';
@@ -3482,6 +3901,57 @@ function resolveMemberVoiceURL(role,lineIdx=null){
 }
 function hasMemberVoice(role){return !!resolveMemberVoiceURL(role,null)}
 
+let voiceMetaMap=(function loadVoiceMeta(){
+  try{
+    const raw=localStorage.getItem(VOICE_META_KEY);
+    const parsed=raw?JSON.parse(raw):null;
+    return parsed&&typeof parsed==='object'?parsed:{};
+  }catch(e){return {};}
+})();
+function saveVoiceMeta(){
+  try{localStorage.setItem(VOICE_META_KEY,JSON.stringify(voiceMetaMap));}catch(e){}
+}
+function touchVoiceMeta(role,mimeType,updatedAt){
+  if(!MEMBER_IDS.includes(role))return;
+  voiceMetaMap[role]={
+    mimeType:mimeType||'audio/webm',
+    updatedAt:updatedAt||new Date().toISOString()
+  };
+  saveVoiceMeta();
+}
+async function getLocalVoiceBlob(role){
+  if(!MEMBER_IDS.includes(role))return null;
+  let blob=null;
+  try{blob=await clipOp('get',role);}catch(e){}
+  if((!(blob instanceof Blob)||!blob.size)&&role==='kid'){
+    try{blob=await clipOp('get','animal');}catch(e){}
+  }
+  if(!(blob instanceof Blob)||!blob.size)return null;
+  const meta=voiceMetaMap[role]||{};
+  return {
+    blob,
+    mimeType:blob.type||meta.mimeType||'audio/webm',
+    updatedAt:meta.updatedAt||(blob.lastModified?new Date(blob.lastModified).toISOString():new Date().toISOString())
+  };
+}
+async function saveLocalVoiceBlob(role,blob,meta={}){
+  if(!MEMBER_IDS.includes(role)||!(blob instanceof Blob)||!blob.size)return;
+  cacheClip(role,blob);
+  try{await clipOp('put',role,blob);}catch(e){}
+  touchVoiceMeta(role,meta?.mimeType||blob.type||'audio/webm',meta?.updatedAt||new Date().toISOString());
+}
+async function deleteLocalVoiceBlob(role){
+  if(!MEMBER_IDS.includes(role))return;
+  if(clipURLs.has(role)){URL.revokeObjectURL(clipURLs.get(role));clipURLs.delete(role);}
+  try{await clipOp('delete',role);}catch(e){}
+  if(role==='kid'&&clipURLs.has('animal')){
+    URL.revokeObjectURL(clipURLs.get('animal'));clipURLs.delete('animal');
+    try{await clipOp('delete','animal');}catch(e){}
+  }
+  delete voiceMetaMap[role];
+  saveVoiceMeta();
+}
+
 async function loadAllClips(){
   const keysToProbe=[...MEMBER_IDS,'animal'];
   for(let i=0;i<20;i++){
@@ -3495,7 +3965,8 @@ async function loadAllClips(){
     }catch(e){}
   }));
   clipsReady=true;
-  if($('modal').open&&mgrSubTab==='voice')renderSettingsModal();
+  if($('modal').open&&mgrSubTab==='voice'&&mgrTarget!=='sync')renderSettingsModal();
+  if($('modal').open&&mgrTarget==='sync')updateSyncPanelStatus();
 }
 loadAllClips();
 
@@ -3647,6 +4118,7 @@ function renderTopAndDock(){
   $('quickSoundBtn').setAttribute('aria-pressed',String(state.sound));
   $('settingsBtn').innerHTML=`${ico('ui:settings','xs')}<span>家庭管理</span>`;
   $('closeModal').innerHTML=ico('ui:close','xs');
+  renderSyncPill();
 
   const now=today();
   const familyTotal=getFamilyTotalEarned();
@@ -4346,9 +4818,12 @@ function sendFamilyKudos(fromRole,toRole,message,points,anchorEl){
     day:today(),time:nowISO,fromRole,kudosId
   });
   state.family.kudos.push({id:kudosId,from:fromRole,to:toRole,message,points,time:nowISO,logId});
+  cloudSync?.stampEntityMutation?.(state,toRole,'kudos',kudosId,false);
   if(state.sound)playChime(toRole,true);
   if(anchorEl)burstParticles(anchorEl,20);
-  save();render();
+  save();
+  cloudSync?.notifyLocalChange?.({slots:['meta','member_'+toRole],summary:`${fromM.name}夸了${toM.name} +${points}★`});
+  render();
   toast(`${fromM.name}夸了${toM.name}！+${points} ★ 已送达并登上夸夸墙`);
 }
 
@@ -4415,7 +4890,10 @@ $('tasks').onclick=async e=>{
       id:uid(),type:'undo',delta:-pts,label:'撤销打卡：'+task.name,
       day:selDay,time:new Date().toISOString(),taskId:task.id,targetId:activeEarn?.id
     });
-    save();render();toast(`已撤销并扣回 ${pts} ★`);
+    cloudSync?.stampTaskToggle?.(state,role,selDay,task.id,false);
+    save();
+    cloudSync?.notifyLocalChange?.({slots:['member_'+role],summary:`${member.name}撤销打卡「${task.name}」`});
+    render();toast(`已撤销并扣回 ${pts} ★`);
     return;
   }
 
@@ -4429,6 +4907,7 @@ $('tasks').onclick=async e=>{
     id:uid(),type:'earn',delta:task.points,label:task.name,
     day:selDay,time:nowISO,taskId:task.id
   });
+  cloudSync?.stampTaskToggle?.(state,role,selDay,task.id,true);
 
   const dpAfter=getMemberDayProgress(member,selDay);
   const nextRank=getRankInfo(role,member.totalEarned);
@@ -4446,7 +4925,9 @@ $('tasks').onclick=async e=>{
   }
   popScore(btn,task.points);
   if(newlyFull||rankedUp)burstParticles($('mascot'),22);
-  save();render();
+  save();
+  cloudSync?.notifyLocalChange?.({slots:['member_'+role],summary:`${member.name}完成打卡「${task.name}」+${task.points}★`});
+  render();
 
   if(rankedUp)toast(`段位晋升！${member.name}升级为「LV.${nextRank.level} ${nextRank.title}」(+${task.points} ★)`);
   else if(newlyFull)toast(`${member.name}今日核心目标 100% 满星达成！解锁金色荣耀皇冠`);
@@ -4469,10 +4950,13 @@ $('voucherWallet').onclick=async e=>{
   });
   if(!ok)return;
   voucher.fulfilledAt=new Date().toISOString();
+  cloudSync?.stampEntityMutation?.(state,member.id,'voucher',voucher.id,false);
   fulfilledAlbumOpen=true;
   if(state.sound)playChime(member.id,true);
   burstParticles(btn,22);
-  save();render();
+  save();
+  cloudSync?.notifyLocalChange?.({slots:['member_'+member.id],summary:`${member.name}的心愿「${voucher.name}」已盖圆梦章`});
+  render();
   toast(`「${voucher.name}」已盖上圆梦纪念章！`);
 };
 
@@ -4483,12 +4967,20 @@ $('rewards').onclick=async e=>{
     const wid=pinBtn.dataset.pinWish;
     if(!member.wishes.some(w=>w.id===wid))return;
     if(member.pinnedWishId===wid){
-      member.pinnedWishId=null;save();render();
+      member.pinnedWishId=null;
+      cloudSync?.stampEntityMutation?.(state,member.id,'pinnedWish',wid,false);
+      save();
+      cloudSync?.notifyLocalChange?.({slots:['member_'+member.id],summary:`${member.name}取消了置顶冲刺心愿`});
+      render();
       toast('已取消置顶，护照将自动追踪最接近的心愿');
     }else{
-      member.pinnedWishId=wid;save();render();
-      if(state.sound)playTapNote(member.id);
+      member.pinnedWishId=wid;
+      cloudSync?.stampEntityMutation?.(state,member.id,'pinnedWish',wid,false);
+      save();
       const w=member.wishes.find(x=>x.id===wid);
+      cloudSync?.notifyLocalChange?.({slots:['member_'+member.id],summary:`${member.name}置顶冲刺心愿「${w.name}」`});
+      render();
+      if(state.sound)playTapNote(member.id);
       toast(`已将「${w.name}」置顶为${member.name}的冲刺心愿！`);
     }
     return;
@@ -4510,9 +5002,12 @@ $('rewards').onclick=async e=>{
     id:logId,type:'redeem',delta:-wish.cost,label:'兑换心愿：'+wish.name,
     day:today(),time:nowISO,wishId:wish.id,voucherId
   });
+  cloudSync?.stampEntityMutation?.(state,member.id,'voucher',voucherId,false);
   if(state.sound)playChime(member.id,true);
   burstParticles(btn,22);
-  save();render();
+  save();
+  cloudSync?.notifyLocalChange?.({slots:['member_'+member.id],summary:`${member.name}兑换了心愿「${wish.name}」`});
+  render();
   toast(`兑换成功！「${wish.name}」礼券已放进上方待兑现票夹`);
 };
 
@@ -4565,7 +5060,14 @@ $('archiveLogs').onclick=async e=>{
     id:uid(),type:'undo',delta:-h.delta,label:'撤销记录：'+h.label,
     day:today(),time:new Date().toISOString(),targetId:h.id
   });
-  save();render();toast('已安全撤销该条记录');
+  if(h.type==='earn'&&h.day&&h.taskId)cloudSync?.stampTaskToggle?.(state,member.id,h.day,h.taskId,false);
+  cloudSync?.stampEntityMutation?.(state,member.id,'history',h.id,true);
+  if(h.type==='redeem'&&h.voucherId)cloudSync?.stampEntityMutation?.(state,member.id,'voucher',h.voucherId,true);
+  if(h.type==='kudos'&&h.kudosId)cloudSync?.stampEntityMutation?.(state,member.id,'kudos',h.kudosId,true);
+  save();
+  const undoSlots=h.type==='kudos'?['meta','member_'+member.id]:['member_'+member.id];
+  cloudSync?.notifyLocalChange?.({slots:undoSlots,summary:`撤销了${member.name}的记录「${h.label}」`});
+  render();toast('已安全撤销该条记录');
 };
 
 /* 全家福交互事件 */
@@ -4623,10 +5125,16 @@ $('familyView').onclick=async e=>{
     toM.points=Math.max(0,toM.points-item.points);
     toM.totalEarned=Math.max(0,toM.totalEarned-item.points);
     const h=toM.history.find(x=>x.kudosId===item.id||x.id===item.logId);
-    if(h)h.undone=true;
-    toM.history.push({id:uid(),type:'undo',delta:-item.points,label:'撤回家人夸夸：'+item.message,day:today(),time:new Date().toISOString()});
+    if(h){
+      h.undone=true;
+      cloudSync?.stampEntityMutation?.(state,item.to,'history',h.id,true);
+    }
+    toM.history.push({id:uid(),type:'undo',delta:-item.points,label:'撤回家人夸夸：'+item.message,day:today(),time:new Date().toISOString(),targetId:h?.id});
     state.family.kudos=state.family.kudos.filter(k=>k.id!==item.id);
-    save();render();toast('已撤回该条夸夸留言');
+    cloudSync?.stampEntityMutation?.(state,item.to,'kudos',item.id,true);
+    save();
+    cloudSync?.notifyLocalChange?.({slots:['meta','member_'+item.to],summary:`撤回了给${toM.name}的暖心夸夸`});
+    render();toast('已撤回该条夸夸留言');
     return;
   }
 
@@ -4642,15 +5150,701 @@ $('familyView').onclick=async e=>{
     });
     if(!ok)return;
     cw.achievedAt=new Date().toISOString();
+    cloudSync?.stampEntityMutation?.(state,'family','coopWish',cw.id,false);
     if(state.sound)playChime('kid',true);
     burstParticles(coopBtn,26);
-    save();render();
+    save();
+    cloudSync?.notifyLocalChange?.({slots:['meta'],summary:`全家盖章圆梦「${cw.name}」`});
+    render();
     toast(`恭喜全家圆梦「${cw.name}」！纪念邮戳已永久珍藏`);
   }
 };
 
 /* =========================================================
-   家庭管理专区弹窗 (安隽言 | 爸爸 | 妈妈 | 全家与数据)
+   双手机实时云同步 UI 状态、绑定向导与微动效引擎 (对接 window.FamilyCloudSync)
+   ========================================================= */
+const DEFAULT_CLOUD_CONFIG={
+  envId:'anjunyan-family-d8f7rc7ld970932f',
+  region:'ap-shanghai',
+  accessKey:'eyJhbGciOiJSUzI1NiIsImtpZCI6Ijg5NjRkZTlmLWRlYWMtNDIwZS1hOTM4LWEwMGY1NGFjMzJiMSJ9.eyJpc3MiOiJodHRwczovL2FuanVueWFuLWZhbWlseS1kOGY3cmM3bGQ5NzA5MzJmLmFwLXNoYW5naGFpLnRjYi1hcGkudGVuY2VudGNsb3VkYXBpLmNvbSIsInN1YiI6ImFub24iLCJhdWQiOiJhbmp1bnlhbi1mYW1pbHktZDhmN3JjN2xkOTcwOTMyZiIsImV4cCI6NDEwMDY5NjY4NiwiaWF0IjoxNzk3MDEzNDg2LCJub25jZSI6IjIzdzVfZGpYUlBxZkFLM2pfMy1CalEiLCJhdF9oYXNoIjoiMjN3NV9kalhSUHFmQUszal8zLUJqUSIsIm5hbWUiOiJBbm9ueW1vdXMiLCJzY29wZSI6ImFub255bW91cyIsInByb2plY3RfaWQiOiJhbmp1bnlhbi1mYW1pbHktZDhmN3JjN2xkOTcwOTMyZiIsIm1ldGEiOnsicGxhdGZvcm0iOiJQdWJsaXNoYWJsZUtleSJ9LCJyb2xlIjoiYW5vbiIsImlzX2Fub255bW91cyI6dHJ1ZSwiYXBwX21ldGFkYXRhIjp7InByb3ZpZGVyIjoiYW5vbnltb3VzIiwicHJvdmlkZXJzIjpbImFub255bW91cyJdfSwidXNlcl9tZXRhZGF0YSI6eyJuYW1lIjoiQW5vbnltb3VzIn0sInVzZXJfdHlwZSI6IiIsImNsaWVudF90eXBlIjoiY2xpZW50X3VzZXIiLCJpc19zeXN0ZW1fYWRtaW4iOmZhbHNlfQ.RS2g-9fabRJxCnVUEtAwLnbPzvc-kDNfAxNjxb6CCoaoGS6qd_CS1qvW9JCgK-id40yRGtiT2F2VQfuxHw7j6hLtQ2vwEKqiKGrQkmnnFeKGu80LL1rn-gwr0-PYS-kbv3LtMeVpQHM1CP1s5AJWNNL4rjhAEY5iMg7s_IGPzVk-u6snkfz0YPX8siHHDpPV6KMmm5tOw6N6taC-_SwL8VRpp6gSBVOyuwgzLgWHNUPLC7wBcGUEsNLDo7FndjWEo6UyfVfsm4d6mht-tiNAZEC5Jm04UEgR_JveyStMGvLCoTxzGqFSz9r4n_W8JAp5_sKFTG9esy_cnX3t-BdIEg',
+  collection:'family_sync',
+  username:'anjunyan',
+  voiceSync:true
+};
+
+const FALLBACK_SETUP_SQL=`-- 腾讯云开发 PostgreSQL 建表与行级安全策略 (family_sync)
+CREATE TABLE IF NOT EXISTS public.family_sync (
+  slot TEXT PRIMARY KEY,
+  owner_uid TEXT NOT NULL DEFAULT (auth.uid())::text,
+  payload JSONB NOT NULL DEFAULT '{}'::jsonb,
+  updated_at BIGINT NOT NULL DEFAULT 0,
+  updated_by TEXT NOT NULL DEFAULT ''
+);
+CREATE INDEX IF NOT EXISTS idx_family_sync_owner_updated
+  ON public.family_sync (owner_uid, updated_at DESC);
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.family_sync TO authenticated;
+ALTER TABLE public.family_sync ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "family_owner_all" ON public.family_sync;
+CREATE POLICY "family_owner_all"
+  ON public.family_sync
+  FOR ALL
+  TO authenticated
+  USING (owner_uid = (auth.uid())::text)
+  WITH CHECK (owner_uid = (auth.uid())::text);`;
+
+let syncStatus={
+  phase:'unconfigured',
+  realtimeMode:'none',
+  label:'双机同步',
+  detail:'当前为纯本地模式，开启后可实现双手机毫秒级实时联动。',
+  lastSyncAt:null,
+  pendingCount:0,
+  uid:null,
+  envId:'',
+  voiceSync:true
+};
+let syncBannerTimer=null;
+const syncUiState={
+  bindRole:'mom',
+  includePassword:true,
+  tempPassword:'',
+  showPwd:false,
+  connecting:false,
+  syncingNow:false,
+  feedback:null,
+  lastBindUrl:''
+};
+
+function normalizeSyncStatus(raw){
+  if(!raw||typeof raw!=='object')return syncStatus;
+  const phases=['unconfigured','connecting','online','syncing','offline','error'];
+  const modes=['websocket','poll','none'];
+  return {
+    phase:phases.includes(raw.phase)?raw.phase:'unconfigured',
+    realtimeMode:modes.includes(raw.realtimeMode)?raw.realtimeMode:'none',
+    label:typeof raw.label==='string'&&raw.label?raw.label:'双机同步',
+    detail:typeof raw.detail==='string'?raw.detail:'',
+    lastSyncAt:typeof raw.lastSyncAt==='number'&&isFinite(raw.lastSyncAt)?raw.lastSyncAt:null,
+    pendingCount:Math.max(0,Number.isInteger(raw.pendingCount)?raw.pendingCount:0),
+    uid:raw.uid||null,
+    envId:typeof raw.envId==='string'?raw.envId:'',
+    voiceSync:raw.voiceSync!==false
+  };
+}
+
+function formatSyncTime(ts){
+  if(!ts)return '尚未同步';
+  try{
+    const diff=Date.now()-ts;
+    if(diff>=0&&diff<15000)return '刚刚';
+    if(diff>=15000&&diff<60000)return `${Math.floor(diff/1000)} 秒前`;
+    return new Date(ts).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  }catch(e){return '刚刚';}
+}
+
+async function copyText(text,okMsg='已复制到剪贴板'){
+  const str=String(text??'');
+  if(!str){toast('没有可复制的内容');return false;}
+  try{
+    if(navigator.clipboard&&window.isSecureContext){
+      await navigator.clipboard.writeText(str);
+      toast(okMsg);
+      return true;
+    }
+  }catch(e){}
+  try{
+    const ta=document.createElement('textarea');
+    ta.value=str;
+    ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;left:-9999px;top:0;opacity:0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0,str.length);
+    const ok=document.execCommand('copy');
+    ta.remove();
+    if(ok){toast(okMsg);return true;}
+  }catch(e){}
+  toast('浏览器限制自动复制，请长按手动选择复制');
+  return false;
+}
+
+function showSyncBanner(text){
+  const el=$('syncBanner');
+  if(!el)return;
+  el.innerHTML=`<span class="sync-banner-dot" aria-hidden="true"></span>${ico('ui:sparkle','xs')}<span>${esc(text)}</span>`;
+  el.classList.add('show');
+  clearTimeout(syncBannerTimer);
+  syncBannerTimer=setTimeout(()=>el.classList.remove('show'),3600);
+}
+
+function triggerStarPulse(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const targets=[
+    $('walletPill'),
+    document.querySelector('#memberView .stat-main'),
+    document.querySelector('#familyView .stat-main'),
+    document.querySelector('.seat-btn.active .seat-stars')
+  ].filter(Boolean);
+  targets.forEach(el=>{
+    el.classList.remove('star-pulse');
+    void el.offsetWidth;
+    el.classList.add('star-pulse');
+    setTimeout(()=>el.classList.remove('star-pulse'),1000);
+  });
+}
+
+function isCloudConnected(){
+  return !!syncStatus.envId&&['online','syncing','offline'].includes(syncStatus.phase);
+}
+function hasCloudConfig(){
+  return !!syncStatus.envId&&syncStatus.phase!=='unconfigured';
+}
+
+function getCurrentSiteDomain(){
+  try{
+    if(location.hostname&&location.protocol.startsWith('http'))return location.hostname;
+  }catch(e){}
+  return 'ad797906262710-collab.github.io';
+}
+
+function getBasePageUrl(){
+  try{
+    if(location.protocol.startsWith('http')){
+      return location.origin+location.pathname;
+    }
+  }catch(e){}
+  return 'https://ad797906262710-collab.github.io/anjunyan-growth-checkin/';
+}
+
+function renderSyncPill(){
+  const pill=$('syncStatusPill');
+  if(!pill)return;
+  const p=syncStatus.phase;
+  pill.dataset.phase=p;
+  let desktopText='双机同步',mobileText='双机同步',iconKey='ui:cloud',showDot=false;
+  if(p==='connecting'||p==='syncing'){
+    desktopText='同步中';mobileText='同步中';showDot=true;
+  }else if(p==='online'){
+    desktopText='实时同步中';mobileText='已同步';showDot=true;
+  }else if(p==='offline'){
+    desktopText='离线暂存';mobileText='离线暂存';showDot=true;
+  }else if(p==='error'){
+    desktopText='需重连';mobileText='需重连';showDot=true;
+  }
+  const badge=p==='offline'&&syncStatus.pendingCount>0
+    ? `<span class="sync-pending-badge" aria-label="待上传 ${syncStatus.pendingCount} 条">${syncStatus.pendingCount}</span>`
+    : '';
+  pill.innerHTML=`${showDot?'<span class="sync-dot" aria-hidden="true"></span>':ico(iconKey,'xs')}<span class="sync-text-desktop">${desktopText}</span><span class="sync-text-mobile">${mobileText}</span>${badge}`;
+  pill.title=`双手机实时云同步 · ${syncStatus.label||desktopText}`;
+  const tabDot=$('mgrSyncTabDot');
+  if(tabDot)tabDot.dataset.phase=p;
+}
+
+function syncPhaseHeading(phase){
+  return {
+    unconfigured:'纯本地运行中（未绑定云端）',
+    connecting:'正在连接腾讯云开发…',
+    online:'双手机实时同步在线',
+    syncing:'正在同步家庭数据…',
+    offline:'网络离线 · 变更已安全暂存',
+    error:'云同步连接异常 · 请检查配置或重连'
+  }[phase]||'双机同步';
+}
+
+function realtimeModeText(mode,connectedFallback=false){
+  if(mode==='websocket')return 'WebSocket 实时监听';
+  if(mode==='poll')return '自动实时同步';
+  return connectedFallback?'自动实时同步':'纯本地模式';
+}
+
+function renderSyncStatusCardInner(){
+  const cfg=cloudSync?.getConfig?.()||{};
+  const envShow=syncStatus.envId||cfg.envId||'未配置';
+  const connected=isCloudConnected();
+  const configured=hasCloudConfig();
+  const voiceOn=syncStatus.voiceSync!==false&&cfg.voiceSync!==false;
+  const voiceChips=voiceOn?`
+   <div class="sync-voice-strip">
+    <span style="font-size:11px;font-weight:800;color:var(--muted);display:inline-flex;align-items:center;gap:4px">${ico('ui:mic','xs')}<span>语音跨机状态：</span></span>
+    ${MEMBER_IDS.map(id=>{
+      const has=hasMemberVoice(id);
+      return `<span class="sync-voice-chip ${has?'has-voice':''}">${esc(state.members[id].name)} · ${has?'已备录音':'未录制'}</span>`;
+    }).join('')}
+   </div>`:'';
+
+  return `
+   <div class="sync-status-top">
+    <div class="sync-status-main">
+     <span class="sync-status-lamp" aria-hidden="true"></span>
+     <div style="min-width:0;flex:1">
+      <div class="sync-status-title">${esc(syncPhaseHeading(syncStatus.phase))}</div>
+      <div class="sync-status-detail">${esc(syncStatus.detail||(connected?'一家三口任一手机打卡或夸夸，另一台手机将即时联动更新。':'完成下方连接后，爸爸妈妈手机即可毫秒级实时同步星光与真人录音。'))}</div>
+     </div>
+    </div>
+    <span class="sync-mode-chip">${ico('ui:cloud','xs')}<span>${esc(realtimeModeText(syncStatus.realtimeMode,connected))}</span></span>
+   </div>
+   <div class="sync-meta-grid">
+    <div class="sync-meta-cell"><small>云开发环境 ID</small><strong title="${esc(envShow)}">${esc(envShow)}</strong></div>
+    <div class="sync-meta-cell"><small>上次同步时间</small><strong>${esc(formatSyncTime(syncStatus.lastSyncAt))}</strong></div>
+    <div class="sync-meta-cell"><small>待传离线队列</small><strong>${syncStatus.pendingCount} 条</strong></div>
+   </div>
+   ${voiceChips}
+   <div class="actions" style="margin:11px 0 0">
+    <button id="syncNowBtn" class="primary small" type="button" ${(!configured||syncUiState.syncingNow)?'disabled':''}>${ico('ui:sync','xs')}<span>${syncUiState.syncingNow?'同步中…':'立即同步'}</span></button>
+    <button id="syncDisconnectBtn" class="danger small" type="button" ${!configured?'disabled':''}>${ico('ui:cloud-off','xs')}<span>断开云同步</span></button>
+   </div>`;
+}
+
+function updateSyncPanelStatus(){
+  renderSyncPill();
+  const card=$('syncStatusCard');
+  if(card){
+    card.dataset.phase=syncStatus.phase;
+    card.innerHTML=renderSyncStatusCardInner();
+    bindSyncStatusCardActions();
+  }
+  const bindCard=$('syncBindCard');
+  if(bindCard){
+    const connected=isCloudConnected();
+    const wasLocked=bindCard.classList.contains('is-locked');
+    bindCard.classList.toggle('is-locked',!connected);
+    if(wasLocked!==!connected){
+      renderBindCardInner();
+    }else if(connected){
+      refreshBindPreview();
+    }
+  }
+}
+
+function bindSyncStatusCardActions(){
+  const nowBtn=$('syncNowBtn');
+  if(nowBtn){
+    nowBtn.onclick=async()=>{
+      if(!cloudSync){toast('离线单文件模式未加载 sync-engine.js');return;}
+      const fn=cloudSync.forceSyncNow||cloudSync.syncNow;
+      if(typeof fn!=='function'){toast('当前同步引擎暂不支持手动同步');return;}
+      syncUiState.syncingNow=true;
+      updateSyncPanelStatus();
+      try{
+        const res=await fn.call(cloudSync);
+        if(res&&res.ok===false)toast(res.message||'同步未完成，请稍后重试');
+        else toast(res?.message||'已完成双机实时同步！');
+      }catch(err){
+        toast('同步失败：'+(err?.message||'请检查网络连接'));
+      }finally{
+        syncUiState.syncingNow=false;
+        updateSyncPanelStatus();
+      }
+    };
+  }
+  const discBtn=$('syncDisconnectBtn');
+  if(discBtn){
+    discBtn.onclick=async()=>{
+      if(!cloudSync)return;
+      const ok=await uiConfirm({
+        title:'断开双手机云同步',
+        message:'确认断开当前腾讯云开发实时同步吗？',
+        detail:'断开后本机全部星光记录、心愿与真人语音均完整保留在本地，可随时重新连接。',
+        icon:'ui:cloud-off',tone:'danger',okText:'确认断开',cancelText:'继续保持同步'
+      });
+      if(!ok)return;
+      try{
+        await cloudSync.disconnect?.({signOut:true});
+        syncUiState.tempPassword='';
+        syncUiState.feedback={type:'info',text:'已断开云同步，本机数据安全保留在本地浏览器。'};
+        toast('已断开云同步');
+        if($('modal').open&&mgrTarget==='sync')renderSettingsModal();
+      }catch(err){
+        toast('断开失败：'+(err?.message||'请重试'));
+      }
+    };
+  }
+}
+
+function buildFallbackBindInfo(targetRole,includePassword){
+  const url=`${getBasePageUrl()}?role=${encodeURIComponent(targetRole)}`;
+  const roleLabel=targetRole==='mom'?'妈妈手机专属入口':targetRole==='dad'?'爸爸手机专属入口':'全家福入口';
+  return {url,hasAutoLogin:false,roleLabel};
+}
+
+function refreshBindPreview(){
+  const qrFrame=$('syncQrFrame');
+  const urlPreview=$('syncBindUrlPreview');
+  const caption=$('syncQrCaption');
+  const tempWrap=$('syncBindTempPwdWrap');
+  const copyBtn=$('copyBindUrlBtn');
+  if(!qrFrame||!urlPreview)return;
+
+  const connected=isCloudConnected();
+  const hasSessPwd=!!cloudSync?.hasSessionPassword?.();
+  if(tempWrap){
+    tempWrap.hidden=!(connected&&syncUiState.includePassword&&!hasSessPwd);
+  }
+  if(!connected){
+    syncUiState.lastBindUrl='';
+    return;
+  }
+
+  let info=null;
+  try{
+    if(typeof cloudSync?.buildShareBindingUrl==='function'){
+      info=cloudSync.buildShareBindingUrl({
+        targetRole:syncUiState.bindRole,
+        baseUrl:getBasePageUrl(),
+        includePassword:syncUiState.includePassword,
+        passwordOverride:hasSessPwd?'':syncUiState.tempPassword
+      });
+    }
+  }catch(e){}
+  if(!info||!info.url){
+    info=buildFallbackBindInfo(syncUiState.bindRole,syncUiState.includePassword);
+  }
+  syncUiState.lastBindUrl=info.url;
+  urlPreview.textContent=info.url;
+  urlPreview.title=info.url;
+
+  if(caption){
+    caption.classList.toggle('is-auto',!!info.hasAutoLogin);
+    if(info.hasAutoLogin){
+      caption.innerHTML=`${ico('ui:key','xs')}<span>${esc(info.roleLabel||'专属入口')} · 含免密一键自动绑定</span>`;
+    }else if(syncUiState.includePassword&&!hasSessPwd&&!syncUiState.tempPassword){
+      caption.innerHTML=`${ico('ui:link','xs')}<span>免填 EnvId 轻量链接（输入上方临时密码可升级免密扫码）</span>`;
+    }else{
+      caption.innerHTML=`${ico('ui:link','xs')}<span>${esc(info.roleLabel||'专属入口')} · 免填 EnvId，首次需输密码</span>`;
+    }
+  }
+
+  let qrSvg='';
+  try{
+    if(typeof cloudSync?.renderQrSvg==='function'){
+      qrSvg=cloudSync.renderQrSvg(info.url,200)||'';
+    }
+  }catch(e){}
+  if(qrSvg&&qrSvg.includes('<svg')){
+    qrFrame.innerHTML=qrSvg;
+  }else{
+    qrFrame.innerHTML=`<div style="text-align:center;padding:12px;color:var(--muted);font-size:11.5px;line-height:1.5">${ico('ui:qr','lg')}<div style="margin-top:6px">请使用下方按钮复制专属链接发送给家人</div></div>`;
+  }
+  if(copyBtn)copyBtn.disabled=!info.url;
+}
+
+function renderBindCardInner(){
+  const card=$('syncBindCard');
+  if(!card)return;
+  const connected=isCloudConnected();
+  const hasSessPwd=!!cloudSync?.hasSessionPassword?.();
+  card.classList.toggle('is-locked',!connected);
+
+  const roleChoices=[
+    {id:'mom',title:'生成妈妈手机入口',sub:'?role=mom'},
+    {id:'dad',title:'生成爸爸手机入口',sub:'?role=dad'},
+    {id:'family',title:'生成全家福入口',sub:'?role=family'}
+  ];
+
+  card.innerHTML=`
+   <h3 style="margin-top:0">${ico('ui:phone','sm')}<span>妈妈 / 爸爸手机「10 秒一键部署」绑定向导</span></h3>
+   <p class="note" style="margin:0 0 6px">另一台手机直接用相机扫下方二维码，或点微信发过去的专属链接，即刻进入对应席位并自动完成云同步绑定！</p>
+   ${!connected?`
+    <div class="sync-bind-lock-tip">
+     ${ico('ui:cloud','sm')}
+     <span>请先在上方填写腾讯云开发配置并点击「连接并开启毫秒级实时同步」，连接成功后此处将自动点亮并生成专属二维码。</span>
+    </div>`:`
+    <div class="sync-role-tabs" role="tablist" aria-label="选择要生成的专属手机入口">
+     ${roleChoices.map(r=>`
+      <button class="sync-role-tab ${syncUiState.bindRole===r.id?'active':''}" type="button" data-bind-role="${r.id}">
+       <span>${r.title}</span><small>${r.sub}</small>
+      </button>`).join('')}
+    </div>
+
+    <label class="sync-toggle-row" for="syncBindAutoLogin" style="background:rgba(255,253,248,.86);margin:8px 0">
+     <span class="sync-toggle-copy">
+      <strong>${ico('ui:key','xs')}<span>扫码/点链接自动绑定登录（无需妈妈手输密码）</span></strong>
+      <small>取消勾选则生成“免填 EnvId、只需家人输一次密码”的轻量绑定链接</small>
+     </span>
+     <input id="syncBindAutoLogin" class="switch-input" type="checkbox" ${syncUiState.includePassword?'checked':''}>
+    </label>
+
+    <div id="syncBindTempPwdWrap" class="field" style="margin:8px 0" ${!(syncUiState.includePassword&&!hasSessPwd)?'hidden':''}>
+     <label for="syncBindTempPwd">临时确认家庭密码（仅用于即时生成本次免密二维码，不写入缓存）</label>
+     <input id="syncBindTempPwd" type="password" value="${esc(syncUiState.tempPassword)}" placeholder="输入一次家庭共用密码以生成免密绑定码" autocomplete="off">
+    </div>
+
+    <div class="qr-showcase">
+     <div id="syncQrFrame" class="qr-frame" aria-label="专属绑定二维码"></div>
+     <span id="syncQrCaption" class="qr-caption"></span>
+     <div id="syncBindUrlPreview" class="qr-url-preview"></div>
+     <button id="copyBindUrlBtn" class="gold-btn full" type="button">${ico('ui:copy','xs')}<span>复制专属绑定链接</span></button>
+    </div>
+
+    <div class="pwa-steps">
+     <div class="pwa-steps-title">${ico('ui:sparkle','xs')}<span>3 步添加到桌面，变身独立全屏 App（无地址栏）</span></div>
+     <ol>
+      <li><strong>若从微信点开链接</strong>：先点右上角 <b>···</b> 选择「在浏览器打开」（iPhone 用 Safari，安卓用自带浏览器）。</li>
+      <li><strong>iPhone (Safari)</strong>：点底部中间 <b>共享按钮</b> → 向上滑点「添加到主屏幕」，桌面即出现专属图标。</li>
+      <li><strong>安卓手机浏览器</strong>：点菜单栏 → 选择「添加到桌面 / 添加到主屏幕」，下次点图标直达专属空间。</li>
+     </ol>
+    </div>`}`;
+
+  if(connected){
+    card.querySelectorAll('[data-bind-role]').forEach(btn=>btn.onclick=()=>{
+      syncUiState.bindRole=btn.dataset.bindRole;
+      card.querySelectorAll('[data-bind-role]').forEach(x=>x.classList.toggle('active',x===btn));
+      refreshBindPreview();
+    });
+    const autoChk=$('syncBindAutoLogin');
+    if(autoChk){
+      autoChk.onchange=()=>{
+        syncUiState.includePassword=autoChk.checked;
+        refreshBindPreview();
+      };
+    }
+    const tempInp=$('syncBindTempPwd');
+    if(tempInp){
+      tempInp.oninput=()=>{
+        syncUiState.tempPassword=tempInp.value;
+        refreshBindPreview();
+      };
+    }
+    const copyBtn=$('copyBindUrlBtn');
+    if(copyBtn){
+      copyBtn.onclick=()=>{
+        if(!syncUiState.lastBindUrl){toast('尚未生成有效链接');return;}
+        copyText(syncUiState.lastBindUrl,'专属绑定链接已复制！直接发给家人打开即可');
+      };
+    }
+    refreshBindPreview();
+  }
+}
+
+function renderSyncTabHTML(){
+  const cfg=cloudSync?.getConfig?.()||{};
+  const domain=getCurrentSiteDomain();
+  const envIdVal=cfg.envId||syncStatus.envId||DEFAULT_CLOUD_CONFIG.envId;
+  const tableName=cfg.collection||DEFAULT_CLOUD_CONFIG.collection;
+  const regionVal=cfg.region||DEFAULT_CLOUD_CONFIG.region;
+  const accessKeyVal=(typeof cfg.accessKey==='string'&&cfg.accessKey)
+    ? cfg.accessKey
+    : (envIdVal===DEFAULT_CLOUD_CONFIG.envId?DEFAULT_CLOUD_CONFIG.accessKey:'');
+  const usernameVal=cfg.username||DEFAULT_CLOUD_CONFIG.username;
+  const deviceVal=(cfg.deviceLabel&&cfg.deviceLabel!=='家庭手机')
+    ? cfg.deviceLabel
+    : (state.activeSeat==='mom'?'妈妈的手机':'爸爸的手机');
+  const voiceChecked=cfg.voiceSync!==false;
+  const connected=isCloudConnected();
+  const engineMissing=!cloudSync;
+
+  return `
+   <div id="syncPrefillTip" class="sync-prefill-tip">
+    ${ico('ui:sparkle','sm')}
+    <div>已为你预配置好安隽言一家的腾讯云上海环境与账号 <code>anjunyan</code>，首次只需输入家庭密码即可一键开启双机实时同步！</div>
+   </div>
+
+   <div id="syncStatusCard" class="sync-status-card" data-phase="${esc(syncStatus.phase)}">
+    ${renderSyncStatusCardInner()}
+   </div>
+
+   <details id="syncGuideDetails" class="sync-guide" ${(connected||envIdVal)?'':'open'}>
+    <summary>
+     <span style="display:inline-flex;align-items:center;gap:6px">${ico('ui:sql','sm')}<span>3 分钟腾讯云开发准备清单（4 步完成）</span></span>
+     <span class="guide-chev">${ico('ui:chevron-down','xs')}</span>
+    </summary>
+    <div class="sync-guide-body">
+     <ol class="sync-step-list">
+      <li class="sync-step-item">
+       <span class="sync-step-num">1</span>
+       <div>在腾讯云开发 CloudBase 控制台创建环境，记录您的 <strong>环境 ID（EnvId）</strong> 与所在区域。</div>
+      </li>
+      <li class="sync-step-item">
+       <span class="sync-step-num">2</span>
+       <div>打开「环境配置 → 安全配置 → Web 安全域名」，将当前网站域名加入白名单：
+        <div><button id="copyDomainBtn" class="sync-copy-inline" type="button">${ico('ui:copy','xs')}<span>一键复制域名</span><code>${esc(domain)}</code></button></div>
+       </div>
+      </li>
+      <li class="sync-step-item">
+       <span class="sync-step-num">3</span>
+       <div>打开「身份认证 → 登录方式」，开启 <strong>用户名密码登录</strong> 并新建 1 个家庭共用账号（爸爸妈妈共用）。</div>
+      </li>
+      <li class="sync-step-item">
+       <span class="sync-step-num">4</span>
+       <div>打开「数据库 → SQL 编辑器」执行建表 SQL（创建 <code>${esc(tableName)}</code> 表与行级安全 RLS 策略，仅本人账号可读写）：
+        <div>
+         <button id="copyTableNameBtn" class="sync-copy-inline" type="button">${ico('ui:copy','xs')}<span>复制表名</span><code>${esc(tableName)}</code></button>
+         <button id="copySetupSqlBtn" class="sync-copy-inline" type="button">${ico('ui:sql','xs')}<span>一键复制建表 SQL</span></button>
+        </div>
+       </div>
+      </li>
+     </ol>
+    </div>
+   </details>
+
+   <div id="syncConfigForm" class="sync-form-card">
+    <h3 style="margin-top:0">${ico('ui:cloud','sm')}<span>腾讯云开发连接配置</span></h3>
+    ${engineMissing?`<div class="sync-feedback is-info" style="margin:0 0 10px">当前处于单文件纯本地模式（未检测到 sync-engine.js）。部署在线版本后即可启用双手机毫秒级实时同步。</div>`:''}
+    <div class="sync-grid-2">
+     <div class="field" style="margin:4px 0">
+      <label for="syncEnvId">环境 ID（EnvId · 必填）</label>
+      <input id="syncEnvId" value="${esc(envIdVal)}" placeholder="例如 cloud1-xxxxxxxx" autocomplete="off" spellcheck="false">
+     </div>
+     <div class="field" style="margin:4px 0">
+      <label for="syncRegion">所在区域</label>
+      <select id="syncRegion">
+       <option value="ap-shanghai" ${regionVal==='ap-shanghai'?'selected':''}>华东 · 上海 (ap-shanghai)</option>
+       <option value="ap-guangzhou" ${regionVal==='ap-guangzhou'?'selected':''}>华南 · 广州 (ap-guangzhou)</option>
+       <option value="ap-beijing" ${regionVal==='ap-beijing'?'selected':''}>华北 · 北京 (ap-beijing)</option>
+      </select>
+     </div>
+    </div>
+
+    <div class="field">
+     <label for="syncAccessKey">Web 发布密钥（Publishable Key / accessKey · 选填）</label>
+     <input id="syncAccessKey" value="${esc(accessKeyVal)}" placeholder="留空或粘贴云开发控制台 Publishable Key" autocomplete="off" spellcheck="false">
+     <span class="field-hint">已预填安隽言家庭环境浏览器公开 Publishable Key（非密码），开箱即用。</span>
+    </div>
+
+    <div class="sync-grid-2">
+     <div class="field" style="margin:4px 0">
+      <label for="syncUsername">家庭共用用户名</label>
+      <input id="syncUsername" value="${esc(usernameVal)}" placeholder="例如 anjunyan" autocomplete="username">
+     </div>
+     <div class="field" style="margin:4px 0">
+      <label for="syncPassword">家庭密码</label>
+      <div class="pwd-wrap">
+       <input id="syncPassword" type="${syncUiState.showPwd?'text':'password'}" placeholder="输入家庭账号密码" autocomplete="current-password">
+       <button id="toggleSyncPwdBtn" class="pwd-eye-btn" type="button" aria-label="切换密码显示">${ico(syncUiState.showPwd?'ui:eye-off':'ui:eye','xs')}</button>
+      </div>
+      <span class="field-hint">密码仅用于登录腾讯云，绝不保存在明文缓存中。</span>
+     </div>
+    </div>
+
+    <div class="field">
+     <label for="syncDeviceLabel">本机称呼（方便同步提示显示来源）</label>
+     <input id="syncDeviceLabel" maxlength="20" value="${esc(deviceVal)}" placeholder="例如：爸爸的手机">
+     <div class="pill-row" style="margin-top:4px">
+      ${['爸爸的手机','妈妈的手机','家里平板'].map(lbl=>`<button class="preset-chip ${deviceVal===lbl?'picked':''}" type="button" data-device-preset="${lbl}">${lbl}</button>`).join('')}
+     </div>
+    </div>
+
+    <label class="sync-toggle-row" for="syncVoiceToggle">
+     <span class="sync-toggle-copy">
+      <strong>${ico('ui:mic','xs')}<span>真人鼓励语音跨手机云同步</span></strong>
+      <small>录制或上传安隽言/爸爸/妈妈鼓励语音后，自动加密同步至全家所有已绑定手机</small>
+     </span>
+     <input id="syncVoiceToggle" class="switch-input" type="checkbox" ${voiceChecked?'checked':''}>
+    </label>
+
+    <button id="syncConnectBtn" class="primary full" type="button" ${(syncUiState.connecting||engineMissing)?'disabled':''}>
+     ${ico('ui:cloud-check','xs')}<span>${syncUiState.connecting?'正在安全连接并同步数据…':'连接并开启毫秒级实时同步'}</span>
+    </button>
+    <div id="syncFormFeedback" class="sync-feedback ${syncUiState.feedback?'is-'+syncUiState.feedback.type:''}" ${syncUiState.feedback?'':'hidden'}>${syncUiState.feedback?esc(syncUiState.feedback.text):''}</div>
+   </div>
+
+   <div id="syncBindCard" class="sync-bind-card ${connected?'':'is-locked'}"></div>`;
+}
+
+function bindSyncTabEvents(){
+  bindSyncStatusCardActions();
+  renderBindCardInner();
+
+  const domainBtn=$('copyDomainBtn');
+  if(domainBtn)domainBtn.onclick=()=>copyText(getCurrentSiteDomain(),'当前网站域名已复制，请粘贴至腾讯云安全域名');
+
+  const tableBtn=$('copyTableNameBtn');
+  if(tableBtn)tableBtn.onclick=()=>copyText((cloudSync?.getConfig?.()?.collection)||'family_sync','表名 family_sync 已复制');
+
+  const sqlBtn=$('copySetupSqlBtn');
+  if(sqlBtn){
+    sqlBtn.onclick=()=>{
+      const tableName=(cloudSync?.getConfig?.()?.collection)||'family_sync';
+      const sql=(typeof cloudSync?.getSetupSql==='function'&&cloudSync.getSetupSql(tableName))||FALLBACK_SETUP_SQL;
+      copyText(sql,'建表与 RLS 权限 SQL 已复制！直接粘贴到云开发 SQL 编辑器执行即可');
+    };
+  }
+
+  const eyeBtn=$('toggleSyncPwdBtn');
+  if(eyeBtn){
+    eyeBtn.onclick=()=>{
+      syncUiState.showPwd=!syncUiState.showPwd;
+      const pwd=$('syncPassword');
+      if(pwd)pwd.type=syncUiState.showPwd?'text':'password';
+      eyeBtn.innerHTML=ico(syncUiState.showPwd?'ui:eye-off':'ui:eye','xs');
+    };
+  }
+
+  $('modalBody').querySelectorAll('[data-device-preset]').forEach(b=>b.onclick=()=>{
+    const inp=$('syncDeviceLabel');
+    if(inp)inp.value=b.dataset.devicePreset;
+    $('modalBody').querySelectorAll('[data-device-preset]').forEach(x=>x.classList.toggle('picked',x===b));
+  });
+
+  const connBtn=$('syncConnectBtn');
+  if(connBtn){
+    connBtn.onclick=async()=>{
+      if(!cloudSync){toast('离线单文件模式未加载 sync-engine.js');return;}
+      const envId=($('syncEnvId')?.value||'').trim();
+      const region=$('syncRegion')?.value||'ap-shanghai';
+      const accessKey=($('syncAccessKey')?.value||'').trim();
+      const username=($('syncUsername')?.value||'').trim();
+      const password=$('syncPassword')?.value||'';
+      const deviceLabel=($('syncDeviceLabel')?.value||'').trim()||'我的手机';
+      const voiceSync=!!$('syncVoiceToggle')?.checked;
+      const collection=(cloudSync.getConfig?.()?.collection)||'family_sync';
+
+      const setFb=(type,text)=>{
+        syncUiState.feedback={type,text};
+        const fb=$('syncFormFeedback');
+        if(fb){fb.hidden=false;fb.className='sync-feedback is-'+type;fb.textContent=text;}
+      };
+      if(!envId){setFb('err','请先填写腾讯云开发 环境 ID（EnvId），例如 cloud1-xxxxxxxx。');$('syncEnvId')?.focus();return;}
+      if(!username){setFb('err','请填写家庭共用用户名。');$('syncUsername')?.focus();return;}
+      if(!password&&!cloudSync.hasSessionPassword?.()){
+        setFb('err','请输入家庭账号密码以完成安全登录。');$('syncPassword')?.focus();return;
+      }
+
+      syncUiState.connecting=true;
+      connBtn.disabled=true;
+      connBtn.innerHTML=`${ico('ui:sync','xs')}<span>正在安全连接并同步数据…</span>`;
+      setFb('info','正在连接腾讯云开发并校验安全登录…');
+
+      try{
+        const res=await cloudSync.connect({
+          envId,region,accessKey,collection,username,password,voiceSync,deviceLabel
+        });
+        if(res&&res.ok){
+          syncUiState.tempPassword='';
+          const modeLabel=realtimeModeText(res.realtimeMode||syncStatus.realtimeMode,true);
+          const msg=`连接成功！已开启「${modeLabel}」${res.mergedSummary?' · '+res.mergedSummary:''}，下方已为您点亮妈妈/爸爸手机 10 秒扫码绑定向导。`;
+          setFb('ok',msg);
+          toast('双手机实时云同步已开启！');
+          if(typeof cloudSync.getStatus==='function'){
+            syncStatus=normalizeSyncStatus(cloudSync.getStatus());
+          }
+          renderSyncPill();
+          const guide=$('syncGuideDetails');if(guide)guide.open=false;
+          updateSyncPanelStatus();
+          renderBindCardInner();
+          const bindCard=$('syncBindCard');
+          if(bindCard)setTimeout(()=>bindCard.scrollIntoView({behavior:'smooth',block:'nearest'}),120);
+        }else{
+          const errMsg=res?.message||'连接失败，请核对 EnvId、安全域名、用户名密码与建表 SQL 是否已执行。';
+          setFb('err',errMsg);
+          toast('云同步连接失败');
+        }
+      }catch(err){
+        setFb('err','连接出错：'+(err?.message||'请检查网络、安全域名与账号配置'));
+        toast('云同步连接出错');
+      }finally{
+        syncUiState.connecting=false;
+        if($('syncConnectBtn')){
+          $('syncConnectBtn').disabled=false;
+          $('syncConnectBtn').innerHTML=`${ico('ui:cloud-check','xs')}<span>连接并开启毫秒级实时同步</span>`;
+        }
+      }
+    };
+  }
+}
+
+/* =========================================================
+   家庭管理专区弹窗 (安隽言 | 爸爸 | 妈妈 | 全家与数据 | 双机同步)
    ========================================================= */
 let mgrTarget='kid',mgrSubTab='profile';
 let addTaskDraft={icon:'ui:star',isBonus:false};
@@ -4673,9 +5867,10 @@ $('closeModal').onclick=()=>{stopVoice();stopActiveRecording();$('modal').close(
 $('modal').addEventListener('cancel',()=>{stopVoice();stopActiveRecording();});
 $('modal').addEventListener('click',e=>{if(e.target===$('modal')){stopVoice();stopActiveRecording();$('modal').close();}});
 $('settingsBtn').onclick=()=>openSettingsModal(state.activeSeat==='family'?'family':currentRole(),'profile');
+$('syncStatusPill').onclick=()=>openSettingsModal('sync');
 
 function openSettingsModal(target='kid',subTab='profile'){
-  mgrTarget=SEAT_IDS.includes(target)?target:'kid';
+  mgrTarget=[...SEAT_IDS,'sync'].includes(target)?target:'kid';
   mgrSubTab=['profile','tasks','wishes','voice'].includes(subTab)?subTab:'profile';
   renderSettingsModal();
 }
@@ -4686,14 +5881,19 @@ function renderSettingsModal(){
      {id:'kid',label:state.members.kid.name},
      {id:'dad',label:state.members.dad.name},
      {id:'mom',label:state.members.mom.name},
-     {id:'family',label:'全家与数据'}
+     {id:'family',label:'全家与数据'},
+     {id:'sync',label:'双机同步'}
    ].map(t=>`<button class="mgr-target-btn ${mgrTarget===t.id?'active':''}" type="button" data-mgr-target="${t.id}">
-     <span class="ico ico-xs">${miniAvatarSVG(t.id)}</span><span>${esc(t.label)}</span>
+     ${t.id==='sync'
+       ? `<span id="mgrSyncTabDot" class="mgr-target-dot" data-phase="${esc(syncStatus.phase)}" aria-hidden="true"></span>${ico('ui:cloud','xs')}`
+       : `<span class="ico ico-xs">${miniAvatarSVG(t.id)}</span>`}<span>${esc(t.label)}</span>
     </button>`).join('')}
   </div>`;
 
   let bodyHtml='';
-  if(mgrTarget==='family'){
+  if(mgrTarget==='sync'){
+    bodyHtml=renderSyncTabHTML();
+  }else if(mgrTarget==='family'){
     const resetTargetId='resetScopeSelect';
     bodyHtml=`
      ${blocked?`<div class="warning">${esc(loadWarning)}</div>`:''}
@@ -4842,6 +6042,7 @@ function renderSettingsModal(){
       const hasVoice=hasMemberVoice(mgrTarget);
       const isRecThis=recRoleActive===mgrTarget;
       const legacyHint=mgrTarget==='kid'&&!clipURLs.has('kid')&&hasVoice?'（已自动兼容旧版动物城真人录音！）':'';
+      const cloudVoiceHint=isCloudConnected()&&syncStatus.voiceSync?' · 已开启跨手机云同步':'';
       bodyHtml=subTabs+`
        <div class="actions">
         <button id="mgrToggleSound" class="${state.sound?'primary':''}" type="button">${ico(state.sound?'ui:sound-on':'ui:sound-off','xs')}<span>${state.sound?'手账声音：开':'手账声音：关'}</span></button>
@@ -4852,7 +6053,7 @@ function renderSettingsModal(){
        <div class="panel">
         <h3>${ico('ui:mic','sm')}<span>${esc(m.name)}专属真人鼓励语音</span></h3>
         <p class="note" style="margin:0 0 8px">
-         可以由宝贝给爸爸妈妈录一句“爸爸加油”“妈妈最棒”，或爸妈给宝贝录鼓励语！打卡或轻点角色时自动播放，保存在本地 IndexedDB。
+         可以由宝贝给爸爸妈妈录一句“爸爸加油”“妈妈最棒”，或爸妈给宝贝录鼓励语！打卡或轻点角色时自动播放，保存在本地 IndexedDB${cloudVoiceHint}。
         </p>
         <span class="voice-status">${hasVoice?'已保存专属真人鼓励语音 '+legacyHint:'尚未录制或上传，打卡时播放木琴音与中文鼓励朗读'}</span>
         <div class="voice-actions">
@@ -4874,7 +6075,7 @@ function renderSettingsModal(){
     }
   }
 
-  openModal('家庭管理专区',targetBar+bodyHtml,'ui:settings');
+  openModal('家庭管理专区',targetBar+bodyHtml,mgrTarget==='sync'?'ui:cloud':'ui:settings');
   bindSettingsEvents();
 }
 
@@ -4888,13 +6089,21 @@ function bindSettingsEvents(){
     mgrSubTab=b.dataset.mgrSub;renderSettingsModal();
   });
 
+  if(mgrTarget==='sync'){
+    bindSyncTabEvents();
+    return;
+  }
+
   if(mgrTarget==='family'){
     $('saveFamilyTitleBtn').onclick=()=>{
       if(!editable())return;
       const v=$('familyTitleInput').value.trim();
       if(!v){toast('家庭手账标题不能为空');return;}
       state.familyTitle=v.slice(0,36);
-      save();render();toast('家庭手账标题已更新');
+      cloudSync?.stampEntityMutation?.(state,'family','familyTitle','familyTitle',false);
+      save();
+      cloudSync?.notifyLocalChange?.({slots:['meta'],summary:'更新了家庭手账标题'});
+      render();toast('家庭手账标题已更新');
     };
     $('modalBody').querySelectorAll('[data-coop-edit]').forEach(inp=>inp.onchange=()=>{
       if(!editable())return;
@@ -4907,7 +6116,10 @@ function bindSettingsEvents(){
         const n=Number(inp.value);if(!pointsOK(n)){inp.value=cw.target;toast('请输入正整数');return;}
         cw.target=n;
       }
-      save();render();toast('全家合力心愿已更新');
+      cloudSync?.stampEntityMutation?.(state,'family','coopWish',cw.id,false);
+      save();
+      cloudSync?.notifyLocalChange?.({slots:['meta'],summary:'更新了全家合力心愿'});
+      render();toast('全家合力心愿已更新');
     });
     $('modalBody').querySelectorAll('[data-coop-remove]').forEach(b=>b.onclick=async()=>{
       if(!editable())return;
@@ -4916,14 +6128,21 @@ function bindSettingsEvents(){
       const ok=await uiConfirm({title:'删除全家合力心愿',message:`确认移除「${cw.name}」吗？`,icon:'ui:warn',tone:'danger',okText:'确认删除',cancelText:'取消'});
       if(!ok)return;
       state.family.coopWishes=state.family.coopWishes.filter(x=>x.id!==cw.id);
-      save();render();renderSettingsModal();
+      cloudSync?.stampEntityMutation?.(state,'family','coopWish',cw.id,true);
+      save();
+      cloudSync?.notifyLocalChange?.({slots:['meta'],summary:`删除了全家合力心愿「${cw.name}」`});
+      render();renderSettingsModal();
     });
     $('addCoopBtn').onclick=()=>{
       if(!editable())return;
       const name=$('newCoopName').value.trim(),target=Number($('newCoopTarget').value);
       if(!name||!pointsOK(target)){toast('请填写合力心愿名称和正整数目标星光');return;}
-      state.family.coopWishes.push({id:uid(),name:name.slice(0,60),target,icon:'fw-trip',achievedAt:null});
-      save();render();renderSettingsModal();toast('已新增全家合力心愿');
+      const newId=uid();
+      state.family.coopWishes.push({id:newId,name:name.slice(0,60),target,icon:'fw-trip',achievedAt:null});
+      cloudSync?.stampEntityMutation?.(state,'family','coopWish',newId,false);
+      save();
+      cloudSync?.notifyLocalChange?.({slots:['meta'],summary:`新增全家合力心愿「${name.slice(0,24)}」`});
+      render();renderSettingsModal();toast('已新增全家合力心愿');
     };
     $('exportFamilyBtn').onclick=()=>{
       const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json;charset=utf-8'});
@@ -4954,7 +6173,9 @@ function bindSettingsEvents(){
         });
         if(!ok)return;
         state=normalizeState(incoming);blocked=false;loadWarning='';
-        save();render();renderSettingsModal();toast('全家备份已成功导入！');
+        save();
+        cloudSync?.notifyLocalChange?.({slots:['meta','member_kid','member_dad','member_mom'],summary:'导入了全家备份数据'});
+        render();renderSettingsModal();toast('全家备份已成功导入！');
       }else if(validateLegacyV1(incoming)){
         const ok=await uiConfirm({
           title:'智能导入旧版单人备份',
@@ -4965,7 +6186,9 @@ function bindSettingsEvents(){
         if(!ok)return;
         state.members.kid=migrateLegacyToKid(incoming,null);
         blocked=false;loadWarning='';
-        save();render();renderSettingsModal();toast(`已将旧版备份智能导入到${state.members.kid.name}账户！`);
+        save();
+        cloudSync?.notifyLocalChange?.({slots:['meta','member_kid','member_dad','member_mom'],summary:`导入了${state.members.kid.name}的历史备份`});
+        render();renderSettingsModal();toast(`已将旧版备份智能导入到${state.members.kid.name}账户！`);
       }else{
         await uiAlert({title:'备份格式不兼容',message:'未识别到有效的 v4 全家备份或旧版单人备份格式，当前数据未改变。',icon:'ui:warn',tone:'danger'});
       }
@@ -4984,13 +6207,17 @@ function bindSettingsEvents(){
         const m=state.members[id];
         m.points=0;m.totalEarned=0;m.dailyRecords={};m.vouchers=[];m.history=[];
         m.voiceCycle={queue:[],last:-1};
+        cloudSync?.stampEntityMutation?.(state,id,'reset',id,false);
       }
       if(isAll){
         state.family.kudos=[];
         state.family.coopWishes.forEach(c=>{c.achievedAt=null;});
+        cloudSync?.stampEntityMutation?.(state,'family','reset','all',false);
       }
       blocked=false;loadWarning='';
-      save();render();renderSettingsModal();toast(label+'已完成');
+      save();
+      cloudSync?.notifyLocalChange?.({slots:['meta','member_kid','member_dad','member_mom'],summary:`执行了${label}`});
+      render();renderSettingsModal();toast(label+'已完成');
     };
     return;
   }
@@ -5003,7 +6230,10 @@ function bindSettingsEvents(){
       const v=$('memberNameInput').value.trim();
       if(!v){toast('成员昵称不能为空');return;}
       m.name=v.slice(0,20);
-      save();render();renderSettingsModal();toast('成员昵称已更新');
+      cloudSync?.stampEntityMutation?.(state,m.id,'profile',m.id,false);
+      save();
+      cloudSync?.notifyLocalChange?.({slots:['member_'+m.id],summary:`更新了成员昵称「${m.name}」`});
+      render();renderSettingsModal();toast('成员昵称已更新');
     };
     $('applyAdjustBtn').onclick=async()=>{
       if(!editable())return;
@@ -5019,14 +6249,18 @@ function bindSettingsEvents(){
         tone:isAdd?'gold':'danger',okText:isAdd?'确认加星':'确认扣星',cancelText:'取消'
       });
       if(!ok)return;
+      const adjId=uid();
       if(isAdd){
         m.points+=n;m.totalEarned+=n;
-        m.history.push({id:uid(),type:'adjust_add',delta:n,label:reason?'家庭奖励：'+reason:'家庭管理手动加星',day:today(),time:new Date().toISOString()});
+        m.history.push({id:adjId,type:'adjust_add',delta:n,label:reason?'家庭奖励：'+reason:'家庭管理手动加星',day:today(),time:new Date().toISOString()});
       }else{
         m.points-=n;
-        m.history.push({id:uid(),type:'adjust_deduct',delta:-n,label:reason?'温和扣星：'+reason:'家庭管理温和扣星',day:today(),time:new Date().toISOString()});
+        m.history.push({id:adjId,type:'adjust_deduct',delta:-n,label:reason?'温和扣星：'+reason:'家庭管理温和扣星',day:today(),time:new Date().toISOString()});
       }
-      save();render();renderSettingsModal();
+      cloudSync?.stampEntityMutation?.(state,m.id,'history',adjId,false);
+      save();
+      cloudSync?.notifyLocalChange?.({slots:['member_'+m.id],summary:`${m.name}星光微调 ${isAdd?'+':'-'}${n}★`});
+      render();renderSettingsModal();
       toast(`已为${m.name}${isAdd?'增加 +':'扣除 -'}${n} ★`);
     };
   }else if(mgrSubTab==='tasks'){
@@ -5040,14 +6274,20 @@ function bindSettingsEvents(){
         const n=Number(inp.value);if(!pointsOK(n)){inp.value=t.points;toast('请输入正整数');return;}
         t.points=n;
       }
-      save();render();toast('打卡任务已更新');
+      cloudSync?.stampEntityMutation?.(state,m.id,'task',t.id,false);
+      save();
+      cloudSync?.notifyLocalChange?.({slots:['member_'+m.id],summary:`更新了${m.name}的打卡任务`});
+      render();toast('打卡任务已更新');
     });
     $('modalBody').querySelectorAll('[data-task-toggle-bonus]').forEach(b=>b.onclick=()=>{
       if(!editable())return;
       const t=m.tasks.find(x=>x.id===b.dataset.taskToggleBonus);if(!t)return;
       t.isBonus=!t.isBonus;
       t.group=t.isBonus?ROLE_META[m.id].bonusGroup:ROLE_META[m.id].coreGroups[0];
-      save();render();renderSettingsModal();
+      cloudSync?.stampEntityMutation?.(state,m.id,'task',t.id,false);
+      save();
+      cloudSync?.notifyLocalChange?.({slots:['member_'+m.id],summary:`调整了${m.name}的任务舱位`});
+      render();renderSettingsModal();
       toast(`已切换为「${t.isBonus?'惊喜/选修加分舱':'日常核心目标'}」`);
     });
     $('modalBody').querySelectorAll('[data-task-del]').forEach(b=>b.onclick=async()=>{
@@ -5056,7 +6296,10 @@ function bindSettingsEvents(){
       const ok=await uiConfirm({title:'删除任务',message:`确认删除「${t.name}」吗？`,detail:'不会删除历史已获得的星光记录。',icon:'ui:warn',tone:'danger',okText:'确认删除',cancelText:'取消'});
       if(!ok)return;
       m.tasks=m.tasks.filter(x=>x.id!==t.id);
-      save();render();renderSettingsModal();
+      cloudSync?.stampEntityMutation?.(state,m.id,'task',t.id,true);
+      save();
+      cloudSync?.notifyLocalChange?.({slots:['member_'+m.id],summary:`删除了${m.name}的任务「${t.name}」`});
+      render();renderSettingsModal();
     });
     $('newTaskKind').onchange=e=>{addTaskDraft.isBonus=e.target.value==='bonus';};
     $('modalBody').querySelectorAll('[data-pick-task-ico]').forEach(b=>b.onclick=()=>{
@@ -5068,11 +6311,15 @@ function bindSettingsEvents(){
       const name=$('newTaskName').value.trim(),pts=Number($('newTaskPts').value);
       const isBonus=$('newTaskKind').value==='bonus';
       if(!name||!pointsOK(pts)){toast('请填写任务名称和有效星光数');return;}
+      const newTaskId=uid();
       m.tasks.push({
-        id:uid(),name:name.slice(0,60),points:pts,icon:addTaskDraft.icon||'ui:star',
+        id:newTaskId,name:name.slice(0,60),points:pts,icon:addTaskDraft.icon||'ui:star',
         group:isBonus?ROLE_META[m.id].bonusGroup:ROLE_META[m.id].coreGroups[0],isBonus
       });
-      save();render();renderSettingsModal();toast('已新增打卡任务');
+      cloudSync?.stampEntityMutation?.(state,m.id,'task',newTaskId,false);
+      save();
+      cloudSync?.notifyLocalChange?.({slots:['member_'+m.id],summary:`新增${m.name}的任务「${name.slice(0,24)}」`});
+      render();renderSettingsModal();toast('已新增打卡任务');
     };
   }else if(mgrSubTab==='wishes'){
     $('modalBody').querySelectorAll('[data-wish-edit]').forEach(inp=>inp.onchange=()=>{
@@ -5085,7 +6332,10 @@ function bindSettingsEvents(){
         const n=Number(inp.value);if(!pointsOK(n)){inp.value=w.cost;toast('请输入正整数');return;}
         w.cost=n;
       }
-      save();render();toast('心愿项已更新');
+      cloudSync?.stampEntityMutation?.(state,m.id,'wish',w.id,false);
+      save();
+      cloudSync?.notifyLocalChange?.({slots:['member_'+m.id],summary:`更新了${m.name}的心愿`});
+      render();toast('心愿项已更新');
     });
     $('modalBody').querySelectorAll('[data-wish-del]').forEach(b=>b.onclick=async()=>{
       if(!editable())return;
@@ -5094,7 +6344,10 @@ function bindSettingsEvents(){
       if(!ok)return;
       m.wishes=m.wishes.filter(x=>x.id!==w.id);
       if(m.pinnedWishId===w.id)m.pinnedWishId=null;
-      save();render();renderSettingsModal();
+      cloudSync?.stampEntityMutation?.(state,m.id,'wish',w.id,true);
+      save();
+      cloudSync?.notifyLocalChange?.({slots:['member_'+m.id],summary:`删除了${m.name}的心愿「${w.name}」`});
+      render();renderSettingsModal();
     });
     $('modalBody').querySelectorAll('[data-pick-wish-ico]').forEach(b=>b.onclick=()=>{
       addWishDraft.icon=b.dataset.pickWishIco;
@@ -5104,8 +6357,12 @@ function bindSettingsEvents(){
       if(!editable())return;
       const name=$('newWishName').value.trim(),cost=Number($('newWishCost').value);
       if(!name||!pointsOK(cost)){toast('请填写心愿名称和所需星光');return;}
-      m.wishes.push({id:uid(),name:name.slice(0,60),cost,icon:addWishDraft.icon||'w-box'});
-      save();render();renderSettingsModal();toast('已新增专属心愿');
+      const newWishId=uid();
+      m.wishes.push({id:newWishId,name:name.slice(0,60),cost,icon:addWishDraft.icon||'w-box'});
+      cloudSync?.stampEntityMutation?.(state,m.id,'wish',newWishId,false);
+      save();
+      cloudSync?.notifyLocalChange?.({slots:['member_'+m.id],summary:`新增${m.name}的心愿「${name.slice(0,24)}」`});
+      render();renderSettingsModal();toast('已新增专属心愿');
     };
   }else{
     $('mgrToggleSound').onclick=()=>{
@@ -5127,10 +6384,17 @@ function bindSettingsEvents(){
       const file=e.target.files[0];if(!file)return;
       e.target.value='';
       if(!file.size||file.size>8*1024*1024){toast('请选择 8MB 以内的音频文件');return;}
-      stopVoice();cacheClip(mgrTarget,file);
-      try{await clipOp('put',mgrTarget,file);setSoundStatus('已保存'+m.name+'的专属真人语音，点击“试听”即可播放！');}
+      const targetRole=mgrTarget;
+      stopVoice();cacheClip(targetRole,file);
+      touchVoiceMeta(targetRole,file.type||'audio/mpeg');
+      try{await clipOp('put',targetRole,file);setSoundStatus('已保存'+m.name+'的专属真人语音，点击“试听”即可播放！');}
       catch(err){setSoundStatus('本次已加载可试听，但本地持久化写入失败。');}
       renderSettingsModal();toast('真人鼓励语音已保存');
+      if(cloudSync?.syncVoiceUpload){
+        Promise.resolve(cloudSync.syncVoiceUpload(targetRole,file,file.type||'audio/mpeg')).then(res=>{
+          if(res&&res.ok)setSoundStatus('已保存并同步'+m.name+'的专属真人语音至云端！');
+        }).catch(()=>{});
+      }
     };
     $('recVoiceBtn').onclick=async()=>{
       if(recRoleActive===mgrTarget){stopActiveRecording();return;}
@@ -5148,15 +6412,22 @@ function bindSettingsEvents(){
         mediaRecorder.ondataavailable=ev=>{if(ev.data&&ev.data.size)recChunks.push(ev.data);};
         mediaRecorder.onstop=async()=>{
           stream.getTracks().forEach(tr=>tr.stop());
-          const blob=new Blob(recChunks,{type:mediaRecorder.mimeType||'audio/webm'});
+          const mimeType=mediaRecorder.mimeType||'audio/webm';
+          const blob=new Blob(recChunks,{type:mimeType});
           if(blob.size>0){
             cacheClip(targetForRec,blob);
+            touchVoiceMeta(targetForRec,mimeType);
             try{await clipOp('put',targetForRec,blob);setSoundStatus('录音已成功保存！点击“试听”即可播放。');}
             catch(err){setSoundStatus('录音已完成并可本次试听，但写入存储失败。');}
             toast('专属真人鼓励语音录制完成！');
+            if(cloudSync?.syncVoiceUpload){
+              Promise.resolve(cloudSync.syncVoiceUpload(targetForRec,blob,mimeType)).then(res=>{
+                if(res&&res.ok)setSoundStatus('录音已保存并同步至云端，另一台手机也能听见！');
+              }).catch(()=>{});
+            }
           }
           recRoleActive=null;
-          if($('modal').open&&mgrSubTab==='voice')renderSettingsModal();
+          if($('modal').open&&mgrTarget===targetForRec&&mgrSubTab==='voice')renderSettingsModal();
         };
         mediaRecorder.start();
         setSoundStatus('正在录音中，请说出暖心鼓励语，完成后再次点击停止按钮…');
@@ -5179,15 +6450,14 @@ function bindSettingsEvents(){
         icon:'ui:sound-off',tone:'danger',okText:'确认删除',cancelText:'保留'
       });
       if(!ok)return;
+      const targetRole=mgrTarget;
       stopVoice();
-      if(clipURLs.has(mgrTarget)){URL.revokeObjectURL(clipURLs.get(mgrTarget));clipURLs.delete(mgrTarget);}
-      try{await clipOp('delete',mgrTarget);}catch(e){}
-      if(mgrTarget==='kid'&&clipURLs.has('animal')){
-        URL.revokeObjectURL(clipURLs.get('animal'));clipURLs.delete('animal');
-        try{await clipOp('delete','animal');}catch(e){}
-      }
+      await deleteLocalVoiceBlob(targetRole);
       setSoundStatus('已删除专属真人语音。');
       renderSettingsModal();toast('真人语音已移除');
+      if(cloudSync?.syncVoiceDelete){
+        Promise.resolve(cloudSync.syncVoiceDelete(targetRole)).catch(()=>{});
+      }
     };
   }
 }
@@ -5199,7 +6469,10 @@ window.addEventListener('storage',e=>{
   try{
     const incoming=JSON.parse(e.newValue);
     if(!validateV4(incoming))return;
-    state=normalizeState(incoming);blocked=false;loadWarning='';
+    const keepSeat=state.activeSeat,keepSound=state.sound;
+    state=normalizeState(incoming);
+    state.activeSeat=keepSeat;state.sound=keepSound;
+    blocked=false;loadWarning='';
     stopVoice();render();
     toast('已同步其他窗口更新的家庭手账数据');
   }catch(err){}
@@ -5208,6 +6481,109 @@ document.addEventListener('visibilitychange',()=>{
   if(document.hidden){stopVoice();stopActiveRecording();}
   else{refreshVoices();render();}
 });
+
+/* 静默注册 PWA Service Worker（仅 http/https 环境，file:// 下零报错） */
+if((location.protocol==='http:'||location.protocol==='https:')&&'serviceWorker' in navigator){
+  window.addEventListener('load',()=>{
+    navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  },{once:true});
+}
+
+/* 对接 window.FamilyCloudSync 双向钩子（无 sync-engine.js 时优雅降级为纯本地模式） */
+(function initCloudSyncBridge(){
+  if(!cloudSync||typeof cloudSync.init!=='function'){
+    renderSyncPill();
+    return;
+  }
+  const hooks={
+    getState:()=>state,
+    applyMergedState:(mergedState,meta={})=>{
+      if(!validateV4(mergedState))return;
+      const isRemote=meta&&['remote','realtime','poll','watch'].includes(meta.source);
+      const keepSeat=state.activeSeat,keepSound=state.sound;
+      state=normalizeState(mergedState);
+      state.activeSeat=keepSeat;
+      state.sound=keepSound;
+      blocked=false;loadWarning='';
+      save();
+      render();
+      if($('modal').open&&mgrTarget==='sync'){
+        updateSyncPanelStatus();
+      }
+      if(isRemote){
+        let autoSummary='';
+        if(meta.summary){
+          autoSummary=`实时同步：${meta.summary}`;
+        }else if(Array.isArray(meta.changedSlots)&&meta.changedSlots.length){
+          const slotNames=meta.changedSlots.map(s=>{
+            if(s==='member_kid')return state.members.kid.name;
+            if(s==='member_dad')return state.members.dad.name;
+            if(s==='member_mom')return state.members.mom.name;
+            if(s==='meta')return '全家互夸/合力心愿';
+            return '';
+          }).filter(Boolean);
+          autoSummary=slotNames.length
+            ? `实时同步：${slotNames.join('、')}的星光记录刚刚更新`
+            : '实时同步：家人刚刚更新了家庭星光手账';
+        }else{
+          autoSummary='实时同步：家人刚刚更新了家庭星光手账';
+        }
+        showSyncBanner(autoSummary);
+        triggerStarPulse();
+      }
+    },
+    onBindingImported:(info={})=>{
+      if(info.preferredRole&&SEAT_IDS.includes(info.preferredRole)){
+        state.activeSeat=info.preferredRole;
+        savePreferredRole(info.preferredRole);
+        save();render();
+      }
+      if(!info.hasPassword){
+        syncUiState.feedback={type:'info',text:'已通过专属链接自动填入云开发 EnvId 与家庭账号，请输入一次家庭密码完成绑定。'};
+        setTimeout(()=>openSettingsModal('sync'),280);
+      }
+    },
+    onStatusChange:(statusObj)=>{
+      syncStatus=normalizeSyncStatus(statusObj);
+      renderSyncPill();
+      if($('modal').open&&mgrTarget==='sync'){
+        updateSyncPanelStatus();
+      }
+    },
+    getLocalVoiceBlob,
+    saveLocalVoiceBlob,
+    deleteLocalVoiceBlob,
+    onVoiceSynced:(role,action)=>{
+      if($('modal').open&&mgrTarget===role&&mgrSubTab==='voice')renderSettingsModal();
+      else if($('modal').open&&mgrTarget==='sync')updateSyncPanelStatus();
+      if(action==='downloaded'||action==='download'||action==='pull'||action==='updated'){
+        const mName=state.members[role]?.name||'家人';
+        showSyncBanner(`已收到家人为${mName}新录制的鼓励语音！`);
+      }
+    }
+  };
+
+  try{
+    Promise.resolve(cloudSync.init(hooks)).then(res=>{
+      if(!res||typeof res!=='object')return;
+      if(res.status){
+        syncStatus=normalizeSyncStatus(res.status);
+        renderSyncPill();
+      }
+      const urlRole=getUrlRoleParam();
+      if(!urlRole&&res.preferredRole&&SEAT_IDS.includes(res.preferredRole)){
+        state.activeSeat=res.preferredRole;
+        savePreferredRole(res.preferredRole);
+        save();
+        render();
+      }
+      if(res.boundFromHash){
+        showSyncBanner('已通过专属链接自动绑定双手机实时同步！');
+        triggerStarPulse();
+      }
+    }).catch(()=>{});
+  }catch(e){}
+})();
 
 /* 初始化渲染 */
 render();
