@@ -4,7 +4,7 @@
  */
 'use strict';
 
-const CACHE_NAME = 'family-starlight-v5-shell-2';
+const CACHE_NAME = 'family-starlight-v5-shell-3';
 const NETWORK_TIMEOUT_MS = 3000;
 
 const PRECACHE_URLS = [

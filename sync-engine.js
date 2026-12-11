@@ -595,29 +595,81 @@
     return { items: result, clocks: mergedClocks };
   }
 
-  function calcHistoryTotals(history) {
+  function calcHistoryTotals(history, vouchers, voucherTombstones) {
     var list = Array.isArray(history) ? history : [];
     var undoneSet = {};
     for (var i = 0; i < list.length; i++) {
       var item = list[i];
       if (!item) continue;
-      if (item.undone) undoneSet[item.id] = true;
+      if (item.undone && item.id) undoneSet[item.id] = true;
       if (item.type === 'undo' && item.targetId) undoneSet[item.targetId] = true;
     }
     var points = 0;
-    var totalEarned = 0;
+    var grossEarn = 0;
+    var deductTotal = 0;
+    var redeemTotal = 0;
+    var seenRedeemLogIds = {};
+    var seenRedeemVoucherIds = {};
+    var undoneRedeemLogIds = {};
+    var undoneRedeemVoucherIds = {};
+
     for (var j = 0; j < list.length; j++) {
       var h = list[j];
       if (!h || !Number.isFinite(Number(h.delta))) continue;
       if (h.type === 'undo') continue;
-      if (h.undone || undoneSet[h.id]) continue;
+      var isUndone = Boolean(h.undone || (h.id && undoneSet[h.id]));
+      if (isUndone) {
+        if (h.type === 'redeem') {
+          if (h.id) undoneRedeemLogIds[h.id] = true;
+          if (h.voucherId) undoneRedeemVoucherIds[h.voucherId] = true;
+        }
+        continue;
+      }
       var delta = Number(h.delta);
       points += delta;
-      if (h.type === 'earn' || h.type === 'kudos' || h.type === 'adjust_add') {
-        totalEarned += Math.max(0, delta);
+      if (h.type === 'redeem') {
+        redeemTotal += Math.abs(delta);
+        if (h.id) seenRedeemLogIds[h.id] = true;
+        if (h.voucherId) seenRedeemVoucherIds[h.voucherId] = true;
+      } else if (delta > 0) {
+        grossEarn += delta;
+      } else if (delta < 0) {
+        deductTotal += Math.abs(delta);
       }
     }
-    return { points: points, totalEarned: totalEarned };
+
+    if (Array.isArray(vouchers)) {
+      for (var k = 0; k < vouchers.length; k++) {
+        var v = vouchers[k];
+        if (!v || typeof v !== 'object') continue;
+        if (voucherTombstones && v.id && voucherTombstones[v.id]) continue;
+        if (v.id && (seenRedeemVoucherIds[v.id] || undoneRedeemVoucherIds[v.id])) continue;
+        if (v.logId && (seenRedeemLogIds[v.logId] || undoneRedeemLogIds[v.logId])) continue;
+        var cost = Number(v.cost);
+        if (Number.isFinite(cost) && cost > 0) {
+          redeemTotal += cost;
+        }
+      }
+    }
+
+    var totalEarned = grossEarn - deductTotal;
+    return {
+      points: points,
+      totalEarned: totalEarned,
+      grossEarn: grossEarn,
+      deductTotal: deductTotal,
+      redeemTotal: redeemTotal
+    };
+  }
+
+  function calibrateTotalEarned(points, history, vouchers, voucherTombstones) {
+    var safePts = Math.max(0, Math.round(Number(points) || 0));
+    var totals = calcHistoryTotals(history, vouchers, voucherTombstones);
+    var effective = Math.max(0, Math.round(safePts + totals.redeemTotal));
+    if (totals.points < 0 && safePts === 0 && totals.grossEarn > 0) {
+      effective = Math.max(0, Math.min(effective, Math.round(totals.totalEarned)));
+    }
+    return effective;
   }
 
   function indexRemoteDocs(remoteDocs) {
@@ -698,6 +750,8 @@
     if (mL.wishTombstones) metaL.wishTombstones = mergeMaxMap(metaL.wishTombstones, mL.wishTombstones);
 
     if (!remoteDoc || typeof remoteDoc !== 'object' || !remoteDoc.member) {
+      mL.points = Math.max(0, Math.round(Number(mL.points) || 0));
+      mL.totalEarned = calibrateTotalEarned(mL.points, mL.history, mL.vouchers, metaL.voucherTombstones);
       return { member: mL, meta: metaL, newlyUndoneKudosIds: [] };
     }
 
@@ -958,15 +1012,13 @@
       return a.id < b.id ? -1 : (a.id > b.id ? 1 : 0);
     });
 
-    /* 8. 核心积分一致性 */
-    var localHistTotals = calcHistoryTotals(mL.history);
-    var remoteHistTotals = calcHistoryTotals(mR.history);
-    var mergedHistTotals = calcHistoryTotals(mergedHistory);
+    /* 8. 核心积分一致性（扣分同步扣减累计有效星光，心愿兑换保留累计有效星光，防旧端虚高 totalEarned 回滚） */
+    var localHistTotals = calcHistoryTotals(mL.history, mL.vouchers, metaL.voucherTombstones);
+    var remoteHistTotals = calcHistoryTotals(mR.history, mR.vouchers, remoteDoc.voucherTombstones);
+    var mergedHistTotals = calcHistoryTotals(mergedHistory, mergedVouchers, voucherTombstones);
 
     var localPtsOffset = (Number(mL.points) || 0) - localHistTotals.points;
     var remotePtsOffset = (Number(mR.points) || 0) - remoteHistTotals.points;
-    var localEarnedOffset = (Number(mL.totalEarned) || 0) - localHistTotals.totalEarned;
-    var remoteEarnedOffset = (Number(mR.totalEarned) || 0) - remoteHistTotals.totalEarned;
 
     var pickBaseline = function (offL, offR) {
       if (effectiveResetAt > 0 && localResetAt !== remoteResetAt) {
@@ -981,10 +1033,9 @@
     };
 
     var basePts = pickBaseline(localPtsOffset, remotePtsOffset);
-    var baseEarned = pickBaseline(localEarnedOffset, remoteEarnedOffset);
 
     var finalPoints = Math.max(0, Math.round(basePts + mergedHistTotals.points));
-    var finalTotalEarned = Math.max(0, Math.round(baseEarned + mergedHistTotals.totalEarned));
+    var finalTotalEarned = calibrateTotalEarned(finalPoints, mergedHistory, mergedVouchers, voucherTombstones);
 
     var mergedMember = {
       id: role,
@@ -3492,6 +3543,7 @@
       parseBindingHash: parseBindingHash,
       generateQrMatrix: generateQrMatrix,
       calcHistoryTotals: calcHistoryTotals,
+      calibrateTotalEarned: calibrateTotalEarned,
       runSmartPollTick: runSmartPollTick
     }
   };
