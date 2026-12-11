@@ -4,7 +4,7 @@
  */
 'use strict';
 
-const CACHE_NAME = 'family-starlight-v5-shell';
+const CACHE_NAME = 'family-starlight-v5-shell-2';
 const NETWORK_TIMEOUT_MS = 3000;
 
 const PRECACHE_URLS = [
@@ -12,7 +12,11 @@ const PRECACHE_URLS = [
   './index.html',
   './sync-engine.js',
   './manifest.webmanifest',
-  './icon.svg'
+  './icon.svg',
+  './icon-192.png',
+  './icon-512.png',
+  './icon-maskable-512.png',
+  './apple-touch-icon.png'
 ];
 
 const BYPASS_HOST_PATTERN = /(tcb-api|tencentcloudapi|qcloud|cloudbase|myqcloud)/i;
@@ -46,7 +50,13 @@ self.addEventListener('activate', (event) => {
 });
 
 function isSwrAsset(pathname) {
-  return pathname.endsWith('/icon.svg') || pathname.endsWith('/manifest.webmanifest');
+  return (
+    pathname.endsWith('/icon.svg') ||
+    pathname.endsWith('/icon-192.png') ||
+    pathname.endsWith('/icon-512.png') ||
+    pathname.endsWith('/icon-maskable-512.png') ||
+    pathname.endsWith('/apple-touch-icon.png')
+  );
 }
 
 function isShellDocumentOrScript(request, pathname) {
@@ -54,7 +64,8 @@ function isShellDocumentOrScript(request, pathname) {
     request.mode === 'navigate' ||
     pathname.endsWith('/') ||
     pathname.endsWith('.html') ||
-    pathname.endsWith('.js')
+    pathname.endsWith('.js') ||
+    pathname.endsWith('/manifest.webmanifest')
   );
 }
 

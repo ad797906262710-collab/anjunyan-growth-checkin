@@ -9,8 +9,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="星光手账">
 <link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23369775'/%3E%3Cstop offset='100%25' stop-color='%23165643'/%3E%3C/linearGradient%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fff2ad'/%3E%3Cstop offset='100%25' stop-color='%23df9220'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23bg)'/%3E%3Ccircle cx='32' cy='35' r='19' fill='%23fffdf7' stroke='url(%23g)' stroke-width='2.4'/%3E%3Cpath d='M32 22l3.8 7.8 8.6 1.2-6.2 6 1.5 8.6L32 41.5l-7.7 4.1 1.5-8.6-6.2-6 8.6-1.2z' fill='url(%23g)'/%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23369775'/%3E%3Cstop offset='100%25' stop-color='%23165643'/%3E%3C/linearGradient%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fff2ad'/%3E%3Cstop offset='100%25' stop-color='%23df9220'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='42' fill='url(%23bg)'/%3E%3Ccircle cx='90' cy='96' r='52' fill='%23fffdf7' stroke='url(%23g)' stroke-width='6'/%3E%3Cpath d='M90 58l10.2 21 23 3.4-16.6 16.2 4 23-20.6-10.8-20.6 10.8 4-23L56.8 82.4l23-3.4z' fill='url(%23g)'/%3E%3C/svg%3E">
 <title>安隽言一家的星光手账</title>
 <style>
 /* =========================================================
@@ -1864,8 +1865,9 @@ dialog[open]{animation:modalIn .22s cubic-bezier(.2,.9,.3,1.1)}
 }
 .sync-bind-card.is-locked{
   background:var(--role-soft2);border-color:var(--role-line);
-  box-shadow:none;opacity:.76;
+  box-shadow:none;
 }
+.sync-bind-card.is-locked .sync-bind-lock-tip{opacity:.88}
 .sync-bind-lock-tip{
   display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:13px;
   background:rgba(255,253,248,.88);border:1px dashed var(--role-line-strong);
@@ -1909,13 +1911,56 @@ dialog[open]{animation:modalIn .22s cubic-bezier(.2,.9,.3,1.1)}
 }
 .pwa-steps{
   margin-top:12px;padding:11px 12px;border-radius:14px;
-  background:rgba(255,253,248,.85);border:1px solid var(--role-line);
+  background:rgba(255,253,248,.92);border:1px solid var(--role-line);
 }
 .pwa-steps-title{
   display:flex;align-items:center;gap:6px;font-size:12px;font-weight:850;color:var(--ink);margin-bottom:7px;
 }
 .pwa-steps ol{margin:0;padding-left:18px;font-size:11.5px;line-height:1.68;color:var(--muted)}
 .pwa-steps li strong{color:var(--ink)}
+.pwa-install-cta{
+  margin:0 0 10px;padding:10px;border-radius:13px;
+  background:linear-gradient(135deg,rgba(234,246,238,.94),rgba(255,248,224,.9));
+  border:1px solid rgba(27,122,96,.28);
+}
+.pwa-install-cta[hidden]{display:none}
+.pwa-install-cta button{font-size:12.5px;padding:10px 8px;white-space:nowrap}
+.pwa-install-cta-hint{
+  display:block;margin-top:6px;font-size:11px;line-height:1.45;
+  color:#186650;font-weight:650;text-align:center;
+}
+.pwa-install-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-bottom:12px;padding:9px 12px;border-radius:16px;
+  background:linear-gradient(135deg,rgba(255,252,240,.96),rgba(234,246,238,.94));
+  border:1.5px solid rgba(27,122,96,.28);
+  box-shadow:var(--highlight),0 10px 24px -14px rgba(27,96,76,.28);
+  animation:panelFade .28s ease;
+}
+.pwa-install-bar[hidden]{display:none}
+.pwa-install-bar-info{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
+.pwa-install-bar-ico{
+  width:32px;height:32px;border-radius:10px;
+  background:linear-gradient(135deg,#369775,#1D6E55);color:#FFF6C8;
+  display:grid;place-items:center;flex-shrink:0;
+  box-shadow:0 4px 10px -4px rgba(20,78,61,.45);
+}
+.pwa-install-bar-copy{display:flex;flex-direction:column;min-width:0;gap:1px}
+.pwa-install-bar-copy strong{
+  font-size:12.5px;font-weight:800;color:var(--ink);line-height:1.3;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.pwa-install-bar-copy small{
+  font-size:11px;color:var(--muted);line-height:1.35;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.pwa-install-bar-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.pwa-install-btn{padding:7px 12px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap}
+.pwa-install-dismiss{
+  width:28px;height:28px;padding:0;border-radius:999px;
+  background:rgba(255,253,248,.86);border:1px solid var(--role-line);
+  color:var(--muted);font-size:14px;line-height:1;flex-shrink:0;
+}
 
 /* 顶部远端实时同步到达轻提示条 */
 .sync-bind-card h3{align-items:flex-start}
@@ -2095,6 +2140,9 @@ dialog[open]{animation:modalIn .22s cubic-bezier(.2,.9,.3,1.1)}
   .sync-pill .sync-text-desktop{display:none}
   .sync-pill .sync-text-mobile{display:inline}
   .top-actions{gap:5px}
+  .pwa-install-bar{flex-wrap:wrap;padding:9px 10px;gap:8px;border-radius:15px}
+  .pwa-install-bar-actions{width:100%;justify-content:space-between}
+  .pwa-install-bar-actions .pwa-install-btn{flex:1;padding:8px 10px;font-size:12px}
   .seat-dock{gap:5px;padding:5px;border-radius:19px}
   .seat-btn{padding:7px 3px 8px;border-radius:14px;gap:3px}
   .seat-avatar-wrap{width:34px;height:34px;border-radius:11px}
@@ -2225,6 +2273,21 @@ dialog[open]{animation:modalIn .22s cubic-bezier(.2,.9,.3,1.1)}
       <button id="settingsBtn" class="manage-pill" type="button"></button>
     </div>
   </header>
+
+  <!-- 独立全屏 PWA 安装轻提示条（浏览器触发 beforeinstallprompt 且非 standalone 时点亮） -->
+  <div id="pwaInstallBar" class="pwa-install-bar" role="region" aria-label="安装独立全屏应用" hidden>
+    <div class="pwa-install-bar-info">
+      <span id="pwaInstallBarIco" class="pwa-install-bar-ico" aria-hidden="true"></span>
+      <div class="pwa-install-bar-copy">
+        <strong>可安装为独立全屏 App</strong>
+        <small>桌面直达无地址栏，离线打卡与双机同步更顺滑</small>
+      </div>
+    </div>
+    <div class="pwa-install-bar-actions">
+      <button id="topPwaInstallBtn" class="primary pwa-install-btn" type="button">安装到桌面（独立全屏 App）</button>
+      <button id="dismissPwaBarBtn" class="pwa-install-dismiss" type="button" aria-label="暂不提示">×</button>
+    </div>
+  </div>
 
   <!-- 四席位切换船坞 -->
   <nav id="seatDock" class="seat-dock" role="tablist" aria-label="切换家庭成员空间"></nav>
@@ -9033,6 +9096,7 @@ function renderBindCardInner(){
   if(!card)return;
   const connected=isCloudConnected();
   const hasSessPwd=!!cloudSync?.hasSessionPassword?.();
+  const canPrompt=canTriggerPwaInstall();
   card.classList.toggle('is-locked',!connected);
 
   const roleChoices=[
@@ -9040,6 +9104,22 @@ function renderBindCardInner(){
     {id:'dad',title:'生成爸爸手机入口',sub:'?role=dad'},
     {id:'family',title:'生成全家福入口',sub:'?role=family'}
   ];
+
+  const pwaStepsHtml=`
+    <div class="pwa-steps">
+     <div class="pwa-steps-title">${ico('ui:sparkle','xs')}<span>3 步添加到桌面，变身独立全屏 App（无地址栏）</span></div>
+     <div id="syncPwaInstallWrap" class="pwa-install-cta" ${canPrompt?'':'hidden'}>
+      <button id="syncPwaInstallBtn" class="primary full" type="button" ${pwaInstalling?'disabled':''}>
+       ${ico('ui:phone','xs')}<span>${pwaInstalling?'正在呼出系统安装窗口…':'安装到桌面（独立全屏 App）'}</span>
+      </button>
+      <span class="pwa-install-cta-hint">已检测到当前浏览器支持原生 WebAPK 安装，点击立即生成无地址栏独立应用图标</span>
+     </div>
+     <ol>
+      <li><strong>若从微信点开链接</strong>：先点右上角 <b>···</b> 选择「在浏览器打开」（iPhone 用 Safari，安卓推荐使用 <b>Edge 或 Chrome 浏览器</b>）。</li>
+      <li><strong>iPhone (Safari)</strong>：点底部中间 <b>共享按钮</b> → 向上滑点「添加到主屏幕」，桌面即出现专属图标。</li>
+      <li><strong>安卓手机（推荐 Edge / Chrome）</strong>：安卓推荐使用 <b>Edge 或 Chrome 浏览器</b> 点「安装应用」（国产自带浏览器可能仅创建带地址栏的网页快捷方式），下次点图标即可无地址栏全屏直达专属空间。</li>
+     </ol>
+    </div>`;
 
   card.innerHTML=`
    <h3 style="margin-top:0">${ico('ui:phone','sm')}<span>妈妈 / 爸爸手机「10 秒一键部署」绑定向导</span></h3>
@@ -9074,16 +9154,13 @@ function renderBindCardInner(){
      <span id="syncQrCaption" class="qr-caption"></span>
      <div id="syncBindUrlPreview" class="qr-url-preview"></div>
      <button id="copyBindUrlBtn" class="gold-btn full" type="button">${ico('ui:copy','xs')}<span>复制专属绑定链接</span></button>
-    </div>
+    </div>`}
+   ${pwaStepsHtml}`;
 
-    <div class="pwa-steps">
-     <div class="pwa-steps-title">${ico('ui:sparkle','xs')}<span>3 步添加到桌面，变身独立全屏 App（无地址栏）</span></div>
-     <ol>
-      <li><strong>若从微信点开链接</strong>：先点右上角 <b>···</b> 选择「在浏览器打开」（iPhone 用 Safari，安卓用自带浏览器）。</li>
-      <li><strong>iPhone (Safari)</strong>：点底部中间 <b>共享按钮</b> → 向上滑点「添加到主屏幕」，桌面即出现专属图标。</li>
-      <li><strong>安卓手机浏览器</strong>：点菜单栏 → 选择「添加到桌面 / 添加到主屏幕」，下次点图标直达专属空间。</li>
-     </ol>
-    </div>`}`;
+  const syncInstallBtn=$('syncPwaInstallBtn');
+  if(syncInstallBtn){
+    syncInstallBtn.onclick=()=>triggerPwaInstall();
+  }
 
   if(connected){
     card.querySelectorAll('[data-bind-role]').forEach(btn=>btn.onclick=()=>{
@@ -9981,6 +10058,105 @@ document.addEventListener('visibilitychange',()=>{
   if(document.hidden){stopVoice();stopActiveRecording();}
   else{refreshVoices();render();}
 });
+
+/* 独立全屏 PWA 安装体验（beforeinstallprompt + standalone 自动隐藏） */
+let deferredInstallPrompt=null;
+let pwaBannerDismissed=false;
+let pwaInstalling=false;
+
+function isStandaloneMode(){
+  try{
+    if(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)return true;
+    if(window.navigator&&window.navigator.standalone===true)return true;
+  }catch(e){}
+  return false;
+}
+
+function canTriggerPwaInstall(){
+  return !!deferredInstallPrompt&&!isStandaloneMode();
+}
+
+function updatePwaInstallUI(){
+  const canPrompt=canTriggerPwaInstall();
+  const bar=$('pwaInstallBar');
+  const barIco=$('pwaInstallBarIco');
+  const topBtn=$('topPwaInstallBtn');
+  if(barIco&&!barIco.innerHTML)barIco.innerHTML=ico('ui:sparkle','sm');
+  if(bar)bar.hidden=!(canPrompt&&!pwaBannerDismissed);
+  if(topBtn){
+    topBtn.disabled=pwaInstalling;
+    topBtn.innerHTML=`${ico('ui:phone','xs')}<span>${pwaInstalling?'正在呼出安装窗口…':'安装到桌面（独立全屏 App）'}</span>`;
+  }
+  const syncWrap=$('syncPwaInstallWrap');
+  const syncBtn=$('syncPwaInstallBtn');
+  if(syncWrap)syncWrap.hidden=!canPrompt;
+  if(syncBtn){
+    syncBtn.disabled=pwaInstalling;
+    syncBtn.innerHTML=`${ico('ui:phone','xs')}<span>${pwaInstalling?'正在呼出系统安装窗口…':'安装到桌面（独立全屏 App）'}</span>`;
+  }
+}
+
+async function triggerPwaInstall(){
+  if(isStandaloneMode()){
+    updatePwaInstallUI();
+    return;
+  }
+  if(!deferredInstallPrompt||typeof deferredInstallPrompt.prompt!=='function'){
+    toast('请使用安卓 Edge / Chrome 浏览器菜单里的「安装应用」或 iPhone Safari「添加到主屏幕」');
+    return;
+  }
+  if(pwaInstalling)return;
+  pwaInstalling=true;
+  updatePwaInstallUI();
+  const evt=deferredInstallPrompt;
+  try{
+    const promptRet=evt.prompt();
+    if(promptRet&&typeof promptRet.then==='function')await promptRet;
+    let outcome='';
+    if(evt.userChoice&&typeof evt.userChoice.then==='function'){
+      const choice=await evt.userChoice;
+      outcome=choice?.outcome||'';
+    }
+    deferredInstallPrompt=null;
+    if(outcome==='accepted'){
+      toast('正在安装「星光手账」到桌面，完成后将作为独立全屏 App 运行！');
+    }else if(outcome==='dismissed'){
+      toast('已取消本次安装，稍后也可从浏览器菜单点「安装应用」');
+    }
+  }catch(err){
+    deferredInstallPrompt=null;
+    toast('未能拉起系统安装弹窗，请点浏览器菜单选择「安装应用」');
+  }finally{
+    pwaInstalling=false;
+    updatePwaInstallUI();
+  }
+}
+
+if($('topPwaInstallBtn'))$('topPwaInstallBtn').onclick=()=>triggerPwaInstall();
+if($('dismissPwaBarBtn'))$('dismissPwaBarBtn').onclick=()=>{
+  pwaBannerDismissed=true;
+  updatePwaInstallUI();
+};
+
+window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault();
+  deferredInstallPrompt=e;
+  pwaBannerDismissed=false;
+  updatePwaInstallUI();
+});
+window.addEventListener('appinstalled',()=>{
+  deferredInstallPrompt=null;
+  pwaInstalling=false;
+  updatePwaInstallUI();
+  toast('已成功安装到桌面！下次点桌面图标即可独立全屏打开');
+});
+try{
+  const standaloneMq=window.matchMedia('(display-mode: standalone)');
+  const onStandaloneChange=()=>updatePwaInstallUI();
+  if(typeof standaloneMq.addEventListener==='function')standaloneMq.addEventListener('change',onStandaloneChange);
+  else if(typeof standaloneMq.addListener==='function')standaloneMq.addListener(onStandaloneChange);
+}catch(e){}
+updatePwaInstallUI();
 
 /* 静默注册 PWA Service Worker（仅 http/https 环境，file:// 下零报错） */
 if((location.protocol==='http:'||location.protocol==='https:')&&'serviceWorker' in navigator){
