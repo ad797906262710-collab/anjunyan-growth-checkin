@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.StarlightJournal" parent="@android:style/Theme.DeviceDefault.Light.NoActionBar">
+        <item name="android:windowBackground">@drawable/bg_launch_screen</item>
+        <item name="android:statusBarColor">@color/warm_linen_bg</item>
+        <item name="android:navigationBarColor">@color/warm_linen_bg</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

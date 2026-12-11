@@ -1,0 +1,21 @@
+# Gradle & build artifacts
+.gradle/
+build/
+app/build/
+captures/
+.cxx/
+local.properties
+.idea/
+*.iml
+
+# Never commit signing keystores or credentials
+*.jks
+*.keystore
+*.p12
+*.pfx
+keystore.properties
+signing.properties
+
+# Built binaries
+*.apk
+*.aab

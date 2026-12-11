@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">星光手账</string>
+    <string name="splash_subtitle">安隽言一家的成长与心愿</string>
+    <string name="offline_title">暂时未连接到网络</string>
+    <string name="offline_desc">请检查手机 Wi-Fi 或移动数据连接，连网后点击下方按钮即可回到星光手账。</string>
+    <string name="offline_retry">重新连接</string>
+    <string name="press_back_again">再按一次退出星光手账</string>
+    <string name="mic_permission_denied">需要开启麦克风权限才能录制鼓励语音</string>
+    <string name="export_success">已保存备份至下载文件夹：%1$s</string>
+    <string name="export_failed">导出备份失败，请重试</string>
+    <string name="file_chooser_title">选择文件</string>
+</resources>

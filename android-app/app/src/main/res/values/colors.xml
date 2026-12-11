@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#F5F2E8</color>
+    <color name="warm_linen_bg">#F4F3EA</color>
+    <color name="warm_card_surface">#FFFDF8</color>
+    <color name="warm_card_border">#E5DFCE</color>
+    <color name="forest_primary">#1D6E55</color>
+    <color name="forest_primary_pressed">#144E3D</color>
+    <color name="ink_title">#1E3A30</color>
+    <color name="ink_muted">#667B72</color>
+    <color name="gold_accent">#D6982E</color>
+</resources>

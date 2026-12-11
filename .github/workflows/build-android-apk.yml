@@ -1,0 +1,107 @@
+name: Build Signed Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'android-app/**'
+      - '.github/workflows/build-android-apk.yml'
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle 8.10.2
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+
+      - name: Build unsigned Release APK
+        working-directory: android-app
+        run: gradle assembleRelease --no-daemon --stacktrace
+
+      - name: Align, sign (v1+v2+v3), and verify Release APK
+        run: |
+          set -euo pipefail
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          BUILD_TOOLS="$(ls -d "$SDK_ROOT"/build-tools/* | sort -V | tail -n 1)"
+          echo "Using build-tools: $BUILD_TOOLS"
+
+          UNSIGNED_APK="android-app/app/build/outputs/apk/release/app-release-unsigned.apk"
+          if [ ! -f "$UNSIGNED_APK" ]; then
+            echo "Unsigned APK not found at $UNSIGNED_APK"
+            ls -la android-app/app/build/outputs/apk/release/ || true
+            exit 1
+          fi
+
+          STORE_PASS="$(openssl rand -hex 24)"
+          KEYSTORE_PATH="${{ runner.temp }}/starlight-release.jks"
+          ALIGNED_APK="${{ runner.temp }}/starlight-aligned.apk"
+          SIGNED_APK="${{ runner.temp }}/starlight-family-v1.0.0.apk"
+          REPORT_PATH="${{ runner.temp }}/verify-report.txt"
+
+          keytool -genkeypair \
+            -keystore "$KEYSTORE_PATH" \
+            -storetype PKCS12 \
+            -alias starlight_release \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -storepass "$STORE_PASS" \
+            -keypass "$STORE_PASS" \
+            -dname "CN=Starlight Family Journal, OU=AnJunyan Family, O=Starlight, L=Shanghai, ST=Shanghai, C=CN"
+
+          "$BUILD_TOOLS/zipalign" -p -f 4 "$UNSIGNED_APK" "$ALIGNED_APK"
+
+          "$BUILD_TOOLS/apksigner" sign \
+            --ks "$KEYSTORE_PATH" \
+            --ks-key-alias starlight_release \
+            --ks-pass "pass:$STORE_PASS" \
+            --key-pass "pass:$STORE_PASS" \
+            --v1-signing-enabled true \
+            --v2-signing-enabled true \
+            --v3-signing-enabled true \
+            --out "$SIGNED_APK" \
+            "$ALIGNED_APK"
+
+          rm -f "$KEYSTORE_PATH" "$ALIGNED_APK"
+
+          {
+            echo "=== APK SIZE & SHA256 ==="
+            ls -lh "$SIGNED_APK"
+            sha256sum "$SIGNED_APK"
+            echo ""
+            echo "=== APKSIGNER VERIFY ==="
+            "$BUILD_TOOLS/apksigner" verify --verbose --print-certs "$SIGNED_APK"
+            echo ""
+            echo "=== AAPT2 DUMP BADGING ==="
+            "$BUILD_TOOLS/aapt2" dump badging "$SIGNED_APK"
+          } | tee "$REPORT_PATH"
+
+          grep -q "Verified using v1 scheme (JAR signing): true" "$REPORT_PATH"
+          grep -q "Verified using v2 scheme (APK Signature Scheme v2): true" "$REPORT_PATH"
+          grep -q "package: name='com.anjunyan.starlight'" "$REPORT_PATH"
+          grep -q "application-label:'星光手账'" "$REPORT_PATH"
+          grep -Eq "uses-permission:.*'android\.permission\.INTERNET'" "$REPORT_PATH"
+          grep -Eq "uses-permission:.*'android\.permission\.RECORD_AUDIO'" "$REPORT_PATH"
+          grep -q "launchable-activity: name='com.anjunyan.starlight.MainActivity'" "$REPORT_PATH"
+          echo "ALL APK VERIFICATION CHECKS PASSED!"
+
+      - name: Upload signed APK & verification report
+        uses: actions/upload-artifact@v4
+        with:
+          name: starlight-family-apk
+          path: |
+            ${{ runner.temp }}/starlight-family-v1.0.0.apk
+            ${{ runner.temp }}/verify-report.txt
+          retention-days: 30
